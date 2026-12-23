@@ -1,0 +1,179 @@
+"""Threaded standard-library HTTP server for UI Prompt Hub."""
+import argparse
+import json
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlsplit
+
+from compliance.validator import load_guardrails
+from prompt_engine import generate_prompt
+
+ROOT = Path(__file__).resolve().parent
+MAX_BODY = 1024 * 1024
+
+
+def create_server(host, port, data_file=None, web_dir=None, feedback_file=None):
+    data_path = Path(data_file) if data_file is not None else ROOT / "data" / "styles.json"
+    web_root = (Path(web_dir) if web_dir is not None else ROOT / "web").resolve()
+    feedback_path = Path(feedback_file) if feedback_file is not None else ROOT / "data" / "feedback.jsonl"
+    feedback_lock = threading.Lock()
+
+    class Handler(BaseHTTPRequestHandler):
+        def json_response(self, status, value):
+            data = json.dumps(value, ensure_ascii=False).encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+
+        def error_json(self, status, message):
+            self.json_response(status, {"error": message})
+
+        def read_styles(self):
+            with data_path.open(encoding="utf-8") as stream:
+                data = json.load(stream)
+            if not isinstance(data, dict) or not isinstance(data.get("styles"), list):
+                raise ValueError("invalid style database")
+            return data["styles"]
+
+        def read_body(self):
+            lengths = self.headers.get_all("Content-Length", [])
+            if len(lengths) != 1 or not lengths[0].isascii() or not lengths[0].isdigit():
+                raise ValueError("valid Content-Length required")
+            length = int(lengths[0])
+            if length <= 0 or length > MAX_BODY:
+                raise ValueError("invalid Content-Length")
+            if self.headers.get("Transfer-Encoding"):
+                raise ValueError("Transfer-Encoding is not supported")
+            content = self.rfile.read(length)
+            if len(content) != length:
+                raise ValueError("incomplete request body")
+            try:
+                body = json.loads(content.decode("utf-8"))
+            except (UnicodeDecodeError, ValueError) as exc:
+                raise ValueError("invalid JSON body") from exc
+            if not isinstance(body, dict):
+                raise ValueError("JSON body must be an object")
+            return body
+
+        def do_GET(self):
+            parts = urlsplit(self.path)
+            path = unquote(parts.path)
+            static = {"/": ("index.html", "text/html"),
+                      "/styles.css": ("styles.css", "text/css"),
+                      "/app.js": ("app.js", "text/javascript")}
+            if path in static:
+                name, mime = static[path]
+                file = (web_root / name).resolve()
+                if not file.is_relative_to(web_root) or not file.is_file():
+                    return self.error_json(404, "Not found")
+                try:
+                    data = file.read_bytes()
+                except OSError:
+                    return self.error_json(404, "Not found")
+                self.send_response(200)
+                self.send_header("Content-Type", mime + "; charset=utf-8")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return
+            if path == "/api/compliance":
+                policy = load_guardrails()
+                return self.json_response(200, {k: policy[k] for k in
+                    ("policy_name", "mandatory_prompt_footer", "site_disclaimer")})
+            if path == "/api/styles" or path.startswith("/api/styles/"):
+                try:
+                    styles = self.read_styles()
+                except (OSError, ValueError):
+                    return self.error_json(500, "Style database unavailable")
+                if path != "/api/styles":
+                    style_id = path[len("/api/styles/"):]
+                    style = next((s for s in styles if isinstance(s, dict) and s.get("id") == style_id), None)
+                    return self.json_response(200, {"style": style}) if style is not None else self.error_json(404, "Style not found")
+                params = parse_qs(parts.query, keep_blank_values=True)
+                def matches(style):
+                    if not isinstance(style, dict):
+                        return False
+                    q = params.get("q", [""])[0].casefold()
+                    if q and q not in json.dumps(style, ensure_ascii=False).casefold():
+                        return False
+                    for param, field in (("category", "category"), ("color", "color_group"),
+                                         ("vibe", "vibes"), ("framework", "frameworks")):
+                        value = params.get(param, [""])[0]
+                        item = style.get(field, "")
+                        if value and (value not in item if isinstance(item, list) else value != item):
+                            return False
+                    return True
+                facets = {}
+                for name, field in (("categories", "category"), ("colors", "color_group"),
+                                    ("vibes", "vibes"), ("frameworks", "frameworks")):
+                    values = set()
+                    for style in styles:
+                        if not isinstance(style, dict):
+                            continue
+                        value = style.get(field)
+                        if isinstance(value, str) and value:
+                            values.add(value)
+                        elif isinstance(value, list):
+                            values.update(x for x in value if isinstance(x, str) and x)
+                    facets[name] = sorted(values)
+                return self.json_response(200, {"styles": [s for s in styles if matches(s)], "facets": facets})
+            return self.error_json(404, "Not found")
+
+        def do_POST(self):
+            path = unquote(urlsplit(self.path).path)
+            if path not in ("/api/generate-prompt", "/api/feedback"):
+                return self.error_json(404, "Not found")
+            try:
+                body = self.read_body()
+            except ValueError as exc:
+                self.close_connection = True
+                return self.error_json(400, str(exc))
+            if path == "/api/feedback":
+                if (body.get("type") not in ("takedown", "suggestion") or
+                    not isinstance(body.get("message"), str) or not body["message"].strip() or
+                    any(not isinstance(body.get(k, ""), str) for k in ("style_id", "contact"))):
+                    return self.error_json(400, "Invalid feedback")
+                try:
+                    with feedback_lock:
+                        feedback_path.parent.mkdir(parents=True, exist_ok=True)
+                        with feedback_path.open("a", encoding="utf-8", newline="\n") as stream:
+                            stream.write(json.dumps(body, ensure_ascii=False) + "\n")
+                except OSError:
+                    return self.error_json(500, "Unable to save feedback")
+                return self.json_response(201, {"received": True})
+            style_id = body.get("style_id")
+            if not isinstance(style_id, str) or not style_id:
+                return self.error_json(400, "style_id is required")
+            try:
+                styles = self.read_styles()
+            except (OSError, ValueError):
+                return self.error_json(500, "Style database unavailable")
+            style = next((s for s in styles if isinstance(s, dict) and s.get("id") == style_id), None)
+            if style is None:
+                return self.error_json(404, "Style not found")
+            try:
+                result = generate_prompt(style, body.get("project_goal"), body.get("mode", "new"),
+                                         body.get("framework", "html"), body.get("existing_notes", ""),
+                                         body.get("use_ai", False))
+            except ValueError as exc:
+                return self.error_json(400, str(exc))
+            return self.json_response(200, result)
+
+    return ThreadingHTTPServer((host, port), Handler)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8766)
+    args = parser.parse_args()
+    server = create_server(args.host, args.port)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
