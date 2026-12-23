@@ -9,6 +9,7 @@ from unittest.mock import patch
 from compliance.validator import load_guardrails, validate_style, validate_styles_file, validate_text
 from prompt_engine import generate_prompt
 from server import create_server
+from starter_html import render_starter_html, ARCHETYPES
 from ingest_site import fetch_site_signals, classify_site, ingest_url, _extract
 
 
@@ -136,6 +137,52 @@ class HTTPTests(unittest.TestCase):
         self.assertEqual(json.loads(self.request("GET", "/api/styles?vibe=missing")[1])["styles"], [])
         self.assertEqual(self.request("GET", "/api/styles/demo")[0], 200)
         self.assertEqual(self.request("GET", "/api/styles/missing")[0], 404)
+
+    def test_backlog(self):
+        path = self.data.parent / "backlog_urls.json"
+        try:
+            self.assertEqual(json.loads(self.request("GET", "/api/backlog")[1]),
+                             {"items": [], "counts": {"total": 0, "published": 0, "pending": 0}})
+            items = [{"status": "published"}, {"status": "pending"}]
+            path.write_text(json.dumps({"items": items}), encoding="utf-8")
+            status, data, _ = self.request("GET", "/api/backlog")
+            self.assertEqual(status, 200)
+            self.assertEqual(json.loads(data), {"items": items, "counts": {"total": 2, "published": 1, "pending": 1}})
+        finally:
+            path.unlink(missing_ok=True)
+
+    def test_starter_html(self):
+        status, data, mime = self.request("GET", "/api/styles/demo/starter-html?goal=%3Cscript%3Ealert(1)%3C%2Fscript%3E")
+        self.assertEqual(status, 200)
+        self.assertEqual(mime, "text/html; charset=utf-8")
+        self.assertIn(b"&lt;script&gt;alert(1)&lt;/script&gt;", data)
+        self.assertNotIn(b"<script>", data)
+        self.assertIn(load_guardrails()["mandatory_prompt_footer"].encode("utf-8"), data)
+        conn = http.client.HTTPConnection("127.0.0.1", self.server.server_port, timeout=3)
+        try:
+            conn.request("GET", "/api/styles/demo/starter-html?download=1")
+            response = conn.getresponse()
+            self.assertEqual(response.status, 200)
+            self.assertEqual(response.getheader("Content-Disposition"), 'attachment; filename="demo-starter.html"')
+            response.read()
+        finally:
+            conn.close()
+        status, data, _ = self.request("GET", "/api/styles/missing/starter-html")
+        self.assertEqual(status, 404)
+        self.assertEqual(json.loads(data), {"error": "Style not found"})
+
+    def test_starter_render_escaping_and_archetypes(self):
+        style = sample_style()
+        style["name"] = '<img src=x onerror="alert(1)">'
+        style["palette"]["bg"] = '</style><script>alert(1)</script>'
+        for archetype, css in ARCHETYPES.items():
+            style["layout_archetype"] = archetype
+            result = render_starter_html(style, "<script>'x'</script>")
+            self.assertIn(css, result)
+            self.assertIn('&lt;img src=x onerror=&quot;alert(1)&quot;&gt;', result)
+            self.assertIn('&lt;script&gt;&#x27;x&#x27;&lt;/script&gt;', result)
+            self.assertNotIn('<script>', result)
+            self.assertIn('--bg: #f5f5f5;', result)
 
     def test_compliance_generate_and_feedback(self):
         status, data, _ = self.request("GET", "/api/compliance")

@@ -10,6 +10,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from compliance.validator import load_guardrails
 from prompt_engine import generate_prompt
 from ingest_site import ingest_url
+from starter_html import render_starter_html
 
 ROOT = Path(__file__).resolve().parent
 MAX_BODY = 1024 * 1024
@@ -24,6 +25,7 @@ SCREENSHOT_MIME = {
 
 def create_server(host, port, data_file=None, web_dir=None, feedback_file=None):
     data_path = Path(data_file) if data_file is not None else ROOT / "data" / "styles.json"
+    backlog_path = data_path.parent / "backlog_urls.json"
     web_root = (Path(web_dir) if web_dir is not None else ROOT / "web").resolve()
     feedback_path = Path(feedback_file) if feedback_file is not None else ROOT / "data" / "feedback.jsonl"
     feedback_lock = threading.Lock()
@@ -108,6 +110,21 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None):
                 self.end_headers()
                 self.wfile.write(data)
                 return
+            if path == "/api/backlog":
+                try:
+                    if backlog_path.exists():
+                        with backlog_path.open(encoding="utf-8") as stream:
+                            backlog = json.load(stream)
+                        items = backlog.get("items") if isinstance(backlog, dict) else None
+                        if not isinstance(items, list):
+                            raise ValueError("invalid backlog")
+                    else:
+                        items = []
+                except (OSError, ValueError):
+                    return self.error_json(500, "Backlog unavailable")
+                published = sum(isinstance(item, dict) and item.get("status") == "published" for item in items)
+                pending = sum(isinstance(item, dict) and item.get("status") == "pending" for item in items)
+                return self.json_response(200, {"items": items, "counts": {"total": len(items), "published": published, "pending": pending}})
             if path == "/api/compliance":
                 policy = load_guardrails()
                 return self.json_response(200, {k: policy[k] for k in
@@ -119,7 +136,24 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None):
                     return self.error_json(500, "Style database unavailable")
                 if path != "/api/styles":
                     style_id = path[len("/api/styles/"):]
+                    starter = style_id.endswith("/starter-html")
+                    if starter:
+                        style_id = style_id[:-len("/starter-html")]
                     style = next((s for s in styles if isinstance(s, dict) and s.get("id") == style_id), None)
+                    if starter:
+                        if style is None:
+                            return self.error_json(404, "Style not found")
+                        params = parse_qs(parts.query, keep_blank_values=True)
+                        data = render_starter_html(style, params.get("goal", [""])[0]).encode("utf-8")
+                        self.send_response(200)
+                        self.send_header("Content-Type", "text/html; charset=utf-8")
+                        if params.get("download", [""])[0] == "1":
+                            safe_id = re.sub(r"[^a-zA-Z0-9_-]", "", style_id) or "style"
+                            self.send_header("Content-Disposition", f'attachment; filename="{safe_id}-starter.html"')
+                        self.send_header("Content-Length", str(len(data)))
+                        self.end_headers()
+                        self.wfile.write(data)
+                        return
                     return self.json_response(200, {"style": style}) if style is not None else self.error_json(404, "Style not found")
                 params = parse_qs(parts.query, keep_blank_values=True)
                 def matches(style):
