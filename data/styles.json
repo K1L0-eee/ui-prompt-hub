@@ -1,0 +1,586 @@
+{
+  "version": 1,
+  "styles": [
+    {
+      "id": "tactical-hud",
+      "name": "工业战术机能风",
+      "category": "游戏与娱乐",
+      "vibes": ["暗黑", "硬朗", "高对比", "网格"],
+      "color_group": "yellow-dark",
+      "frameworks": ["html", "tailwind", "react"],
+      "summary": "冷灰与深炭底色搭配高饱和警戒色、细线坐标网格与等宽编号，适合科幻、策略类官网与工具控制台。",
+      "layout_archetype": "tactical",
+      "palette": {
+        "bg": "#111316",
+        "surface": "#1a1e24",
+        "text": "#eef1f5",
+        "muted": "#8e98a6",
+        "accent": "#f5c518",
+        "border": "#2d343e"
+      },
+      "typography": {
+        "heading": "超粗几何无衬线，全大写，紧字距",
+        "body": "现代黑体 15px，编号与指标用等宽体",
+        "scale": "1.25 大层级对比"
+      },
+      "anti_ai_rules": [
+        "严禁使用蓝紫渐变发光背景",
+        "严禁堆砌大圆角霓虹玻璃卡片",
+        "严禁使用卡通插画与柔和粉彩"
+      ],
+      "design_spec_prompt": "视觉基调：深炭底 #111316 占七成，面板 #1a1e24 承载信息，警戒黄 #f5c518 仅用于主行动与关键数值，占比不超过一成。字体：标题用超粗几何无衬线、全大写并收窄字距，正文现代黑体，编号与指标统一等宽字体。栅格：12 列、8px 基线，页面顶部保留细线坐标刻度与角标裁切线，内容按 1:2:1 三段分区。组件：1px 描边、2px 小圆角、斜切角标签、半透明扫描线叠加，禁用大阴影。动效：仅保留 120–180ms 的状态切换与数值滚动，禁止粒子与霓虹光晕。",
+      "preview_mockup": {
+        "brand": "代号：极昼",
+        "headline": "重构前线指挥体验",
+        "subtitle": "战术情报与多维演算终端",
+        "cta": "进入档案",
+        "nav": ["概览", "档案", "日志"],
+        "metrics": [
+          {"label": "同步率", "value": "98.4%"},
+          {"label": "在线节点", "value": "12"},
+          {"label": "延迟", "value": "23ms"}
+        ],
+        "cards": [
+          {"tag": "SEC-01", "title": "实时演算模块", "desc": "低延迟战局状态映射"},
+          {"tag": "SEC-02", "title": "任务编排面板", "desc": "多通道指令协同调度"},
+          {"tag": "SEC-03", "title": "频谱监测阵列", "desc": "异常信号自动标记归档"}
+        ]
+      },
+      "references": [
+        {"title": "Linear 官方站点", "url": "https://linear.app", "note": "观察高密度暗色面板与弱边框的层级处理"},
+        {"title": "Raycast 官方站点", "url": "https://raycast.com", "note": "参考命令面板与等宽标注的克制运用"}
+      ]
+    },
+    {
+      "id": "obsidian-dev",
+      "name": "黑曜石工程控制台",
+      "category": "工具与SaaS",
+      "vibes": ["暗黑", "精密", "专业", "克制"],
+      "color_group": "obsidian",
+      "frameworks": ["html", "tailwind", "react"],
+      "summary": "近纯黑底色与薄荷青焦点色构成冷静的工程工作台，强调命令面板、分栏密度与可读的代码层级。",
+      "layout_archetype": "obsidian",
+      "palette": {
+        "bg": "#0b0c0e",
+        "surface": "#131518",
+        "text": "#eceff4",
+        "muted": "#868d99",
+        "accent": "#6ee7b7",
+        "border": "#242830"
+      },
+      "typography": {
+        "heading": "中性无衬线 600 字重，28–36px",
+        "body": "界面文字 14–15px，代码与路径用等宽体",
+        "scale": "1.2 紧凑层级，信息密度优先"
+      },
+      "anti_ai_rules": [
+        "严禁蓝紫渐变与彩色霓虹光晕",
+        "严禁超大留白低信息量的营销页排版",
+        "严禁高饱和多色混用，强调色只保留一种"
+      ],
+      "design_spec_prompt": "视觉基调：近纯黑 #0b0c0e 为底，层叠面板 #131518 以 1px 冷灰描边区分层级，薄荷青 #6ee7b7 只做焦点与成功态，整体低饱和高克制。字体：界面用中性无衬线，代码、路径与快捷键用等宽体，标题 28–36px、字重 600，正文 14–15px。栅格：左侧 240px 导航、中间主工作区、右侧 300px 属性栏，8px 间距体系。组件：命令面板、分栏卡片、内联徽标，圆角 6–8px，聚焦环 2px。动效：150ms 淡入与背景模糊过渡，禁止弹跳与渐变发光。",
+      "preview_mockup": {
+        "brand": "玄石控制台",
+        "headline": "把复杂系统收进一块面板",
+        "subtitle": "面向工程团队的可观测工作台",
+        "cta": "打开工作区",
+        "nav": ["总览", "部署", "日志"],
+        "metrics": [
+          {"label": "服务健康", "value": "99.97%"},
+          {"label": "活跃集群", "value": "18"},
+          {"label": "待处理告警", "value": "2"}
+        ],
+        "cards": [
+          {"tag": "核心", "title": "实时拓扑", "desc": "节点依赖与流量一屏掌握"},
+          {"tag": "调试", "title": "命令面板", "desc": "键盘直达常用操作与脚本"},
+          {"tag": "权限", "title": "变更审计", "desc": "每次发布可追溯可回滚"}
+        ]
+      },
+      "references": [
+        {"title": "Linear 官方站点", "url": "https://linear.app", "note": "感受深色界面中的细描边与层级分离"},
+        {"title": "Vercel 官方站点", "url": "https://vercel.com", "note": "参考开发者工具的排版克制与黑白对比"}
+      ]
+    },
+    {
+      "id": "editorial-mag",
+      "name": "杂志感编辑排版风",
+      "category": "阅读与内容",
+      "vibes": ["纸质", "优雅", "留白", "衬线"],
+      "color_group": "warm-paper",
+      "frameworks": ["html", "tailwind", "react"],
+      "summary": "暖纸底色配高对比衬线大标题与赭橙栏目点缀，强调非对称图文分栏与杂志级留白节奏，适合深度内容站点。",
+      "layout_archetype": "editorial",
+      "palette": {
+        "bg": "#f7f2e8",
+        "surface": "#fffdf8",
+        "text": "#1c1a17",
+        "muted": "#6f685d",
+        "accent": "#c2410c",
+        "border": "#ddd3c2"
+      },
+      "typography": {
+        "heading": "高对比衬线体 56–84px，行高 1.05",
+        "body": "人文无衬线 17px，行高 1.75",
+        "scale": "1.5 戏剧化标题对比"
+      },
+      "anti_ai_rules": [
+        "严禁居中对称的模板化营销首屏",
+        "严禁渐变色块与发光按钮",
+        "严禁无意义插图与图标堆砌"
+      ],
+      "design_spec_prompt": "视觉基调：暖纸底 #f7f2e8，内容区 #fffdf8 形成轻层次，墨色正文 #1c1a17，赭橙 #c2410c 仅用于栏目编号与链接，不铺大面积色块。字体：标题用高对比衬线体、字号 56–84px、行高 1.05，正文用人文无衬线 17px、行高 1.75，图注用小号等宽。栅格：12 列宽栏配 4 列窄侧栏，留白优先，首屏采用图文 5:7 非对称分栏。组件：细线分隔、无阴影卡片、下划线链接。动效：仅标题逐行上移 200ms 与图片淡入，禁止视差堆叠。",
+      "preview_mockup": {
+        "brand": "缓页",
+        "headline": "慢一点，读得更深",
+        "subtitle": "独立文化观察与城市生活志",
+        "cta": "订阅本期",
+        "nav": ["专题", "人物", "城市"],
+        "metrics": [
+          {"label": "本期文章", "value": "12"},
+          {"label": "读毕时长", "value": "28min"}
+        ],
+        "cards": [
+          {"tag": "封面", "title": "城市夜行者的十二小时", "desc": "在霓虹与晨光之间寻找秩序"},
+          {"tag": "访谈", "title": "做书的人如何装订时间", "desc": "与三位独立出版人谈纸张与耐心"}
+        ]
+      },
+      "references": [
+        {"title": "Read.cv 官方站点", "url": "https://read.cv", "note": "参考个人资料页面的排版节奏与克制配色"},
+        {"title": "Are.na 官方站点", "url": "https://www.are.na", "note": "观察内容策展中的留白与信息层级"}
+      ]
+    },
+    {
+      "id": "ink-narrative",
+      "name": "东方水墨叙事风",
+      "category": "游戏与娱乐",
+      "vibes": ["东方", "静谧", "墨韵", "叙事"],
+      "color_group": "ink-neutral",
+      "frameworks": ["html", "tailwind", "react"],
+      "summary": "墨黑与宣纸白强对比，朱砂印章点缀，纵向卷轴式阅读节奏与细线分节，适合东方题材叙事游戏与文化项目。",
+      "layout_archetype": "ink",
+      "palette": {
+        "bg": "#141312",
+        "surface": "#1e1c19",
+        "text": "#ece7dc",
+        "muted": "#9a9386",
+        "accent": "#c8452c",
+        "border": "#2e2b26"
+      },
+      "typography": {
+        "heading": "宋体或书法感衬线，字距舒展",
+        "body": "细宋体 16px，行高 1.9",
+        "scale": "1.414 纵向节奏对比"
+      },
+      "anti_ai_rules": [
+        "严禁蓝紫幻想光效与魔法粒子",
+        "严禁高饱和多色卡通 UI",
+        "严禁西式奇幻纹章与金属浮雕"
+      ],
+      "design_spec_prompt": "视觉基调：墨黑 #141312 与宣纸白 #ece7dc 强对比，面板 #1e1c19 作层次，朱砂 #c8452c 点到为止，用于印章式标签与重点词，占比低于 5%。字体：标题用宋体或书法感衬线、字距舒展，正文用细宋体 16px、行高 1.9，辅助信息用小号仿宋。栅格：纵向卷轴式单栏为主，最大宽度 760px，辅以 8px 竖线分节与大面积留白。组件：细描边卡片、印章圆标、墨迹分隔线，圆角不超过 4px。动效：120–240ms 淡入与笔刷揭示，禁止闪烁与炫光。",
+      "preview_mockup": {
+        "brand": "墨隐录",
+        "headline": "山河为卷，故事为墨",
+        "subtitle": "东方志怪叙事互动体验",
+        "cta": "展卷入画",
+        "nav": ["卷首", "异闻", "人物"],
+        "metrics": [
+          {"label": "篇章", "value": "九卷"},
+          {"label": "旅人评", "value": "4.9"}
+        ],
+        "cards": [
+          {"tag": "卷一", "title": "雾港夜渡", "desc": "摆渡人只在子时现身"},
+          {"tag": "卷二", "title": "旧寺残灯", "desc": "一盏不灭的灯守着未寄的信"}
+        ]
+      },
+      "references": [
+        {"title": "Are.na 官方站点", "url": "https://www.are.na", "note": "参考克制的暗色内容组织与留白哲学"},
+        {"title": "Read.cv 官方站点", "url": "https://read.cv", "note": "感受低装饰、重文字质感的页面氛围"}
+      ]
+    },
+    {
+      "id": "warm-paper",
+      "name": "温润纸感知识库",
+      "category": "阅读与内容",
+      "vibes": ["温暖", "纸感", "易读", "平和"],
+      "color_group": "warm-paper",
+      "frameworks": ["html", "tailwind", "react"],
+      "summary": "米暖纸底与林绿强调色构成低饱和知识卡片流，主栏配目录侧栏，适合笔记、文档与个人知识管理产品。",
+      "layout_archetype": "paper",
+      "palette": {
+        "bg": "#f3ead8",
+        "surface": "#fbf6ea",
+        "text": "#2a2520",
+        "muted": "#766c5e",
+        "accent": "#2f6b4f",
+        "border": "#d8cbb3"
+      },
+      "typography": {
+        "heading": "圆润衬线或人文宋体 32–48px",
+        "body": "易读无衬线 16px，行高 1.7",
+        "scale": "1.333 舒适层级对比"
+      },
+      "anti_ai_rules": [
+        "严禁冷调蓝紫科技配色",
+        "严禁玻璃拟态与霓虹描边",
+        "严禁花哨插画遮挡阅读内容"
+      ],
+      "design_spec_prompt": "视觉基调：米暖纸色 #f3ead8 打底，卡片 #fbf6ea 微弱浮起，墨褐文字 #2a2520，林绿 #2f6b4f 用于强调与状态，保持低饱和。字体：标题用圆润衬线或人文宋体 32–48px，正文用易读无衬线 16px、行高 1.7，标签用小号等宽。栅格：8 列知识卡片流，主栏 720px 加 280px 目录侧栏，行距与段距遵循 8px 节奏。组件：纸感卡片、便签标签、细虚线分隔，圆角 10px，轻内阴影。动效：仅悬停抬升 2px 与 160ms 淡入，禁止动态背景。",
+      "preview_mockup": {
+        "brand": "拾卷笔记",
+        "headline": "把零散灵感收成一张网",
+        "subtitle": "温和耐读的个人知识库",
+        "cta": "开始整理",
+        "nav": ["笔记", "图谱", "回顾"],
+        "metrics": [
+          {"label": "笔记", "value": "1,284"},
+          {"label": "本周新增", "value": "36"}
+        ],
+        "cards": [
+          {"tag": "阅读", "title": "如何做减法笔记", "desc": "删掉重复，只留下能复用的卡片"},
+          {"tag": "习惯", "title": "每周回顾模板", "desc": "用三个问题完成一次复盘"}
+        ]
+      },
+      "references": [
+        {"title": "Notion 官方站点", "url": "https://www.notion.so", "note": "参考文档产品的信息组织与卡片节奏"},
+        {"title": "Read.cv 官方站点", "url": "https://read.cv", "note": "感受温润中性色下的文字阅读体验"}
+      ]
+    },
+    {
+      "id": "acid-brutal",
+      "name": "酸性新粗野主义",
+      "category": "创意与艺术",
+      "vibes": ["张扬", "粗野", "荧光", "实验"],
+      "color_group": "acid-green",
+      "frameworks": ["html", "tailwind", "react"],
+      "summary": "酸性荧光绿大面积铺底，粗黑硬边框与错位网格制造冲击，适合创意工作室、展览与青年文化项目。",
+      "layout_archetype": "brutal",
+      "palette": {
+        "bg": "#e9ff5c",
+        "surface": "#f4ff9a",
+        "text": "#0b0b0b",
+        "muted": "#3d421f",
+        "accent": "#ff3d00",
+        "border": "#0b0b0b"
+      },
+      "typography": {
+        "heading": "超粗压缩无衬线 72–120px，负字距",
+        "body": "等宽黑体 14px，行高 1.5",
+        "scale": "1.618 夸张冲击对比"
+      },
+      "anti_ai_rules": [
+        "严禁柔和渐变与圆润玻璃质感",
+        "严禁蓝紫科技风与优雅衬线",
+        "严禁精致微阴影和低对比灰字"
+      ],
+      "design_spec_prompt": "视觉基调：酸性荧光绿 #e9ff5c 大面积铺底，纯黑 #0b0b0b 文字与 3px 硬边框，亮橙红 #ff3d00 只做单一爆点，色块比例 70:25:5。字体：标题用超粗压缩无衬线、字号 72–120px、字距负值，正文用等宽黑体 14px。栅格：打破常规的 12 列错位网格，允许元素压边与重叠，模块尺寸夸张对比。组件：直角零圆角、粗描边按钮、偏移实心投影、贴纸式标签。动效：瞬切 90ms 与硬边位移，禁止缓动曲线和模糊效果。",
+      "preview_mockup": {
+        "brand": "噪点实验室",
+        "headline": "不要安静，要响",
+        "subtitle": "给创意团队的能量补给站",
+        "cta": "进站充电",
+        "nav": ["展览", "商店", "来信"],
+        "metrics": [
+          {"label": "参展作品", "value": "46"},
+          {"label": "开放夜", "value": "每周五"}
+        ],
+        "cards": [
+          {"tag": "NO.01", "title": "海报拆骨工作坊", "desc": "把一张海报撕开再重组"},
+          {"tag": "NO.02", "title": "声音垃圾回收站", "desc": "用城市噪音做一段节拍"}
+        ]
+      },
+      "references": [
+        {"title": "Are.na 官方站点", "url": "https://www.are.na", "note": "浏览实验性视觉档案与排版实验"},
+        {"title": "Awwwards 官网", "url": "https://www.awwwards.com", "note": "观察当代粗野主义网站的色彩与网格张力"}
+      ]
+    },
+    {
+      "id": "swiss-grid",
+      "name": "瑞士国际网格画廊",
+      "category": "创意与艺术",
+      "vibes": ["极简", "理性", "网格", "画廊"],
+      "color_group": "ink-neutral",
+      "frameworks": ["html", "tailwind", "react"],
+      "summary": "暖白底面无圆角模块严格贴合十二列网格，炭黑文字配瑞士红索引，适合平面设计展览与作品集。",
+      "layout_archetype": "swiss",
+      "palette": {
+        "bg": "#f4f4f1",
+        "surface": "#ffffff",
+        "text": "#111111",
+        "muted": "#6b6b6b",
+        "accent": "#e63329",
+        "border": "#d8d8d3"
+      },
+      "typography": {
+        "heading": "格罗特斯克无衬线 48–96px，左对齐",
+        "body": "无衬线 15px，行高 1.6，数字等宽",
+        "scale": "1.5 几何级数对比"
+      },
+      "anti_ai_rules": [
+        "严禁圆角卡片与柔和投影",
+        "严禁装饰性渐变与发光描边",
+        "严禁居中对称的模板化排版"
+      ],
+      "design_spec_prompt": "视觉基调：暖白 #f4f4f1 底面，纯白卡片，炭黑 #111111 文字，瑞士红 #e63329 仅用于小面积索引与强调，整体中性冷静。字体：标题用格罗特斯克无衬线、左对齐、字号 48–96px，正文 15px、行高 1.6，数字与索引用等宽体。栅格：严格执行 12 列、24px 槽宽、12px 基线，模块贴齐栏线，禁止居中对称。组件：无圆角矩形、1px 黑线分隔、纯文字按钮与箭头。动效：仅 150ms 透明度切换与指示线滑动，禁止多余装饰。",
+      "preview_mockup": {
+        "brand": "格间画廊",
+        "headline": "秩序是最自由的形式",
+        "subtitle": "国际主义平面设计年展",
+        "cta": "查看展期",
+        "nav": ["展览", "艺术家", "出版"],
+        "metrics": [
+          {"label": "展出作品", "value": "88"},
+          {"label": "展期", "value": "6周"}
+        ],
+        "cards": [
+          {"tag": "A-01", "title": "网格的第二种读法", "desc": "从栏线与留白重新理解版面"},
+          {"tag": "A-02", "title": "字体即语气", "desc": "无衬线在公共空间中的角色"}
+        ]
+      },
+      "references": [
+        {"title": "Are.na 官方站点", "url": "https://www.are.na", "note": "参考极简网格下的内容陈列方式"},
+        {"title": "Stripe 官方站点", "url": "https://stripe.com", "note": "观察克制的排版层级与留白控制"}
+      ]
+    },
+    {
+      "id": "spatial-glass",
+      "name": "通透空间毛玻璃",
+      "category": "工具与SaaS",
+      "vibes": ["通透", "空间感", "深邃", "轻盈"],
+      "color_group": "ocean-blue",
+      "frameworks": ["html", "tailwind", "react"],
+      "summary": "深海蓝底配半透明毛玻璃面板与冰蓝高亮，通过层叠与柔光营造空间纵深，适合协作、会议与创意工具。",
+      "layout_archetype": "glass",
+      "palette": {
+        "bg": "#071a2b",
+        "surface": "#0f2c44",
+        "text": "#eaf6ff",
+        "muted": "#93b4c9",
+        "accent": "#38bdf8",
+        "border": "#1e4663"
+      },
+      "typography": {
+        "heading": "几何无衬线 40–64px，中等字重",
+        "body": "无衬线 15px，行高 1.65，数字等宽",
+        "scale": "1.25 柔和层级对比"
+      },
+      "anti_ai_rules": [
+        "严禁蓝紫渐变与高饱和霓虹光晕",
+        "严禁过度模糊导致文字不可读",
+        "严禁堆叠过多漂浮装饰球体"
+      ],
+      "design_spec_prompt": "视觉基调：深海蓝 #071a2b 层叠为底，不使用蓝紫发光，玻璃面板 #0f2c44 配 1px 亮边，冰蓝 #38bdf8 仅用于焦点与数据高亮。字体：标题用几何无衬线 40–64px、中等字重，正文 15px、行高 1.65，数字用等宽体。栅格：12 列悬浮网格，主视觉采用三层透视卡片，间距 24px。组件：半透明毛玻璃、柔和环境光斑、胶囊按钮，圆角 16–20px，背景模糊控制在 12px。动效：悬停时卡片轻微浮动与 200ms 透明度变化，禁止粒子与强霓虹。",
+      "preview_mockup": {
+        "brand": "浮岛空间",
+        "headline": "让协作悬浮于同一平面",
+        "subtitle": "轻量沉浸式团队协作空间",
+        "cta": "进入空间",
+        "nav": ["空间", "项目", "成员"],
+        "metrics": [
+          {"label": "在线成员", "value": "24"},
+          {"label": "进行项目", "value": "7"}
+        ],
+        "cards": [
+          {"tag": "共享", "title": "浮层白板", "desc": "卡片像玻璃一样自由叠放"},
+          {"tag": "同步", "title": "即时评审室", "desc": "语音、批注与版本同屏发生"}
+        ]
+      },
+      "references": [
+        {"title": "Raycast 官方站点", "url": "https://raycast.com", "note": "参考深色背景上的半透明层次与高光处理"},
+        {"title": "Apple 官方站点", "url": "https://www.apple.com", "note": "观察空间感产品展示与玻璃质感的光影克制"}
+      ]
+    },
+    {
+      "id": "retro-pixel",
+      "name": "复古像素街机风",
+      "category": "游戏与娱乐",
+      "vibes": ["像素", "复古", "街机", "暗暖"],
+      "color_group": "yellow-dark",
+      "frameworks": ["html", "tailwind", "react"],
+      "summary": "暗棕 CRT 底色配琥珀像素高亮、阶梯描边与点阵字体，还原复古街机厅的颗粒质感，适合独立游戏与怀旧活动。",
+      "layout_archetype": "pixel",
+      "palette": {
+        "bg": "#17130c",
+        "surface": "#241d12",
+        "text": "#f6e7c1",
+        "muted": "#a08e6a",
+        "accent": "#ffb000",
+        "border": "#3a2f1c"
+      },
+      "typography": {
+        "heading": "像素点阵字体，整数倍放大",
+        "body": "等宽字体 14px，行高 1.6",
+        "scale": "1.414 阶梯式层级"
+      },
+      "anti_ai_rules": [
+        "严禁平滑渐变与矢量抗锯齿风",
+        "严禁玻璃拟态和现代大圆角卡片",
+        "严禁高饱和霓虹赛博紫青配色"
+      ],
+      "design_spec_prompt": "视觉基调：暗棕 #17130c 为底，面板 #241d12 分层，琥珀黄 #ffb000 用于按钮与分数高亮，整体像老式显像管屏幕。字体：标题用像素点阵字体并放大整数倍，正文用等宽字体 14px、行高 1.6，避免细体。栅格：以 16px 像素网格为基准，8 列卡片布局，使用 2px 或 4px 阶梯描边。组件：硬边像素按钮、压印式卡片、像素图标、扫描线与轻微噪点叠层，零圆角。动效：锁定 12fps 的逐帧切换与 80ms 闪烁反馈，禁止平滑缓动。",
+      "preview_mockup": {
+        "brand": "方块旅店",
+        "headline": "投一枚硬币，续一条命",
+        "subtitle": "像素风独立游戏合辑",
+        "cta": "开始冒险",
+        "nav": ["游戏", "排行", "工坊"],
+        "metrics": [
+          {"label": "关卡", "value": "64"},
+          {"label": "最高分", "value": "098720"}
+        ],
+        "cards": [
+          {"tag": "STAGE-1", "title": "瀑布镇外传", "desc": "踩着弹簧菇跳过断桥"},
+          {"tag": "STAGE-2", "title": "午夜电玩城", "desc": "在倒计时里找回丢失的卡带"}
+        ]
+      },
+      "references": [
+        {"title": "itch.io 官方站点", "url": "https://itch.io", "note": "浏览独立游戏的像素视觉与页面包装方式"},
+        {"title": "Awwwards 官网", "url": "https://www.awwwards.com", "note": "观察复古游戏主题网站的动效克制"}
+      ]
+    },
+    {
+      "id": "quant-terminal",
+      "name": "量化金融数据终端",
+      "category": "数据与金融",
+      "vibes": ["高密度", "冷静", "等宽", "专业"],
+      "color_group": "obsidian",
+      "frameworks": ["html", "tailwind", "react"],
+      "summary": "纸黑底色配琥珀数字高亮与三栏终端布局，紧凑表格与行情标签强调信息密度，适合量化研究与金融数据产品。",
+      "layout_archetype": "terminal",
+      "palette": {
+        "bg": "#08090b",
+        "surface": "#101216",
+        "text": "#e6e8eb",
+        "muted": "#878e9a",
+        "accent": "#f2a93b",
+        "border": "#22262e"
+      },
+      "typography": {
+        "heading": "等宽全大写 12px，加宽字距",
+        "body": "等宽 13–14px，数字表格对齐",
+        "scale": "1.2 紧凑数据层级"
+      },
+      "anti_ai_rules": [
+        "严禁蓝紫渐变与装饰性光效",
+        "严禁大圆角卡片与松散留白",
+        "严禁无意义动效干扰数据读取"
+      ],
+      "design_spec_prompt": "视觉基调：纸黑 #08090b 为底，行情面板 #101216 以细线分栏，琥珀橙 #f2a93b 用于关键数值与预警，涨跌状态另配低饱和绿红，信息密度优先。字体：全部使用等宽字体，数字启用等宽表格，标题 12px 全大写加字距，主数值 24–32px。栅格：三栏终端布局，左侧自选列表 260px、中间图表区、右侧订单簿 300px，4px 紧凑间距。组件：直角表格、行情标签、细分割线、快捷键提示。动效：数字闪烁与 100ms 行高亮，禁止装饰性动画。",
+      "preview_mockup": {
+        "brand": "潮汐终端",
+        "headline": "每一跳行情，都有迹可循",
+        "subtitle": "多资产量化研究终端",
+        "cta": "接入行情",
+        "nav": ["自选", "因子", "回测"],
+        "metrics": [
+          {"label": "覆盖标的", "value": "8,420"},
+          {"label": "策略夏普", "value": "2.31"},
+          {"label": "延迟", "value": "9ms"}
+        ],
+        "cards": [
+          {"tag": "因子", "title": "动量因子观察", "desc": "近二十日横截面表现追踪"},
+          {"tag": "回测", "title": "组合压力测试", "desc": "模拟极端流动性下的回撤"}
+        ]
+      },
+      "references": [
+        {"title": "TradingView 官方站点", "url": "https://www.tradingview.com", "note": "参考行情界面信息密度与图表配色"},
+        {"title": "Stripe 官方站点", "url": "https://stripe.com", "note": "观察金融数据展示中的等级与留白控制"}
+      ]
+    },
+    {
+      "id": "botanical-craft",
+      "name": "植物手工艺品牌站",
+      "category": "电商与品牌",
+      "vibes": ["自然", "手作", "温润", "有机"],
+      "color_group": "terracotta",
+      "frameworks": ["html", "tailwind", "react"],
+      "summary": "奶油底与陶土红主按钮配植物线稿与布纹纸感底，非对称图文叙事与舒缓留白，适合天然材料与手作品牌。",
+      "layout_archetype": "botanical",
+      "palette": {
+        "bg": "#f6efe4",
+        "surface": "#fffaf2",
+        "text": "#2b241c",
+        "muted": "#7b6a58",
+        "accent": "#b5562d",
+        "border": "#dccbb6"
+      },
+      "typography": {
+        "heading": "有手写温度的衬线体 40–60px",
+        "body": "圆润无衬线 16px，行高 1.75",
+        "scale": "1.333 舒展层级对比"
+      },
+      "anti_ai_rules": [
+        "严禁冷调科技蓝紫与霓虹色",
+        "严禁高饱和撞色与硬边粗野风",
+        "严禁过度滤镜和塑料质感高光"
+      ],
+      "design_spec_prompt": "视觉基调：奶油底 #f6efe4，暖白卡片 #fffaf2，深褐文字 #2b241c，陶土红 #b5562d 用于主按钮与标签，配橄榄绿辅助，自然低饱和。字体：标题用有手写温度的衬线体 40–60px，正文用圆润无衬线 16px、行高 1.75，说明文字小号斜体。栅格：单栏叙事加左右非对称图片，内容最大宽度 1080px，模块间距 64px，保留呼吸感。组件：圆润 14px 圆角、植物线稿装饰、布纹纸感底、描边按钮。动效：仅 180ms 淡入与悬停微抬，禁止快节奏动效。",
+      "preview_mockup": {
+        "brand": "苔木手作",
+        "headline": "把一小片森林带回家",
+        "subtitle": "植物染与天然材料生活器物",
+        "cta": "逛新品",
+        "nav": ["器物", "工艺", "故事"],
+        "metrics": [
+          {"label": "手工工序", "value": "17道"},
+          {"label": "本周上新", "value": "9件"}
+        ],
+        "cards": [
+          {"tag": "染色", "title": "柿染亚麻收纳袋", "desc": "越用越深的温柔色泽"},
+          {"tag": "陶艺", "title": "苔釉手捏花器", "desc": "每只都保留指尖的纹理"}
+        ]
+      },
+      "references": [
+        {"title": "Awwwards 官网", "url": "https://www.awwwards.com", "note": "观察手工艺品牌站的图文节奏与质感处理"},
+        {"title": "Are.na 官方站点", "url": "https://www.are.na", "note": "参考自然肌理与低饱和配色的素材策展"}
+      ]
+    },
+    {
+      "id": "soft-bento",
+      "name": "柔和便当盒 SaaS",
+      "category": "工具与SaaS",
+      "vibes": ["柔和", "轻盈", "亲和", "模块化"],
+      "color_group": "pastel-light",
+      "frameworks": ["html", "tailwind", "react"],
+      "summary": "雾白底配纯白大圆角便当卡片与珊瑚橙主行动，混合尺寸模块组成轻盈仪表盘，适合轻量协作与效率工具。",
+      "layout_archetype": "bento",
+      "palette": {
+        "bg": "#f4f5fb",
+        "surface": "#ffffff",
+        "text": "#1f2430",
+        "muted": "#6b7285",
+        "accent": "#e25744",
+        "border": "#e2e5f0"
+      },
+      "typography": {
+        "heading": "亲和圆体无衬线 32–44px，600 字重",
+        "body": "无衬线 15px，行高 1.65",
+        "scale": "1.25 轻快层级对比"
+      },
+      "anti_ai_rules": [
+        "严禁蓝紫渐变与重投影",
+        "严禁过多高饱和色块互相争抢",
+        "严禁每屏堆满超过七个模块"
+      ],
+      "design_spec_prompt": "视觉基调：雾白 #f4f5fb 底面，纯白便当卡片 #ffffff，深灰蓝文字 #1f2430，珊瑚橙 #e25744 做主行动，点缀薄荷与淡黄，整体轻盈柔和。字体：标题用亲和圆体无衬线 32–44px、字重 600，正文 15px、行高 1.65。栅格：4 列便当格，混合 1×1、2×1、2×2 卡片，间距 16px，每屏不超过七个模块。组件：大圆角 20–24px、柔和投影、图标胶囊、状态徽标。动效：仅悬停 3px 抬升与 180ms 弹性过渡，禁止杂乱动效。",
+      "preview_mockup": {
+        "brand": "暖格协作",
+        "headline": "把团队事务排进一格一格",
+        "subtitle": "轻量项目与日程便当盒",
+        "cta": "免费试用",
+        "nav": ["工作台", "日历", "模板"],
+        "metrics": [
+          {"label": "待办完成", "value": "86%"},
+          {"label": "活跃小组", "value": "14"}
+        ],
+        "cards": [
+          {"tag": "今日", "title": "晨会速记", "desc": "三分钟同步每个人的节奏"},
+          {"tag": "协作", "title": "灵感收集格", "desc": "随手贴上一闪而过的点子"}
+        ]
+      },
+      "references": [
+        {"title": "Notion 官方站点", "url": "https://www.notion.so", "note": "参考模块化仪表盘与亲和留白"},
+        {"title": "Linear 官方站点", "url": "https://linear.app", "note": "观察产品界面中卡片比例与轻量层次"}
+      ]
+    }
+  ]
+}
