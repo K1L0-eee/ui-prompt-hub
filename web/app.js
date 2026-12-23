@@ -43,6 +43,13 @@
     ingestBusy: false,
   };
 
+  const FAV_KEY = 'ui_prompt_hub_favs_v1';
+  try { const saved = JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); state.favorites = new Set(safeArray(saved).map(strValue => String(strValue))); } catch (err) { state.favorites = new Set(); }
+  state.favoritesOnly = false;
+  state.compare = [];
+  state.backlog = [];
+  state.backlogFilter = 'pending';
+
   /* -------------------------------------------------------------- Helpers */
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -249,7 +256,7 @@
 
   /* ------------------------------------------------------------ Facets/UI */
   function hasActiveFilters() {
-    return Boolean(state.q || state.category || state.vibe || state.framework || state.color);
+    return Boolean(state.q || state.category || state.vibe || state.framework || state.color || state.favoritesOnly);
   }
 
   function activeDrawerCount() {
@@ -258,6 +265,10 @@
 
   function syncFilterUI() {
     const searchInput = $('#searchInput');
+    const favFilter = $('#favoriteFilter');
+    favFilter.textContent = `仅看收藏 (${state.favorites.size})`;
+    favFilter.setAttribute('aria-pressed', String(state.favoritesOnly));
+    favFilter.classList.toggle('is-active', state.favoritesOnly);
     $('#clearFilters').hidden = !hasActiveFilters();
     $('#clearSearch').hidden = !searchInput.value;
 
@@ -401,7 +412,7 @@
   }
 
   function clearAllFilters() {
-    state.q = ''; state.category = ''; state.vibe = ''; state.framework = ''; state.color = '';
+    state.q = ''; state.category = ''; state.vibe = ''; state.framework = ''; state.color = ''; state.favoritesOnly = false;
     $('#searchInput').value = '';
     applyFilters();
   }
@@ -517,7 +528,7 @@
     const grid = $('#styleGrid');
     const box = $('#stateBox');
     grid.replaceChildren();
-    const styles = state.styles;
+    const styles = state.favoritesOnly ? state.styles.filter((style) => state.favorites.has(str(style.id))) : state.styles;
 
     if (!styles.length) {
       grid.hidden = true;
@@ -582,6 +593,7 @@
     preview.append(hit);
 
     const overlay = el('div', 'card-overlay');
+    const favorite = makeFavoriteButton(style, 'card-favorite');
     const title = el('h3', 'overlay-title', str(style.name) || '未命名风格');
     const actions = el('div', 'overlay-actions');
     const promptBtn = el('button', 'overlay-btn overlay-btn-primary', '生成提示词');
@@ -591,7 +603,11 @@
       e.stopPropagation();
       openDetail(style, { focusGenerator: true });
     });
-    actions.append(promptBtn);
+    const compareBtn = el('button', 'overlay-btn overlay-btn-ghost', state.compare.some((item) => str(item.id) === str(style.id)) ? '已对比 ✓' : '对比');
+    compareBtn.type = 'button';
+    compareBtn.setAttribute('aria-pressed', String(state.compare.some((item) => str(item.id) === str(style.id))));
+    compareBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleCompare(style); });
+    actions.append(promptBtn, compareBtn);
 
     const href = firstRefUrl(style);
     if (href) {
@@ -603,7 +619,7 @@
       link.addEventListener('click', (e) => e.stopPropagation());
       actions.append(link);
     }
-    overlay.append(title, actions);
+    overlay.append(favorite, title, actions);
     preview.append(overlay);
 
     const info = el('div', 'card-info');
@@ -643,6 +659,7 @@
     $('#detailArch').textContent = `${arch[0]} · ${arch[1]}`;
     $('#detailFw').textContent = formatFrameworks(style.frameworks);
     $('#detailTitle').textContent = str(style.name) || '未命名风格';
+    syncFavoriteButton($('#detailFavorite'), style);
 
     const shotBlock = $('#detailShotBlock');
     const shotImg = $('#detailShotImg');
@@ -939,10 +956,11 @@
   }
 
   /* ---------------------------------------------------------- Ingest modal */
-  function openIngest() {
+  function openIngest(url) {
     const dlg = $('#ingestDialog');
     const form = $('#ingestForm');
     if (form) form.reset();
+    if (typeof url === 'string') $('#ingestUrl').value = url;
     clearFieldError($('#ingestUrl'), $('#ingestUrlError'));
     const errorBox = $('#ingestError');
     if (errorBox) { errorBox.hidden = true; errorBox.textContent = ''; }
@@ -1088,6 +1106,134 @@
     }
   }
 
+  /* ---------------------------------------------------------- V4 tools */
+  function syncFavoriteButton(button, style) {
+    const active = state.favorites.has(str(style.id));
+    button.textContent = active ? '♥' : '♡';
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+    button.setAttribute('aria-label', `${active ? '取消收藏' : '收藏'} ${str(style.name)}`);
+  }
+
+  function makeFavoriteButton(style, className) {
+    const button = el('button', `favorite-btn ${className}`);
+    button.type = 'button';
+    syncFavoriteButton(button, style);
+    button.addEventListener('click', (event) => { event.stopPropagation(); toggleFavorite(style); });
+    return button;
+  }
+
+  function toggleFavorite(style) {
+    if (!style) return;
+    const id = str(style.id);
+    if (state.favorites.has(id)) state.favorites.delete(id); else state.favorites.add(id);
+    try { localStorage.setItem(FAV_KEY, JSON.stringify([...state.favorites])); } catch (err) { toast('收藏无法保存到本地'); }
+    syncFilterUI();
+    if (state.detail && str(state.detail.id) === id) syncFavoriteButton($('#detailFavorite'), style);
+    renderGrid();
+  }
+
+  function toggleCompare(style) {
+    const index = state.compare.findIndex((item) => str(item.id) === str(style.id));
+    if (index >= 0) state.compare.splice(index, 1);
+    else if (state.compare.length < 2) state.compare.push(style);
+    else { toast('最多选择两套风格进行对比'); return; }
+    syncCompare(); renderGrid();
+  }
+
+  function syncCompare() {
+    $('#compareBar').hidden = !state.compare.length;
+    $('#compareNames').textContent = state.compare.map((item) => str(item.name)).join('  /  ');
+    $('#startCompare').textContent = `开始对比 (${state.compare.length}/2)`;
+  }
+
+  function openCompare() {
+    const columns = $('#compareColumns');
+    columns.replaceChildren();
+    state.compare.forEach((style) => {
+      const col = el('section', 'compare-column');
+      col.append(el('h3', '', str(style.name) || '未命名风格'));
+      const visual = el('div', 'compare-visual');
+      const url = safeScreenshotUrl(style);
+      if (url) {
+        const img = el('img', 'shot-photo'); img.src = url; img.alt = `${str(style.name)} 官网截图`;
+        img.addEventListener('error', () => img.replaceWith(renderPreview(style)), { once: true }); visual.append(img);
+      } else visual.append(renderPreview(style));
+      col.append(visual, el('h4', '', '六色色卡'));
+      const colors = el('div', 'compare-colors');
+      PALETTE_KEYS.forEach((key) => { const hex = safeHex((style.palette || {})[key], PALETTE_FALLBACK[key]); const item = el('span', 'compare-color'); const chip = el('i'); chip.style.background = hex; item.append(chip, el('span', '', hex)); colors.append(item); });
+      col.append(colors, el('h4', '', '排版要点'));
+      const typo = style.typography || {};
+      col.append(el('p', 'compare-copy', `标题：${str(typo.heading) || '—'} · 正文：${str(typo.body) || '—'} · 层级：${str(typo.scale) || '—'}`), el('h4', '', '反 AI 味禁令'));
+      const rules = el('ul', 'rule-list');
+      const entries = safeArray(style.anti_ai_rules).filter((rule) => str(rule).trim());
+      (entries.length ? entries : ['保持克制，避免套用通用模板化视觉。']).forEach((rule) => rules.append(el('li', '', str(rule))));
+      const button = el('button', 'btn btn-primary btn-pill', '打开生成器'); button.type = 'button';
+      button.addEventListener('click', () => { closeDialog($('#compareDialog')); openDetail(style, { focusGenerator: true }); });
+      col.append(rules, button); columns.append(col);
+    });
+    if (state.compare.length === 1) columns.append(el('div', 'compare-placeholder', '再选择一套风格，即可并排比较'));
+    showDialog($('#compareDialog'));
+  }
+
+  function starterUrl(download) {
+    const params = new URLSearchParams({ goal: $('#genGoal').value.trim() });
+    if (download) params.set('download', '1');
+    return `/api/styles/${encodeURIComponent(str(state.detail.id))}/starter-html?${params}`;
+  }
+
+  async function copyStarter() {
+    if (!state.detail) return;
+    const button = $('#copyStarter'); button.disabled = true;
+    try {
+      const response = await fetch(starterUrl(false));
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      if (!await copyText(await response.text())) throw new Error('剪贴板不可用');
+      toast('HTML 骨架已复制');
+    } catch (err) { toast(`复制 HTML 骨架失败：${err.message}`); }
+    finally { button.disabled = false; }
+  }
+
+  async function openBacklog() {
+    state.backlogFilter = 'pending';
+    $('#backlogCounts').textContent = '';
+    $('#backlogTabs').replaceChildren();
+    $('#backlogList').textContent = '正在加载储备库…';
+    showDialog($('#backlogDialog'));
+    try {
+      const data = await api('/api/backlog');
+      state.backlog = safeArray(Array.isArray(data) ? data : data.items).filter((item) => item && typeof item === 'object');
+      renderBacklog();
+    } catch (err) { $('#backlogList').textContent = `储备库加载失败：${err.message}`; }
+  }
+
+  function renderBacklog() {
+    const items = state.backlog;
+    const published = items.filter((item) => item.status === 'published').length;
+    $('#backlogCounts').textContent = `总计 ${items.length}  /  已发布 ${published}  /  待发布 ${items.length - published}`;
+    const tabs = $('#backlogTabs'); tabs.replaceChildren();
+    [['pending', '待发布'], ['published', '已发布'], ['all', '全部']].forEach(([value, label]) => {
+      const button = el('button', 'backlog-tab', label); button.type = 'button';
+      button.classList.toggle('is-active', state.backlogFilter === value);
+      button.setAttribute('aria-pressed', String(state.backlogFilter === value));
+      button.addEventListener('click', () => { state.backlogFilter = value; renderBacklog(); }); tabs.append(button);
+    });
+    const list = $('#backlogList'); list.replaceChildren();
+    const visible = items.filter((item) => state.backlogFilter === 'all' || (state.backlogFilter === 'published' ? item.status === 'published' : item.status !== 'published'));
+    if (!visible.length) list.append(el('p', 'backlog-empty', '此分类暂无网站。'));
+    visible.forEach((item) => {
+      const row = el('div', 'backlog-row'); const info = el('div', 'backlog-info');
+      const href = safeExternalUrl(item.url);
+      if (href) { const link = el('a', 'backlog-name', str(item.name) || href); link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer'; info.append(link); }
+      else info.append(el('span', 'backlog-name', str(item.name) || '未命名网站'));
+      info.append(el('span', 'backlog-group', str(item.group) || '未分组'));
+      const publishedItem = item.status === 'published';
+      row.append(info, el('span', `backlog-status${publishedItem ? ' is-published' : ''}`, publishedItem ? '已发布' : '待发布'));
+      if (!publishedItem && href) { const button = el('button', 'btn btn-outline btn-sm', '去收录'); button.type = 'button'; button.addEventListener('click', () => { closeDialog($('#backlogDialog')); openIngest(href); }); row.append(button); }
+      list.append(row);
+    });
+  }
+
   /* ----------------------------------------------------------------- Events */
   function bindEvents() {
     const searchInput = $('#searchInput');
@@ -1147,7 +1293,14 @@
       syncFilterUI();
     });
 
-    $('#openIngest').addEventListener('click', openIngest);
+    $('#openIngest').addEventListener('click', () => openIngest());
+    $('#openBacklog').addEventListener('click', openBacklog);
+    $('#favoriteFilter').addEventListener('click', () => { state.favoritesOnly = !state.favoritesOnly; syncFilterUI(); renderGrid(); });
+    $('#detailFavorite').addEventListener('click', () => toggleFavorite(state.detail));
+    $('#clearCompare').addEventListener('click', () => { state.compare = []; syncCompare(); renderGrid(); });
+    $('#startCompare').addEventListener('click', openCompare);
+    $('#downloadStarter').addEventListener('click', () => { if (state.detail) window.location.assign(starterUrl(true)); });
+    $('#copyStarter').addEventListener('click', copyStarter);
     $('#openFeedbackFooter').addEventListener('click', openFeedback);
 
     // Dialogs: backdrop click + explicit close buttons

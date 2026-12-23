@@ -30,6 +30,7 @@
       </div>
 
       <div class="header-actions">
+        <button class="btn btn-outline btn-pill" type="button" id="openBacklog">储备库</button>
         <button class="btn btn-primary btn-pill" type="button" id="openIngest">
           <span class="btn-plus" aria-hidden="true">+</span>收录网站
         </button>
@@ -40,6 +41,7 @@
   <div class="subnav">
     <div class="wrap subnav-inner">
       <nav class="cat-tabs" id="categoryTabs" aria-label="风格分类"></nav>
+      <button type="button" class="favorite-filter" id="favoriteFilter" aria-pressed="false">仅看收藏 (0)</button>
       <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filterDrawer">
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M3 5h14M5.5 10h9M8 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
@@ -112,7 +114,7 @@
             <span id="detailArch"></span><span aria-hidden="true">·</span>
             <span id="detailFw"></span>
           </p>
-          <h2 id="detailTitle"></h2>
+          <div class="detail-title-row"><h2 id="detailTitle"></h2><button type="button" class="favorite-btn detail-favorite" id="detailFavorite" aria-label="收藏风格" aria-pressed="false">♡</button></div>
         </div>
         <button class="icon-btn" type="button" data-close-dialog aria-label="关闭详情弹窗">✕</button>
       </header>
@@ -229,6 +231,7 @@
                 <span id="genSubmitText">生成专属提示词</span>
               </button>
             </form>
+            <div class="starter-actions"><button type="button" class="btn btn-outline" id="downloadStarter">下载 HTML 骨架</button><button type="button" class="btn btn-outline" id="copyStarter">复制 HTML 骨架</button></div>
 
             <div class="gen-empty" id="genEmpty">
               <span class="mono">OUTPUT</span>
@@ -253,6 +256,12 @@
       </div>
     </div>
   </dialog>
+
+  <aside class="compare-bar" id="compareBar" hidden aria-label="风格对比">
+    <span id="compareNames"></span><button type="button" class="btn btn-primary btn-pill" id="startCompare">开始对比 (0/2)</button><button type="button" class="btn-text" id="clearCompare">清空</button>
+  </aside>
+  <dialog id="compareDialog" class="modal modal-compare" aria-labelledby="compareTitle"><div class="modal-shell v4-shell"><header class="modal-head"><div><p class="eyebrow">SIDE BY SIDE</p><h2 id="compareTitle">风格对比</h2></div><button class="icon-btn" type="button" data-close-dialog aria-label="关闭对比">✕</button></header><div class="compare-columns" id="compareColumns"></div></div></dialog>
+  <dialog id="backlogDialog" class="modal modal-backlog" aria-labelledby="backlogTitle"><div class="modal-shell v4-shell"><header class="modal-head"><div><p class="eyebrow">BACKLOG</p><h2 id="backlogTitle">待发布储备库</h2></div><button class="icon-btn" type="button" data-close-dialog aria-label="关闭储备库">✕</button></header><div class="backlog-content"><div class="backlog-counts" id="backlogCounts"></div><div class="backlog-tabs" id="backlogTabs" role="group" aria-label="筛选储备库"></div><div id="backlogList" aria-live="polite"></div></div></div></dialog>
 
   <dialog id="ingestDialog" class="modal modal-ingest" aria-labelledby="ingestTitle">
     <div class="modal-shell ingest-shell">
