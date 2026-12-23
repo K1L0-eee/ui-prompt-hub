@@ -11,6 +11,9 @@
     ink: ['水墨卷轴', 'INK'], paper: ['纸感卡片', 'PAPER'], brutal: ['粗野冲击', 'BRUTAL'],
     swiss: ['国际网格', 'SWISS'], glass: ['毛玻璃', 'GLASS'], pixel: ['像素街机', 'PIXEL'],
     terminal: ['终端数据', 'TERMINAL'], botanical: ['植物手作', 'BOTANICAL'], bento: ['便当模块', 'BENTO'],
+    sketch: ['手绘简笔', 'SKETCH'], 'retro-os': ['复古桌面', 'RETRO OS'],
+    'poster-dark': ['暗黑海报', 'POSTER'], handheld: ['潮玩掌机', 'HANDHELD'],
+    'museum-dark': ['数字展馆', 'MUSEUM'],
   };
   const COLOR_LABELS = {
     'yellow-dark': '警戒黄', obsidian: '黑曜石', 'warm-paper': '暖纸', 'acid-green': '酸性绿',

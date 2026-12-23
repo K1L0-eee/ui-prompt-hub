@@ -1374,3 +1374,216 @@ body:has(dialog[open]) { overflow: hidden; }
   line-height: 1.4;
   text-decoration: none;
 }
+
+/* ------------------------------------ Screenshot-aligned archetype demos */
+.mini[data-arch="sketch"] {
+  background: #ffffff;
+  color: #111111;
+  border: 1.5px solid #111111;
+}
+
+.mini[data-arch="sketch"] .mini-deco {
+  display: none;
+}
+
+.mini[data-arch="sketch"] .mini-top {
+  border-bottom: 1.5px dashed #111111;
+}
+
+.mini[data-arch="sketch"] .mini-brand-dot {
+  background: #ffffff;
+  border: 1.5px solid #111111;
+  border-radius: 50% 42% 58% 45%;
+}
+
+.mini[data-arch="sketch"] .mini-h {
+  font-family: "KaiTi", "STKaiti", "Kaiti SC", "DFKai-SB", "Comic Sans MS", cursive;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #111111;
+  text-decoration: underline wavy rgba(17, 17, 17, 0.28);
+  text-underline-offset: 4px;
+}
+
+.mini[data-arch="sketch"] .mini-cta {
+  background: #ffffff;
+  color: #111111;
+  border: 1.5px solid #111111;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  font-family: "KaiTi", "STKaiti", cursive;
+  font-weight: 700;
+}
+
+.mini[data-arch="sketch"] .mini-cta-ghost {
+  border: 1.5px dashed #111111;
+  border-radius: 15px 225px 15px 255px / 225px 15px 255px 15px;
+  color: #111111;
+  background: transparent;
+}
+
+.mini[data-arch="sketch"] .mini-metric,
+.mini[data-arch="sketch"] .mini-card {
+  background: #ffffff;
+  border: 1.5px solid #111111;
+  border-radius: 18px 8px 16px 10px / 10px 16px 8px 18px;
+  box-shadow: none;
+}
+
+.mini[data-arch="sketch"] .mini-tag {
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid #111111;
+  font-family: "KaiTi", "STKaiti", cursive;
+}
+
+/* Retro 90s Blush Desktop OS */
+.mini[data-arch="retro-os"] {
+  background: #f5dad6;
+  padding: 12px;
+}
+
+.mini[data-arch="retro-os"] .mini-inner {
+  background: #ffffff;
+  border: 1.5px solid #111111;
+  box-shadow: 3px 3px 0 #111111;
+  border-radius: 0;
+  padding: 10px;
+}
+
+.mini[data-arch="retro-os"] .mini-top {
+  border-bottom: 1.5px solid #111111;
+  padding-bottom: 6px;
+}
+
+.mini[data-arch="retro-os"] .mini-brand-dot {
+  border-radius: 0;
+  background: #111111;
+}
+
+.mini[data-arch="retro-os"] .mini-cta {
+  background: #8ad3db;
+  color: #111111;
+  border: 1.5px solid #111111;
+  border-radius: 0;
+  box-shadow: 2px 2px 0 #111111;
+}
+
+.mini[data-arch="retro-os"] .mini-card,
+.mini[data-arch="retro-os"] .mini-metric {
+  border: 1px solid #111111;
+  border-radius: 0;
+  background: #fffafa;
+}
+
+/* Dark Hollow-Outlined Industrial Poster */
+.mini[data-arch="poster-dark"] {
+  background: #141517;
+  color: #ffffff;
+}
+
+.mini[data-arch="poster-dark"] .mini-h {
+  color: transparent;
+  -webkit-text-stroke: 1.25px #ffffff;
+  letter-spacing: 0.08em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.mini[data-arch="poster-dark"] .mini-sub {
+  color: #ff4500;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.mini[data-arch="poster-dark"] .mini-cta {
+  background: transparent;
+  color: #ff4500;
+  border: 1px solid #ff4500;
+  border-radius: 0;
+}
+
+.mini[data-arch="poster-dark"] .mini-card,
+.mini[data-arch="poster-dark"] .mini-metric {
+  background: rgba(30, 32, 36, 0.9);
+  border: 1px solid #33373f;
+  border-radius: 0;
+}
+
+.mini[data-arch="poster-dark"] .mini-tag {
+  color: #ff4500;
+  background: rgba(255, 69, 0, 0.14);
+  border-radius: 0;
+}
+
+/* Slate + Yellow Toy Handheld */
+.mini[data-arch="handheld"] {
+  background: #6f7680;
+  color: #ffffff;
+}
+
+.mini[data-arch="handheld"] .mini-h {
+  color: #ffffff;
+  font-weight: 900;
+}
+
+.mini[data-arch="handheld"] .mini-cta {
+  background: #1a1a1a;
+  color: #ffc800;
+  border: 2px solid #ffc800;
+  border-radius: 6px;
+  font-weight: 800;
+  transform: rotate(-2deg);
+}
+
+.mini[data-arch="handheld"] .mini-card,
+.mini[data-arch="handheld"] .mini-metric {
+  background: #ffc800;
+  color: #1a1a1a;
+  border: 2px solid #1a1a1a;
+  border-radius: 10px;
+}
+
+.mini[data-arch="handheld"] .mini-cd,
+.mini[data-arch="handheld"] .mini-metric-l {
+  color: #3f381a;
+}
+
+.mini[data-arch="handheld"] .mini-tag {
+  background: #1a1a1a;
+  color: #ffc800;
+}
+
+/* Pitch-Black Digital Museum */
+.mini[data-arch="museum-dark"] {
+  background: #0e0b0a;
+  color: #ffffff;
+}
+
+.mini[data-arch="museum-dark"] .mini-cta {
+  background: #b81d1d;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+}
+
+.mini[data-arch="museum-dark"] .mini-card,
+.mini[data-arch="museum-dark"] .mini-metric {
+  background: #1d1918;
+  border: 1px solid #3a3230;
+  border-radius: 0;
+}
+
+.mini[data-arch="museum-dark"] .mini-card:first-child {
+  background: #b81d1d;
+  border-color: #b81d1d;
+}
+
+.mini[data-arch="museum-dark"] .mini-card:first-child .mini-cd {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Slight extra polish for brutal pink+black */
+.mini[data-arch="brutal"] .mini-tag {
+  background: #ff90e8;
+  color: #000000;
+  border: 1px solid #000000;
+}
