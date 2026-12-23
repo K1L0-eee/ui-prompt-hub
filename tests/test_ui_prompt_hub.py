@@ -111,9 +111,17 @@ class HTTPTests(unittest.TestCase):
                             {"Content-Type": "application/json"})
 
     def test_static_and_traversal(self):
+        shots = self.web / "screenshots"
+        shots.mkdir(exist_ok=True)
+        (shots / "demo.png").write_bytes(b"\x89PNG\r\n\x1a\n")
         for path in ("/", "/styles.css", "/app.js"):
             self.assertEqual(self.request("GET", path)[0], 200)
-        for path in ("/../styles.json", "/%2e%2e/styles.json", "/%2f..%2fstyles.json", "/web/index.html"):
+        status, _, mime = self.request("GET", "/screenshots/demo.png")
+        self.assertEqual(status, 200)
+        self.assertEqual(mime, "image/png")
+        for path in ("/../styles.json", "/%2e%2e/styles.json", "/%2f..%2fstyles.json",
+                     "/web/index.html", "/screenshots/../styles.json",
+                     "/screenshots/%2e%2e/index.html", "/screenshots/bad.svg"):
             self.assertEqual(self.request("GET", path)[0], 404)
 
     def test_styles_and_filters(self):

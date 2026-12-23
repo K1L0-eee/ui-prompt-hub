@@ -2,6 +2,726 @@
   "version": 1,
   "styles": [
     {
+      "id": "retro-summer-os",
+      "name": "复古夏日桌面窗口风",
+      "category": "创意与艺术",
+      "vibes": [
+        "复古",
+        "拟物",
+        "轻盈",
+        "玩趣",
+        "窗口"
+      ],
+      "color_group": "warm-paper",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "模拟早期个人电脑桌面的米白窗口、1px 黑色实线边框与明快珊瑚点缀，自带松弛的夏日海滨氛围。",
+      "layout_archetype": "paper",
+      "palette": {
+        "bg": "#f6efe4",
+        "surface": "#fffaf2",
+        "text": "#1c1917",
+        "muted": "#6b5e54",
+        "accent": "#e46c5b",
+        "border": "#1c1917"
+      },
+      "typography": {
+        "heading": "几何无衬线标题搭配标题栏等宽标签",
+        "body": "清晰黑体正文 + 复古像素/等宽小字",
+        "scale": "1.2 紧凑桌面层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用现代毛玻璃发光背景或蓝紫渐变",
+        "严禁把窗口边框做成模糊软阴影大圆角卡片",
+        "保持 1px-2px 实体硬边与小幅偏移阴影"
+      ],
+      "design_spec_prompt": "视觉基调：复古个人电脑桌面美学。底色 65% 采用温暖奶油纸色 #f6efe4，窗口面板 25% 使用 #fffaf2 并配 1px-2px 纯黑硬边框 #1c1917 与 3px 硬偏移投影；强调色 10% 采用珊瑚橙红 #e46c5b 用于播放按钮、激活标签与顶部状态点。布局骨架：顶部仿系统菜单栏（左侧菜单、右侧时钟），主体为可重叠感的窗口卡片（带标题栏关闭/最小化装饰方块），内部用简洁列表与双栏卡片承载内容。动效克制：按钮按下时做 2px 位移反馈，禁用多余悬浮模糊与粒子动画。",
+      "preview_mockup": {
+        "brand": "晴空电台",
+        "headline": "午后海风 FM",
+        "subtitle": "复古桌面感音乐与灵感播放室",
+        "cta": "开始收听",
+        "nav": [
+          "电台",
+          "歌单",
+          "便签"
+        ],
+        "metrics": [
+          {
+            "label": "在线",
+            "value": "1.4k"
+          },
+          {
+            "label": "频道",
+            "value": "06"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "CH-01",
+            "title": "海盐汽水频率",
+            "desc": "轻松 City-Pop 循环"
+          },
+          {
+            "tag": "CH-02",
+            "title": "落日公路笔记",
+            "desc": "低保真器乐精选"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "Poolsuite 参考外链",
+          "url": "https://poolsuite.net/",
+          "note": "体验复古夏日桌面窗口氛围"
+        }
+      ],
+      "screenshot": "/screenshots/retro-summer-os.png"
+    },
+    {
+      "id": "geek-notebook-saas",
+      "name": "极客手绘文档工作台风",
+      "category": "工具与SaaS",
+      "vibes": [
+        "轻盈",
+        "清晰",
+        "友好",
+        "网格",
+        "文档"
+      ],
+      "color_group": "warm-paper",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "以暖灰米纸为底、清晰描边模块与醒目橙色行动按钮组织的开发者产品站，理性中带幽默感。",
+      "layout_archetype": "bento",
+      "palette": {
+        "bg": "#f3f4ef",
+        "surface": "#ffffff",
+        "text": "#1d1f27",
+        "muted": "#5c606a",
+        "accent": "#f54e00",
+        "border": "#d0d1c9"
+      },
+      "typography": {
+        "heading": "紧凑粗黑体，强调直接口语化标题",
+        "body": "高可读无衬线体 + 代码等宽字段",
+        "scale": "1.25 清晰产品层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用千篇一律的深色星空发光 SaaS 模板",
+        "严禁把所有文案写成空洞营销术语",
+        "主按钮坚持高对比实体按钮，禁用渐变"
+      ],
+      "design_spec_prompt": "视觉基调：理性又接地气的开发者文档型产品风。大面积 70% 使用暖灰纸底 #f3f4ef，内容模块 22% 使用纯白 #ffffff 配 1px #d0d1c9 细边框与 8px 中等圆角；强调色 8% 使用高识别橙色 #f54e00 仅作主 CTA 与状态标记。布局骨架：顶栏精简导航加右侧行动按钮，首屏采用左文案右结构化示意图的双栏构图，下方用不等宽 Bento 栅格展示核心能力与数据对比。组件质感：微弱底部硬边框增强按钮按压感，表单与代码块边界利落，保持充足留白与清晰信息密度。",
+      "preview_mockup": {
+        "brand": "拾格工坊",
+        "headline": "把产品数据聊清楚",
+        "subtitle": "面向小团队的开源分析与实验笔记本",
+        "cta": "免费试用",
+        "nav": [
+          "文档",
+          "定价",
+          "更新"
+        ],
+        "metrics": [
+          {
+            "label": "事件",
+            "value": "2.8M"
+          },
+          {
+            "label": "延迟",
+            "value": "42ms"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "SDK",
+            "title": "一行脚本接入",
+            "desc": "零侵入埋点与看板"
+          },
+          {
+            "tag": "LAB",
+            "title": "对照实验报告",
+            "desc": "清晰转化漏斗视图"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "PostHog 参考外链",
+          "url": "https://posthog.com/",
+          "note": "体验暖灰文档型开发者产品站"
+        }
+      ],
+      "screenshot": "/screenshots/geek-notebook-saas.png"
+    },
+    {
+      "id": "nordic-hardware-spec",
+      "name": "北欧工业硬件说明书风",
+      "category": "电商与品牌",
+      "vibes": [
+        "极简",
+        "瑞士",
+        "网格",
+        "硬件",
+        "精准"
+      ],
+      "color_group": "ink-neutral",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "极度克制的浅灰画布、严谨的参数表格网格与高饱和工业橙单点缀，像一份精密硬件说明书。",
+      "layout_archetype": "swiss",
+      "palette": {
+        "bg": "#eaeae8",
+        "surface": "#f6f6f4",
+        "text": "#141414",
+        "muted": "#5e5e5a",
+        "accent": "#ff4f00",
+        "border": "#c8c8c4"
+      },
+      "typography": {
+        "heading": "全等宽或新无衬线体，克制字号差",
+        "body": "等宽参数表 + 小号精准说明文字",
+        "scale": "1.15 精密手册层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用大圆角阴影卡片与浮夸装饰图标",
+        "严禁叠加多重彩色渐变背景",
+        "网格分割线必须对齐，严禁随意居中散落"
+      ],
+      "design_spec_prompt": "视觉基调：北欧工业设计与设备手册美学。画布 75% 采用冷暖中性的工业浅灰 #eaeae8，信息区块 20% 采用微亮 #f6f6f4 与 1px 贯通细线 #c8c8c4 划分边界；全局仅用 5% 信号橙 #ff4f00 标记关键参数、编号或购买按钮。布局骨架：严格的 12 列瑞士网格，顶部细长导航带型号编号，主体通过大面积产品留白区与紧凑的参数规格矩阵形成节奏对比。组件质感：全直角或 2px 极小圆角，纯色平面无投影，所有数值右对齐并使用 tabular-nums，悬停仅做颜色反转。",
+      "preview_mockup": {
+        "brand": "声格实验室",
+        "headline": "S-04 便携采样器",
+        "subtitle": "轻量铝合金机身 · 128 步序列引擎",
+        "cta": "查看规格",
+        "nav": [
+          "型号",
+          "参数",
+          "手册"
+        ],
+        "metrics": [
+          {
+            "label": "重量",
+            "value": "460g"
+          },
+          {
+            "label": "采样",
+            "value": "48kHz"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "IO-01",
+            "title": "双通道立体声输入",
+            "desc": "3.5mm 与 USB-C 直连"
+          },
+          {
+            "tag": "PW-02",
+            "title": "超长离线续航",
+            "desc": "单次充电连续 16 小时"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "Teenage Engineering EP-133",
+          "url": "https://teenage.engineering/products/ep-133",
+          "note": "体验北欧工业硬件与手册排版"
+        }
+      ],
+      "screenshot": "/screenshots/nordic-hardware-spec.png"
+    },
+    {
+      "id": "creator-pop-brutal",
+      "name": "撞色创作者市集粗野风",
+      "category": "电商与品牌",
+      "vibes": [
+        "粗野",
+        "撞色",
+        "高对比",
+        "硬边",
+        "潮流"
+      ],
+      "color_group": "acid-green",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "大胆的纯黑粗描边、平铺荧光撞色与硬偏移阴影，充满独立创作者与数字市集的生命力。",
+      "layout_archetype": "brutal",
+      "palette": {
+        "bg": "#f4f4f0",
+        "surface": "#ffffff",
+        "text": "#000000",
+        "muted": "#424242",
+        "accent": "#23a094",
+        "border": "#000000"
+      },
+      "typography": {
+        "heading": "超大号紧凑无衬线体，强视觉冲击",
+        "body": "清晰黑体正文 + 粗描边标签数字",
+        "scale": "1.333 强烈标题反差"
+      },
+      "anti_ai_rules": [
+        "严禁使用柔和弥散阴影和毛玻璃模糊",
+        "严禁使用灰蒙蒙低对比按钮",
+        "撞色面积要克制分区，避免杂乱无章"
+      ],
+      "design_spec_prompt": "视觉基调：新粗野主义数字市集风。主体底色采用高明度米白 #f4f4f0 与纯白卡片 #ffffff，所有容器与按钮统一使用 2px 纯黑实线边框 #000000 与 4px 4px 0 #000000 硬偏移投影；强调色使用湖绿 #23a094 搭配少量亮黄/粉标签做分区撞色。布局骨架：满宽双栏首屏（大标题配醒目单按钮），下方以规整 3-4 列商品卡展示数字作品，每张卡片含高饱和封面块、作者小标、价格贴纸与简洁摘要。交互反馈：悬停卡片与按钮时沿对角线微抬或压下并调整偏移投影，爽快干脆。",
+      "preview_mockup": {
+        "brand": "集物市集",
+        "headline": "把好点子直接卖出去",
+        "subtitle": "独立设计师与开发者的数字小店",
+        "cta": "立即开店",
+        "nav": [
+          "发现",
+          "模板",
+          "作者"
+        ],
+        "metrics": [
+          {
+            "label": "作品",
+            "value": "3.2k"
+          },
+          {
+            "label": "分成",
+            "value": "90%"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "¥39",
+            "title": "矢量图标包 200+",
+            "desc": "可商用线条与面性图标"
+          },
+          {
+            "tag": "¥68",
+            "title": "极简简历模板集",
+            "desc": "适配打印与在线展示"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "Gumroad 参考外链",
+          "url": "https://gumroad.com/",
+          "note": "体验大胆撞色粗描边市集风"
+        }
+      ],
+      "screenshot": "/screenshots/creator-pop-brutal.png"
+    },
+    {
+      "id": "handheld-yellow-pop",
+      "name": "掌机明黄像素玩趣风",
+      "category": "游戏与娱乐",
+      "vibes": [
+        "复古",
+        "像素",
+        "高对比",
+        "玩趣",
+        "鲜明"
+      ],
+      "color_group": "yellow-dark",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "高饱和明黄主视觉与深炭像素块面碰撞，搭配硬边圆角和趣味节奏感，极具独立游戏气质。",
+      "layout_archetype": "pixel",
+      "palette": {
+        "bg": "#ffc500",
+        "surface": "#fff7d1",
+        "text": "#1f1d1a",
+        "muted": "#574e38",
+        "accent": "#1f1d1a",
+        "border": "#1f1d1a"
+      },
+      "typography": {
+        "heading": "厚重圆润标题或像素点阵装饰字",
+        "body": "清晰黑体正文 + 等宽编号",
+        "scale": "1.25 明快节奏层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用暗黑霓虹紫赛博风",
+        "严禁模糊阴影与渐变按钮",
+        "确保黄底黑字对比度清晰锐利"
+      ],
+      "design_spec_prompt": "视觉基调：独立掌机玩具感与明快像素风。大面积 65% 使用高能量明黄 #ffc500（内容阅读区切换为奶黄 #fff7d1 保障舒适度），结构与文字统一采用深炭黑 #1f1d1a 形成极高对比度。布局骨架：顶部居中简洁徽标与三项导航，首屏大面积视觉展示配合简短俏皮副标题与胶囊主按钮，下方用整齐棋盘格卡片呈现游戏卡带/功能亮点。组件质感：2px 实体黑边框、12px 友好圆角、像素感阶梯装饰与按键下压动效，传递轻松好玩且克制的工业玩趣美学。",
+      "preview_mockup": {
+        "brand": "摇杆盒",
+        "headline": "口袋里的小惊喜",
+        "subtitle": "每周解锁一款古怪有趣的迷你游戏",
+        "cta": "查看游戏",
+        "nav": [
+          "掌机",
+          "游戏",
+          "日记"
+        ],
+        "metrics": [
+          {
+            "label": "季票",
+            "value": "24款"
+          },
+          {
+            "label": "屏幕",
+            "value": "1-bit"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "S1-01",
+            "title": "发条灯塔",
+            "desc": "单键节奏解谜小品"
+          },
+          {
+            "tag": "S1-02",
+            "title": "云端邮差",
+            "desc": "像素风滑翔送信"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "Playdate 参考外链",
+          "url": "https://play.date/",
+          "note": "体验高饱和明黄独立掌机官网"
+        }
+      ],
+      "screenshot": "/screenshots/handheld-yellow-pop.png"
+    },
+    {
+      "id": "traditional-color-scroll",
+      "name": "东方传统色卡竖排风",
+      "category": "创意与艺术",
+      "vibes": [
+        "东方",
+        "优雅",
+        "留白",
+        "色卡",
+        "人文"
+      ],
+      "color_group": "terracotta",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "汲取中国传统矿物与植物色阶，配合大面积留白、竖排题签与克制细线，呈现诗意色彩辞典质感。",
+      "layout_archetype": "ink",
+      "palette": {
+        "bg": "#f2efe9",
+        "surface": "#fbfaf7",
+        "text": "#2c2623",
+        "muted": "#6f655f",
+        "accent": "#9d2933",
+        "border": "#dcd5cc"
+      },
+      "typography": {
+        "heading": "宋体/明体大字，支持局部竖排题签",
+        "body": "雅致衬线与等宽 RGB/CMYK/HEX 色值对照",
+        "scale": "1.333 舒朗画卷层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用高饱和霓虹色与荧光发光特效",
+        "严禁密集堆砌现代商业促销角标",
+        "留白比例不少于 35%，保留呼吸感"
+      ],
+      "design_spec_prompt": "视觉基调：东方传统色谱与宣纸画册美学。全局 70% 使用温润宣纸米灰 #f2efe9 与浅宣卡面 #fbfaf7，辅以 1px 细线 #dcd5cc，以胭脂红 #9d2933 作为主视觉色块与印章点缀（可随当前选中色值动态换肤）。布局骨架：左侧为克制的色卡阵列（带中文色名、拼音与色条），右侧大面积留白展示当前主色大标题、竖排诗意短注及 CMYK/RGB/HEX 数值面板。动效克制：切换色彩时背景做 400ms 柔和过渡，禁用弹跳或闪烁特效。",
+      "preview_mockup": {
+        "brand": "云霞色谱",
+        "headline": "胭脂 · 曙红",
+        "subtitle": "收录四时草木与矿物色彩志",
+        "cta": "复制色值",
+        "nav": [
+          "赤红",
+          "青黛",
+          "缃黄"
+        ],
+        "metrics": [
+          {
+            "label": "色目",
+            "value": "384"
+          },
+          {
+            "label": "HEX",
+            "value": "#9D2933"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "赤",
+            "title": "海棠红",
+            "desc": "明艳温和的东方正红"
+          },
+          {
+            "tag": "青",
+            "title": "天青色",
+            "desc": "雨过天晴的淡雅瓷釉"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "中国色 参考外链",
+          "url": "https://zhongguose.com/",
+          "note": "体验传统色谱动态切换与留白"
+        }
+      ],
+      "screenshot": "/screenshots/traditional-color-scroll.png"
+    },
+    {
+      "id": "mythic-bestiary-archive",
+      "name": "志怪典籍博物图鉴风",
+      "category": "阅读与内容",
+      "vibes": [
+        "人文",
+        "衬线",
+        "典籍",
+        "留白",
+        "图鉴"
+      ],
+      "color_group": "warm-paper",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "以线装古籍目录与现代博物图鉴结合，温润纸感底色配合双栏考据卡片，适合百科、档案与知识站。",
+      "layout_archetype": "editorial",
+      "palette": {
+        "bg": "#f4efe6",
+        "surface": "#fcf9f3",
+        "text": "#2a241f",
+        "muted": "#6d6258",
+        "accent": "#7d4a2d",
+        "border": "#d7cebf"
+      },
+      "typography": {
+        "heading": "典雅宋体标题，适度字距",
+        "body": "清晰阅读正文，行高 1.75 以上",
+        "scale": "1.25 古籍目录层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用现代赛博深色卡片和霓虹高亮",
+        "严禁过度拥挤的信息瀑布流",
+        "保持纸墨质感，避免刺眼纯白与纯黑"
+      ],
+      "design_spec_prompt": "视觉基调：现代博物学图鉴与典籍档案风。底色 68% 采用古纸暖米 #f4efe6，卡片 24% 采用浅米 #fcf9f3 并配极细书页边框 #d7cebf；强调色 8% 使用古铜赭石 #7d4a2d 用于分类印记、卷目索引与高亮链接。布局骨架：顶部居中简洁书名刊头与分类索引（按卷次、地域、属性筛选），主体采用疏朗 3 列图鉴卡片，每张包含简约框线题签、条目名、一句话考据摘要与出处标注。详情页采用左图右注的双栏编排，阅读舒适耐看。",
+      "preview_mockup": {
+        "brand": "山海图志",
+        "headline": "异闻博物录",
+        "subtitle": "收录古典志怪与博物考据条目",
+        "cta": "翻阅目录",
+        "nav": [
+          "山川",
+          "草木",
+          "奇闻"
+        ],
+        "metrics": [
+          {
+            "label": "条目",
+            "value": "1,240"
+          },
+          {
+            "label": "卷目",
+            "value": "08"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "卷一",
+            "title": "乘风之鸟",
+            "desc": "古籍记载的迁徙神禽考略"
+          },
+          {
+            "tag": "卷二",
+            "title": "青屿石灯",
+            "desc": "沿海风物志与传说索引"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "纪妖 参考外链",
+          "url": "https://www.cbaigui.com/",
+          "note": "体验中文典籍图鉴与清晰目录"
+        }
+      ],
+      "screenshot": "/screenshots/mythic-bestiary-archive.png"
+    },
+    {
+      "id": "silkroad-mural-museum",
+      "name": "丝路壁画沉浸数字展馆风",
+      "category": "创意与艺术",
+      "vibes": [
+        "沉浸",
+        "厚重",
+        "人文",
+        "画廊",
+        "金色"
+      ],
+      "color_group": "terracotta",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "以深沉岩土灰褐为展墙、矿物泥金与朱砂为点缀，呈现数字博物馆般的庄重画卷叙事与展陈秩序。",
+      "layout_archetype": "editorial",
+      "palette": {
+        "bg": "#1b1815",
+        "surface": "#26211c",
+        "text": "#f0e6d6",
+        "muted": "#a69884",
+        "accent": "#c9934b",
+        "border": "#3e352d"
+      },
+      "typography": {
+        "heading": "宽字距衬线大标题，营造展厅仪式感",
+        "body": "温和阅读行距 + 博物馆展签式小字",
+        "scale": "1.333 庄重画卷层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用廉价蓝紫光晕或游戏霓虹边框",
+        "严禁把展品信息做成嘈杂的电商促销卡片",
+        "暗色背景必须带有暖褐矿物色调，禁用死纯黑"
+      ],
+      "design_spec_prompt": "视觉基调：数字博物馆与文物展陈美学。背景 68% 采用暖岩土深褐 #1b1815，展卡 24% 采用微亮陶土灰 #26211c 与细框 #3e352d；强调色 8% 采用克制的矿物泥金 #c9934b 用于展期标注、分割短线与进入展厅按钮。布局骨架：首屏居中庄重刊头与全景横幅占位，主体采用错落有致的策展单元卡片（附年代/编号展签），配合底部时间轴导览。动效克制：仅使用缓慢渐显与微幅景深平移，营造安静沉浸的观展体验。",
+      "preview_mockup": {
+        "brand": "瀚海数字馆",
+        "headline": "千年光影特展",
+        "subtitle": "高清壁画档案与线上漫游导览",
+        "cta": "进入展厅",
+        "nav": [
+          "特展",
+          "典藏",
+          "学术"
+        ],
+        "metrics": [
+          {
+            "label": "藏品",
+            "value": "480+"
+          },
+          {
+            "label": "专题",
+            "value": "12"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "展厅 01",
+            "title": "丝路飞天图谱",
+            "desc": "线条演化与矿物设色解析"
+          },
+          {
+            "tag": "展厅 02",
+            "title": "洞窟建筑营造",
+            "desc": "形制剖面与光影还原"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "数字敦煌 参考外链",
+          "url": "https://www.e-dunhuang.com/",
+          "note": "体验沉浸式文化数字展馆质感"
+        }
+      ],
+      "screenshot": "/screenshots/silkroad-mural-museum.png"
+    },
+    {
+      "id": "zen-beverage-minimal",
+      "name": "新消费极简禅意品牌风",
+      "category": "电商与品牌",
+      "vibes": [
+        "极简",
+        "轻盈",
+        "柔和",
+        "留白",
+        "品牌"
+      ],
+      "color_group": "pastel-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "大片洁净白底、柔和低饱和中性灰与克制墨黑排版，突出品牌灵感故事与清爽呼吸感。",
+      "layout_archetype": "swiss",
+      "palette": {
+        "bg": "#fafafa",
+        "surface": "#ffffff",
+        "text": "#18181b",
+        "muted": "#71717a",
+        "accent": "#3f3f46",
+        "border": "#e4e4e7"
+      },
+      "typography": {
+        "heading": "纤细而坚挺的现代无衬线标题",
+        "body": "宽松字距短句 + 极简数字标号",
+        "scale": "1.25 通透画报层级"
+      },
+      "anti_ai_rules": [
+        "严禁堆砌五颜六色的渐变卡片和徽章",
+        "严禁塞满冗余营销弹窗与倒计时条",
+        "留白克制，单屏只传递一个视觉焦点"
+      ],
+      "design_spec_prompt": "视觉基调：当代新消费极简品牌画报风。全局 78% 为纯净柔白 #fafafa 与纯白卡面 #ffffff，线条仅用 1px 极淡灰 #e4e4e7，主文字与强调按钮克制使用高级炭灰 #18181b / #3f3f46（将色彩主角留给摄影或产品图形本身）。布局骨架：超简洁单行导航，首屏大图比例配合居中短标题与胶囊按钮，下方采用 2 列对称画报区块交替呈现理念与产品系列。组件质感：无投影平面化设计，悬停时仅做柔和缩放与透明度变化，清爽高级。",
+      "preview_mockup": {
+        "brand": "清茶研究所",
+        "headline": "灵感由此而生",
+        "subtitle": "当季风味饮品与极简器物美学",
+        "cta": "探索当季",
+        "nav": [
+          "当季",
+          "理念",
+          "门店"
+        ],
+        "metrics": [
+          {
+            "label": "风味",
+            "value": "18种"
+          },
+          {
+            "label": "城市",
+            "value": "60+"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "NEW",
+            "title": "云雾白桃乌龙",
+            "desc": "清甜果香与焙火茶韵"
+          },
+          {
+            "tag": "LAB",
+            "title": "东方器物联名",
+            "desc": "简约釉面随行杯"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "喜茶 参考外链",
+          "url": "https://www.heytea.com/",
+          "note": "体验极简留白新消费品牌站"
+        }
+      ],
+      "screenshot": "/screenshots/zen-beverage-minimal.png"
+    },
+    {
       "id": "tactical-hud",
       "name": "工业战术机能风",
       "category": "游戏与娱乐",
@@ -1016,717 +1736,6 @@
           "title": "Linear 官方站点",
           "url": "https://linear.app",
           "note": "观察产品界面中卡片比例与轻量层次"
-        }
-      ]
-    },
-    {
-      "id": "retro-summer-os",
-      "name": "复古夏日桌面窗口风",
-      "category": "创意与艺术",
-      "vibes": [
-        "复古",
-        "拟物",
-        "轻盈",
-        "玩趣",
-        "窗口"
-      ],
-      "color_group": "warm-paper",
-      "frameworks": [
-        "html",
-        "tailwind",
-        "react"
-      ],
-      "summary": "模拟早期个人电脑桌面的米白窗口、1px 黑色实线边框与明快珊瑚点缀，自带松弛的夏日海滨氛围。",
-      "layout_archetype": "paper",
-      "palette": {
-        "bg": "#f6efe4",
-        "surface": "#fffaf2",
-        "text": "#1c1917",
-        "muted": "#6b5e54",
-        "accent": "#e46c5b",
-        "border": "#1c1917"
-      },
-      "typography": {
-        "heading": "几何无衬线标题搭配标题栏等宽标签",
-        "body": "清晰黑体正文 + 复古像素/等宽小字",
-        "scale": "1.2 紧凑桌面层级"
-      },
-      "anti_ai_rules": [
-        "严禁使用现代毛玻璃发光背景或蓝紫渐变",
-        "严禁把窗口边框做成模糊软阴影大圆角卡片",
-        "保持 1px-2px 实体硬边与小幅偏移阴影"
-      ],
-      "design_spec_prompt": "视觉基调：复古个人电脑桌面美学。底色 65% 采用温暖奶油纸色 #f6efe4，窗口面板 25% 使用 #fffaf2 并配 1px-2px 纯黑硬边框 #1c1917 与 3px 硬偏移投影；强调色 10% 采用珊瑚橙红 #e46c5b 用于播放按钮、激活标签与顶部状态点。布局骨架：顶部仿系统菜单栏（左侧菜单、右侧时钟），主体为可重叠感的窗口卡片（带标题栏关闭/最小化装饰方块），内部用简洁列表与双栏卡片承载内容。动效克制：按钮按下时做 2px 位移反馈，禁用多余悬浮模糊与粒子动画。",
-      "preview_mockup": {
-        "brand": "晴空电台",
-        "headline": "午后海风 FM",
-        "subtitle": "复古桌面感音乐与灵感播放室",
-        "cta": "开始收听",
-        "nav": [
-          "电台",
-          "歌单",
-          "便签"
-        ],
-        "metrics": [
-          {
-            "label": "在线",
-            "value": "1.4k"
-          },
-          {
-            "label": "频道",
-            "value": "06"
-          }
-        ],
-        "cards": [
-          {
-            "tag": "CH-01",
-            "title": "海盐汽水频率",
-            "desc": "轻松 City-Pop 循环"
-          },
-          {
-            "tag": "CH-02",
-            "title": "落日公路笔记",
-            "desc": "低保真器乐精选"
-          }
-        ]
-      },
-      "references": [
-        {
-          "title": "Poolsuite 参考外链",
-          "url": "https://poolsuite.net/",
-          "note": "体验复古夏日桌面窗口氛围"
-        }
-      ]
-    },
-    {
-      "id": "geek-notebook-saas",
-      "name": "极客手绘文档工作台风",
-      "category": "工具与SaaS",
-      "vibes": [
-        "轻盈",
-        "清晰",
-        "友好",
-        "网格",
-        "文档"
-      ],
-      "color_group": "warm-paper",
-      "frameworks": [
-        "html",
-        "tailwind",
-        "react"
-      ],
-      "summary": "以暖灰米纸为底、清晰描边模块与醒目橙色行动按钮组织的开发者产品站，理性中带幽默感。",
-      "layout_archetype": "bento",
-      "palette": {
-        "bg": "#f3f4ef",
-        "surface": "#ffffff",
-        "text": "#1d1f27",
-        "muted": "#5c606a",
-        "accent": "#f54e00",
-        "border": "#d0d1c9"
-      },
-      "typography": {
-        "heading": "紧凑粗黑体，强调直接口语化标题",
-        "body": "高可读无衬线体 + 代码等宽字段",
-        "scale": "1.25 清晰产品层级"
-      },
-      "anti_ai_rules": [
-        "严禁使用千篇一律的深色星空发光 SaaS 模板",
-        "严禁把所有文案写成空洞营销术语",
-        "主按钮坚持高对比实体按钮，禁用渐变"
-      ],
-      "design_spec_prompt": "视觉基调：理性又接地气的开发者文档型产品风。大面积 70% 使用暖灰纸底 #f3f4ef，内容模块 22% 使用纯白 #ffffff 配 1px #d0d1c9 细边框与 8px 中等圆角；强调色 8% 使用高识别橙色 #f54e00 仅作主 CTA 与状态标记。布局骨架：顶栏精简导航加右侧行动按钮，首屏采用左文案右结构化示意图的双栏构图，下方用不等宽 Bento 栅格展示核心能力与数据对比。组件质感：微弱底部硬边框增强按钮按压感，表单与代码块边界利落，保持充足留白与清晰信息密度。",
-      "preview_mockup": {
-        "brand": "拾格工坊",
-        "headline": "把产品数据聊清楚",
-        "subtitle": "面向小团队的开源分析与实验笔记本",
-        "cta": "免费试用",
-        "nav": [
-          "文档",
-          "定价",
-          "更新"
-        ],
-        "metrics": [
-          {
-            "label": "事件",
-            "value": "2.8M"
-          },
-          {
-            "label": "延迟",
-            "value": "42ms"
-          }
-        ],
-        "cards": [
-          {
-            "tag": "SDK",
-            "title": "一行脚本接入",
-            "desc": "零侵入埋点与看板"
-          },
-          {
-            "tag": "LAB",
-            "title": "对照实验报告",
-            "desc": "清晰转化漏斗视图"
-          }
-        ]
-      },
-      "references": [
-        {
-          "title": "PostHog 参考外链",
-          "url": "https://posthog.com/",
-          "note": "体验暖灰文档型开发者产品站"
-        }
-      ]
-    },
-    {
-      "id": "nordic-hardware-spec",
-      "name": "北欧工业硬件说明书风",
-      "category": "电商与品牌",
-      "vibes": [
-        "极简",
-        "瑞士",
-        "网格",
-        "硬件",
-        "精准"
-      ],
-      "color_group": "ink-neutral",
-      "frameworks": [
-        "html",
-        "tailwind",
-        "react"
-      ],
-      "summary": "极度克制的浅灰画布、严谨的参数表格网格与高饱和工业橙单点缀，像一份精密硬件说明书。",
-      "layout_archetype": "swiss",
-      "palette": {
-        "bg": "#eaeae8",
-        "surface": "#f6f6f4",
-        "text": "#141414",
-        "muted": "#5e5e5a",
-        "accent": "#ff4f00",
-        "border": "#c8c8c4"
-      },
-      "typography": {
-        "heading": "全等宽或新无衬线体，克制字号差",
-        "body": "等宽参数表 + 小号精准说明文字",
-        "scale": "1.15 精密手册层级"
-      },
-      "anti_ai_rules": [
-        "严禁使用大圆角阴影卡片与浮夸装饰图标",
-        "严禁叠加多重彩色渐变背景",
-        "网格分割线必须对齐，严禁随意居中散落"
-      ],
-      "design_spec_prompt": "视觉基调：北欧工业设计与设备手册美学。画布 75% 采用冷暖中性的工业浅灰 #eaeae8，信息区块 20% 采用微亮 #f6f6f4 与 1px 贯通细线 #c8c8c4 划分边界；全局仅用 5% 信号橙 #ff4f00 标记关键参数、编号或购买按钮。布局骨架：严格的 12 列瑞士网格，顶部细长导航带型号编号，主体通过大面积产品留白区与紧凑的参数规格矩阵形成节奏对比。组件质感：全直角或 2px 极小圆角，纯色平面无投影，所有数值右对齐并使用 tabular-nums，悬停仅做颜色反转。",
-      "preview_mockup": {
-        "brand": "声格实验室",
-        "headline": "S-04 便携采样器",
-        "subtitle": "轻量铝合金机身 · 128 步序列引擎",
-        "cta": "查看规格",
-        "nav": [
-          "型号",
-          "参数",
-          "手册"
-        ],
-        "metrics": [
-          {
-            "label": "重量",
-            "value": "460g"
-          },
-          {
-            "label": "采样",
-            "value": "48kHz"
-          }
-        ],
-        "cards": [
-          {
-            "tag": "IO-01",
-            "title": "双通道立体声输入",
-            "desc": "3.5mm 与 USB-C 直连"
-          },
-          {
-            "tag": "PW-02",
-            "title": "超长离线续航",
-            "desc": "单次充电连续 16 小时"
-          }
-        ]
-      },
-      "references": [
-        {
-          "title": "Teenage Engineering EP-133",
-          "url": "https://teenage.engineering/products/ep-133",
-          "note": "体验北欧工业硬件与手册排版"
-        }
-      ]
-    },
-    {
-      "id": "creator-pop-brutal",
-      "name": "撞色创作者市集粗野风",
-      "category": "电商与品牌",
-      "vibes": [
-        "粗野",
-        "撞色",
-        "高对比",
-        "硬边",
-        "潮流"
-      ],
-      "color_group": "acid-green",
-      "frameworks": [
-        "html",
-        "tailwind",
-        "react"
-      ],
-      "summary": "大胆的纯黑粗描边、平铺荧光撞色与硬偏移阴影，充满独立创作者与数字市集的生命力。",
-      "layout_archetype": "brutal",
-      "palette": {
-        "bg": "#f4f4f0",
-        "surface": "#ffffff",
-        "text": "#000000",
-        "muted": "#424242",
-        "accent": "#23a094",
-        "border": "#000000"
-      },
-      "typography": {
-        "heading": "超大号紧凑无衬线体，强视觉冲击",
-        "body": "清晰黑体正文 + 粗描边标签数字",
-        "scale": "1.333 强烈标题反差"
-      },
-      "anti_ai_rules": [
-        "严禁使用柔和弥散阴影和毛玻璃模糊",
-        "严禁使用灰蒙蒙低对比按钮",
-        "撞色面积要克制分区，避免杂乱无章"
-      ],
-      "design_spec_prompt": "视觉基调：新粗野主义数字市集风。主体底色采用高明度米白 #f4f4f0 与纯白卡片 #ffffff，所有容器与按钮统一使用 2px 纯黑实线边框 #000000 与 4px 4px 0 #000000 硬偏移投影；强调色使用湖绿 #23a094 搭配少量亮黄/粉标签做分区撞色。布局骨架：满宽双栏首屏（大标题配醒目单按钮），下方以规整 3-4 列商品卡展示数字作品，每张卡片含高饱和封面块、作者小标、价格贴纸与简洁摘要。交互反馈：悬停卡片与按钮时沿对角线微抬或压下并调整偏移投影，爽快干脆。",
-      "preview_mockup": {
-        "brand": "集物市集",
-        "headline": "把好点子直接卖出去",
-        "subtitle": "独立设计师与开发者的数字小店",
-        "cta": "立即开店",
-        "nav": [
-          "发现",
-          "模板",
-          "作者"
-        ],
-        "metrics": [
-          {
-            "label": "作品",
-            "value": "3.2k"
-          },
-          {
-            "label": "分成",
-            "value": "90%"
-          }
-        ],
-        "cards": [
-          {
-            "tag": "¥39",
-            "title": "矢量图标包 200+",
-            "desc": "可商用线条与面性图标"
-          },
-          {
-            "tag": "¥68",
-            "title": "极简简历模板集",
-            "desc": "适配打印与在线展示"
-          }
-        ]
-      },
-      "references": [
-        {
-          "title": "Gumroad 参考外链",
-          "url": "https://gumroad.com/",
-          "note": "体验大胆撞色粗描边市集风"
-        }
-      ]
-    },
-    {
-      "id": "handheld-yellow-pop",
-      "name": "掌机明黄像素玩趣风",
-      "category": "游戏与娱乐",
-      "vibes": [
-        "复古",
-        "像素",
-        "高对比",
-        "玩趣",
-        "鲜明"
-      ],
-      "color_group": "yellow-dark",
-      "frameworks": [
-        "html",
-        "tailwind",
-        "react"
-      ],
-      "summary": "高饱和明黄主视觉与深炭像素块面碰撞，搭配硬边圆角和趣味节奏感，极具独立游戏气质。",
-      "layout_archetype": "pixel",
-      "palette": {
-        "bg": "#ffc500",
-        "surface": "#fff7d1",
-        "text": "#1f1d1a",
-        "muted": "#574e38",
-        "accent": "#1f1d1a",
-        "border": "#1f1d1a"
-      },
-      "typography": {
-        "heading": "厚重圆润标题或像素点阵装饰字",
-        "body": "清晰黑体正文 + 等宽编号",
-        "scale": "1.25 明快节奏层级"
-      },
-      "anti_ai_rules": [
-        "严禁使用暗黑霓虹紫赛博风",
-        "严禁模糊阴影与渐变按钮",
-        "确保黄底黑字对比度清晰锐利"
-      ],
-      "design_spec_prompt": "视觉基调：独立掌机玩具感与明快像素风。大面积 65% 使用高能量明黄 #ffc500（内容阅读区切换为奶黄 #fff7d1 保障舒适度），结构与文字统一采用深炭黑 #1f1d1a 形成极高对比度。布局骨架：顶部居中简洁徽标与三项导航，首屏大面积视觉展示配合简短俏皮副标题与胶囊主按钮，下方用整齐棋盘格卡片呈现游戏卡带/功能亮点。组件质感：2px 实体黑边框、12px 友好圆角、像素感阶梯装饰与按键下压动效，传递轻松好玩且克制的工业玩趣美学。",
-      "preview_mockup": {
-        "brand": "摇杆盒",
-        "headline": "口袋里的小惊喜",
-        "subtitle": "每周解锁一款古怪有趣的迷你游戏",
-        "cta": "查看游戏",
-        "nav": [
-          "掌机",
-          "游戏",
-          "日记"
-        ],
-        "metrics": [
-          {
-            "label": "季票",
-            "value": "24款"
-          },
-          {
-            "label": "屏幕",
-            "value": "1-bit"
-          }
-        ],
-        "cards": [
-          {
-            "tag": "S1-01",
-            "title": "发条灯塔",
-            "desc": "单键节奏解谜小品"
-          },
-          {
-            "tag": "S1-02",
-            "title": "云端邮差",
-            "desc": "像素风滑翔送信"
-          }
-        ]
-      },
-      "references": [
-        {
-          "title": "Playdate 参考外链",
-          "url": "https://play.date/",
-          "note": "体验高饱和明黄独立掌机官网"
-        }
-      ]
-    },
-    {
-      "id": "traditional-color-scroll",
-      "name": "东方传统色卡竖排风",
-      "category": "创意与艺术",
-      "vibes": [
-        "东方",
-        "优雅",
-        "留白",
-        "色卡",
-        "人文"
-      ],
-      "color_group": "terracotta",
-      "frameworks": [
-        "html",
-        "tailwind",
-        "react"
-      ],
-      "summary": "汲取中国传统矿物与植物色阶，配合大面积留白、竖排题签与克制细线，呈现诗意色彩辞典质感。",
-      "layout_archetype": "ink",
-      "palette": {
-        "bg": "#f2efe9",
-        "surface": "#fbfaf7",
-        "text": "#2c2623",
-        "muted": "#6f655f",
-        "accent": "#9d2933",
-        "border": "#dcd5cc"
-      },
-      "typography": {
-        "heading": "宋体/明体大字，支持局部竖排题签",
-        "body": "雅致衬线与等宽 RGB/CMYK/HEX 色值对照",
-        "scale": "1.333 舒朗画卷层级"
-      },
-      "anti_ai_rules": [
-        "严禁使用高饱和霓虹色与荧光发光特效",
-        "严禁密集堆砌现代商业促销角标",
-        "留白比例不少于 35%，保留呼吸感"
-      ],
-      "design_spec_prompt": "视觉基调：东方传统色谱与宣纸画册美学。全局 70% 使用温润宣纸米灰 #f2efe9 与浅宣卡面 #fbfaf7，辅以 1px 细线 #dcd5cc，以胭脂红 #9d2933 作为主视觉色块与印章点缀（可随当前选中色值动态换肤）。布局骨架：左侧为克制的色卡阵列（带中文色名、拼音与色条），右侧大面积留白展示当前主色大标题、竖排诗意短注及 CMYK/RGB/HEX 数值面板。动效克制：切换色彩时背景做 400ms 柔和过渡，禁用弹跳或闪烁特效。",
-      "preview_mockup": {
-        "brand": "云霞色谱",
-        "headline": "胭脂 · 曙红",
-        "subtitle": "收录四时草木与矿物色彩志",
-        "cta": "复制色值",
-        "nav": [
-          "赤红",
-          "青黛",
-          "缃黄"
-        ],
-        "metrics": [
-          {
-            "label": "色目",
-            "value": "384"
-          },
-          {
-            "label": "HEX",
-            "value": "#9D2933"
-          }
-        ],
-        "cards": [
-          {
-            "tag": "赤",
-            "title": "海棠红",
-            "desc": "明艳温和的东方正红"
-          },
-          {
-            "tag": "青",
-            "title": "天青色",
-            "desc": "雨过天晴的淡雅瓷釉"
-          }
-        ]
-      },
-      "references": [
-        {
-          "title": "中国色 参考外链",
-          "url": "https://zhongguose.com/",
-          "note": "体验传统色谱动态切换与留白"
-        }
-      ]
-    },
-    {
-      "id": "mythic-bestiary-archive",
-      "name": "志怪典籍博物图鉴风",
-      "category": "阅读与内容",
-      "vibes": [
-        "人文",
-        "衬线",
-        "典籍",
-        "留白",
-        "图鉴"
-      ],
-      "color_group": "warm-paper",
-      "frameworks": [
-        "html",
-        "tailwind",
-        "react"
-      ],
-      "summary": "以线装古籍目录与现代博物图鉴结合，温润纸感底色配合双栏考据卡片，适合百科、档案与知识站。",
-      "layout_archetype": "editorial",
-      "palette": {
-        "bg": "#f4efe6",
-        "surface": "#fcf9f3",
-        "text": "#2a241f",
-        "muted": "#6d6258",
-        "accent": "#7d4a2d",
-        "border": "#d7cebf"
-      },
-      "typography": {
-        "heading": "典雅宋体标题，适度字距",
-        "body": "清晰阅读正文，行高 1.75 以上",
-        "scale": "1.25 古籍目录层级"
-      },
-      "anti_ai_rules": [
-        "严禁使用现代赛博深色卡片和霓虹高亮",
-        "严禁过度拥挤的信息瀑布流",
-        "保持纸墨质感，避免刺眼纯白与纯黑"
-      ],
-      "design_spec_prompt": "视觉基调：现代博物学图鉴与典籍档案风。底色 68% 采用古纸暖米 #f4efe6，卡片 24% 采用浅米 #fcf9f3 并配极细书页边框 #d7cebf；强调色 8% 使用古铜赭石 #7d4a2d 用于分类印记、卷目索引与高亮链接。布局骨架：顶部居中简洁书名刊头与分类索引（按卷次、地域、属性筛选），主体采用疏朗 3 列图鉴卡片，每张包含简约框线题签、条目名、一句话考据摘要与出处标注。详情页采用左图右注的双栏编排，阅读舒适耐看。",
-      "preview_mockup": {
-        "brand": "山海图志",
-        "headline": "异闻博物录",
-        "subtitle": "收录古典志怪与博物考据条目",
-        "cta": "翻阅目录",
-        "nav": [
-          "山川",
-          "草木",
-          "奇闻"
-        ],
-        "metrics": [
-          {
-            "label": "条目",
-            "value": "1,240"
-          },
-          {
-            "label": "卷目",
-            "value": "08"
-          }
-        ],
-        "cards": [
-          {
-            "tag": "卷一",
-            "title": "乘风之鸟",
-            "desc": "古籍记载的迁徙神禽考略"
-          },
-          {
-            "tag": "卷二",
-            "title": "青屿石灯",
-            "desc": "沿海风物志与传说索引"
-          }
-        ]
-      },
-      "references": [
-        {
-          "title": "纪妖 参考外链",
-          "url": "https://www.cbaigui.com/",
-          "note": "体验中文典籍图鉴与清晰目录"
-        }
-      ]
-    },
-    {
-      "id": "silkroad-mural-museum",
-      "name": "丝路壁画沉浸数字展馆风",
-      "category": "创意与艺术",
-      "vibes": [
-        "沉浸",
-        "厚重",
-        "人文",
-        "画廊",
-        "金色"
-      ],
-      "color_group": "terracotta",
-      "frameworks": [
-        "html",
-        "tailwind",
-        "react"
-      ],
-      "summary": "以深沉岩土灰褐为展墙、矿物泥金与朱砂为点缀，呈现数字博物馆般的庄重画卷叙事与展陈秩序。",
-      "layout_archetype": "editorial",
-      "palette": {
-        "bg": "#1b1815",
-        "surface": "#26211c",
-        "text": "#f0e6d6",
-        "muted": "#a69884",
-        "accent": "#c9934b",
-        "border": "#3e352d"
-      },
-      "typography": {
-        "heading": "宽字距衬线大标题，营造展厅仪式感",
-        "body": "温和阅读行距 + 博物馆展签式小字",
-        "scale": "1.333 庄重画卷层级"
-      },
-      "anti_ai_rules": [
-        "严禁使用廉价蓝紫光晕或游戏霓虹边框",
-        "严禁把展品信息做成嘈杂的电商促销卡片",
-        "暗色背景必须带有暖褐矿物色调，禁用死纯黑"
-      ],
-      "design_spec_prompt": "视觉基调：数字博物馆与文物展陈美学。背景 68% 采用暖岩土深褐 #1b1815，展卡 24% 采用微亮陶土灰 #26211c 与细框 #3e352d；强调色 8% 采用克制的矿物泥金 #c9934b 用于展期标注、分割短线与进入展厅按钮。布局骨架：首屏居中庄重刊头与全景横幅占位，主体采用错落有致的策展单元卡片（附年代/编号展签），配合底部时间轴导览。动效克制：仅使用缓慢渐显与微幅景深平移，营造安静沉浸的观展体验。",
-      "preview_mockup": {
-        "brand": "瀚海数字馆",
-        "headline": "千年光影特展",
-        "subtitle": "高清壁画档案与线上漫游导览",
-        "cta": "进入展厅",
-        "nav": [
-          "特展",
-          "典藏",
-          "学术"
-        ],
-        "metrics": [
-          {
-            "label": "藏品",
-            "value": "480+"
-          },
-          {
-            "label": "专题",
-            "value": "12"
-          }
-        ],
-        "cards": [
-          {
-            "tag": "展厅 01",
-            "title": "丝路飞天图谱",
-            "desc": "线条演化与矿物设色解析"
-          },
-          {
-            "tag": "展厅 02",
-            "title": "洞窟建筑营造",
-            "desc": "形制剖面与光影还原"
-          }
-        ]
-      },
-      "references": [
-        {
-          "title": "数字敦煌 参考外链",
-          "url": "https://www.e-dunhuang.com/",
-          "note": "体验沉浸式文化数字展馆质感"
-        }
-      ]
-    },
-    {
-      "id": "zen-beverage-minimal",
-      "name": "新消费极简禅意品牌风",
-      "category": "电商与品牌",
-      "vibes": [
-        "极简",
-        "轻盈",
-        "柔和",
-        "留白",
-        "品牌"
-      ],
-      "color_group": "pastel-light",
-      "frameworks": [
-        "html",
-        "tailwind",
-        "react"
-      ],
-      "summary": "大片洁净白底、柔和低饱和中性灰与克制墨黑排版，突出品牌灵感故事与清爽呼吸感。",
-      "layout_archetype": "swiss",
-      "palette": {
-        "bg": "#fafafa",
-        "surface": "#ffffff",
-        "text": "#18181b",
-        "muted": "#71717a",
-        "accent": "#3f3f46",
-        "border": "#e4e4e7"
-      },
-      "typography": {
-        "heading": "纤细而坚挺的现代无衬线标题",
-        "body": "宽松字距短句 + 极简数字标号",
-        "scale": "1.25 通透画报层级"
-      },
-      "anti_ai_rules": [
-        "严禁堆砌五颜六色的渐变卡片和徽章",
-        "严禁塞满冗余营销弹窗与倒计时条",
-        "留白克制，单屏只传递一个视觉焦点"
-      ],
-      "design_spec_prompt": "视觉基调：当代新消费极简品牌画报风。全局 78% 为纯净柔白 #fafafa 与纯白卡面 #ffffff，线条仅用 1px 极淡灰 #e4e4e7，主文字与强调按钮克制使用高级炭灰 #18181b / #3f3f46（将色彩主角留给摄影或产品图形本身）。布局骨架：超简洁单行导航，首屏大图比例配合居中短标题与胶囊按钮，下方采用 2 列对称画报区块交替呈现理念与产品系列。组件质感：无投影平面化设计，悬停时仅做柔和缩放与透明度变化，清爽高级。",
-      "preview_mockup": {
-        "brand": "清茶研究所",
-        "headline": "灵感由此而生",
-        "subtitle": "当季风味饮品与极简器物美学",
-        "cta": "探索当季",
-        "nav": [
-          "当季",
-          "理念",
-          "门店"
-        ],
-        "metrics": [
-          {
-            "label": "风味",
-            "value": "18种"
-          },
-          {
-            "label": "城市",
-            "value": "60+"
-          }
-        ],
-        "cards": [
-          {
-            "tag": "NEW",
-            "title": "云雾白桃乌龙",
-            "desc": "清甜果香与焙火茶韵"
-          },
-          {
-            "tag": "LAB",
-            "title": "东方器物联名",
-            "desc": "简约釉面随行杯"
-          }
-        ]
-      },
-      "references": [
-        {
-          "title": "喜茶 参考外链",
-          "url": "https://www.heytea.com/",
-          "note": "体验极简留白新消费品牌站"
         }
       ]
     },

@@ -544,12 +544,33 @@
     grid.append(frag);
   }
 
+  function safeScreenshotUrl(style) {
+    const raw = style && typeof style.screenshot === 'string' ? style.screenshot.trim() : '';
+    if (!raw || !/^\/screenshots\/[a-zA-Z0-9._-]+\.(png|jpg|jpeg|webp)$/.test(raw) || raw.includes('..')) {
+      return '';
+    }
+    return raw;
+  }
+
   function buildCard(style, index) {
     const card = el('article', 'style-card');
     card.style.setProperty('--i', String(Math.min(index, 8)));
 
     const preview = el('div', 'card-preview');
-    preview.append(renderPreview(style));
+    const shotUrl = safeScreenshotUrl(style);
+    if (shotUrl) {
+      const img = document.createElement('img');
+      img.className = 'shot-photo';
+      img.src = shotUrl;
+      img.alt = `${str(style.name) || '风格'} 真实官网预览截图`;
+      img.loading = 'lazy';
+      img.addEventListener('error', () => {
+        img.replaceWith(renderPreview(style));
+      }, { once: true });
+      preview.append(img);
+    } else {
+      preview.append(renderPreview(style));
+    }
 
     const hit = el('button', 'card-hit');
     hit.type = 'button';
@@ -619,6 +640,32 @@
     $('#detailArch').textContent = `${arch[0]} · ${arch[1]}`;
     $('#detailFw').textContent = formatFrameworks(style.frameworks);
     $('#detailTitle').textContent = str(style.name) || '未命名风格';
+
+    const shotBlock = $('#detailShotBlock');
+    const shotImg = $('#detailShotImg');
+    const visitBtn = $('#detailVisitBtn');
+    const previewLabel = $('#detailPreviewLabel');
+    const shotUrl = safeScreenshotUrl(style);
+    const refUrl = firstRefUrl(style);
+    if (shotBlock && shotImg && shotUrl) {
+      shotImg.src = shotUrl;
+      shotImg.alt = `${str(style.name) || '风格'} 真实官网截图`;
+      if (visitBtn) {
+        if (refUrl) {
+          visitBtn.href = refUrl;
+          visitBtn.hidden = false;
+        } else {
+          visitBtn.removeAttribute('href');
+          visitBtn.hidden = true;
+        }
+      }
+      shotBlock.hidden = false;
+      if (previewLabel) previewLabel.textContent = '同风格类似设计 UI 样板（原创实时渲染）';
+    } else if (shotBlock) {
+      shotBlock.hidden = true;
+      if (shotImg) shotImg.removeAttribute('src');
+      if (previewLabel) previewLabel.textContent = '原创实时渲染 UI 样板';
+    }
 
     const preview = $('#detailPreview');
     preview.replaceChildren(renderPreview(style));

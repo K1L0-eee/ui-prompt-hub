@@ -1,6 +1,7 @@
 """Threaded standard-library HTTP server for UI Prompt Hub."""
 import argparse
 import json
+import re
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -12,6 +13,13 @@ from ingest_site import ingest_url
 
 ROOT = Path(__file__).resolve().parent
 MAX_BODY = 1024 * 1024
+SCREENSHOT_RE = re.compile(r"^[a-zA-Z0-9._-]+\.(png|jpg|jpeg|webp)$")
+SCREENSHOT_MIME = {
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+}
 
 
 def create_server(host, port, data_file=None, web_dir=None, feedback_file=None):
@@ -77,6 +85,26 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None):
                 self.send_response(200)
                 self.send_header("Content-Type", mime + "; charset=utf-8")
                 self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return
+            if path.startswith("/screenshots/"):
+                filename = path[len("/screenshots/"):]
+                if not SCREENSHOT_RE.match(filename) or ".." in filename:
+                    return self.error_json(404, "Not found")
+                shots_root = (web_root / "screenshots").resolve()
+                file = (shots_root / filename).resolve()
+                if not file.is_relative_to(shots_root) or not file.is_file():
+                    return self.error_json(404, "Not found")
+                try:
+                    data = file.read_bytes()
+                except OSError:
+                    return self.error_json(404, "Not found")
+                mime = SCREENSHOT_MIME.get(file.suffix.lower(), "application/octet-stream")
+                self.send_response(200)
+                self.send_header("Content-Type", mime)
+                self.send_header("Content-Length", str(len(data)))
+                self.send_header("Cache-Control", "public, max-age=3600")
                 self.end_headers()
                 self.wfile.write(data)
                 return
