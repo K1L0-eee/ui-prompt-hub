@@ -1,0 +1,400 @@
+{
+  "version": 1,
+  "description": "UI Prompt Hub 待发布网站链接储备库（按分类整理去重，仅保留公开外链与收录状态）",
+  "items": [
+    {
+      "name": "明日方舟 - Arknights",
+      "url": "https://ak.hypergryph.com/",
+      "group": "特色设计与创意网站",
+      "status": "pending"
+    },
+    {
+      "name": "明日方舟：终末地",
+      "url": "https://endfield.hypergryph.com/",
+      "group": "特色设计与创意网站",
+      "status": "pending"
+    },
+    {
+      "name": "哔哩哔哩",
+      "url": "https://www.bilibili.com/",
+      "group": "海外/特色直达",
+      "status": "pending"
+    },
+    {
+      "name": "Poolsuite",
+      "url": "https://poolsuite.net/",
+      "group": "海外/特色直达",
+      "status": "published",
+      "style_id": "retro-summer-os"
+    },
+    {
+      "name": "PostHog",
+      "url": "https://posthog.com/",
+      "group": "海外/特色直达",
+      "status": "published",
+      "style_id": "geek-notebook-saas"
+    },
+    {
+      "name": "Teenage Engineering EP-133",
+      "url": "https://teenage.engineering/products/ep-133",
+      "group": "海外/特色直达",
+      "status": "published",
+      "style_id": "nordic-hardware-spec"
+    },
+    {
+      "name": "Gumroad",
+      "url": "https://gumroad.com/",
+      "group": "海外/特色直达",
+      "status": "published",
+      "style_id": "creator-pop-brutal"
+    },
+    {
+      "name": "Playdate",
+      "url": "https://play.date/",
+      "group": "海外/特色直达",
+      "status": "published",
+      "style_id": "handheld-yellow-pop"
+    },
+    {
+      "name": "中国色",
+      "url": "https://zhongguose.com/",
+      "group": "特色设计与创意网站",
+      "status": "published",
+      "style_id": "traditional-color-scroll"
+    },
+    {
+      "name": "纪妖",
+      "url": "https://www.cbaigui.com/",
+      "group": "特色设计与创意网站",
+      "status": "published",
+      "style_id": "mythic-bestiary-archive"
+    },
+    {
+      "name": "数字敦煌",
+      "url": "https://www.e-dunhuang.com/",
+      "group": "特色设计与创意网站",
+      "status": "published",
+      "style_id": "silkroad-mural-museum"
+    },
+    {
+      "name": "故宫数字文物库",
+      "url": "https://digicol.dpm.org.cn/",
+      "group": "特色设计与创意网站",
+      "status": "pending"
+    },
+    {
+      "name": "黑神话：悟空",
+      "url": "https://gamesci.cn/wukong/",
+      "group": "特色设计与创意网站",
+      "status": "pending"
+    },
+    {
+      "name": "永劫无间",
+      "url": "https://www.yjwujian.cn/",
+      "group": "特色设计与创意网站",
+      "status": "pending"
+    },
+    {
+      "name": "美叶",
+      "url": "https://meiye.art/",
+      "group": "特色设计与创意网站",
+      "status": "pending"
+    },
+    {
+      "name": "观沧海",
+      "url": "https://www.ageeye.cn/",
+      "group": "特色设计与创意网站",
+      "status": "pending"
+    },
+    {
+      "name": "全历史",
+      "url": "https://www.allhistory.com/",
+      "group": "特色设计与创意网站",
+      "status": "pending"
+    },
+    {
+      "name": "古文岛",
+      "url": "https://www.gushiwen.cn/",
+      "group": "特色设计与创意网站",
+      "status": "pending"
+    },
+    {
+      "name": "影石 Insta360",
+      "url": "https://www.insta360.com/cn/",
+      "group": "品牌官网与商业设计",
+      "status": "pending"
+    },
+    {
+      "name": "小鹏汽车",
+      "url": "https://www.xiaopeng.com/",
+      "group": "品牌官网与商业设计",
+      "status": "pending"
+    },
+    {
+      "name": "蔚来汽车",
+      "url": "https://www.nio.cn/",
+      "group": "品牌官网与商业设计",
+      "status": "pending"
+    },
+    {
+      "name": "理想汽车",
+      "url": "https://www.lixiang.com/",
+      "group": "品牌官网与商业设计",
+      "status": "pending"
+    },
+    {
+      "name": "魅族",
+      "url": "https://www.meizu.com/",
+      "group": "品牌官网与商业设计",
+      "status": "pending"
+    },
+    {
+      "name": "荣耀",
+      "url": "https://www.honor.com/cn/",
+      "group": "品牌官网与商业设计",
+      "status": "pending"
+    },
+    {
+      "name": "喜茶",
+      "url": "https://www.heytea.com/",
+      "group": "品牌官网与商业设计",
+      "status": "published",
+      "style_id": "zen-beverage-minimal"
+    },
+    {
+      "name": "小宇宙",
+      "url": "https://www.xiaoyuzhoufm.com/",
+      "group": "品牌官网与商业设计",
+      "status": "pending"
+    },
+    {
+      "name": "幕布",
+      "url": "https://www.mubu.com/",
+      "group": "软件与在线工具",
+      "status": "pending"
+    },
+    {
+      "name": "我来 wolai",
+      "url": "https://www.wolai.com/",
+      "group": "软件与在线工具",
+      "status": "pending"
+    },
+    {
+      "name": "滴答清单",
+      "url": "https://www.dida365.com/",
+      "group": "软件与在线工具",
+      "status": "pending"
+    },
+    {
+      "name": "飞书多维表格",
+      "url": "https://www.feishu.cn/product/base",
+      "group": "软件与在线工具",
+      "status": "pending"
+    },
+    {
+      "name": "即时设计",
+      "url": "https://js.design/",
+      "group": "软件与在线工具",
+      "status": "pending"
+    },
+    {
+      "name": "MasterGo",
+      "url": "https://mastergo.com/",
+      "group": "软件与在线工具",
+      "status": "pending"
+    },
+    {
+      "name": "墨刀",
+      "url": "https://modao.cc/",
+      "group": "软件与在线工具",
+      "status": "pending"
+    },
+    {
+      "name": "ProcessOn",
+      "url": "https://www.processon.com/diagrams",
+      "group": "软件与在线工具",
+      "status": "pending"
+    },
+    {
+      "name": "Tool.lu",
+      "url": "https://tool.lu/",
+      "group": "软件与在线工具",
+      "status": "pending"
+    },
+    {
+      "name": "JSON 在线工具",
+      "url": "https://tool.lu/json/",
+      "group": "软件与在线工具",
+      "status": "pending"
+    },
+    {
+      "name": "标小智",
+      "url": "https://www.logosc.cn/",
+      "group": "软件与在线工具",
+      "status": "pending"
+    },
+    {
+      "name": "爱给网",
+      "url": "https://www.aigei.com/",
+      "group": "软件与在线工具",
+      "status": "pending"
+    },
+    {
+      "name": "美叶应用截屏库",
+      "url": "https://meiye.art/app/library",
+      "group": "设计灵感与内容社区",
+      "status": "pending"
+    },
+    {
+      "name": "谷德设计网",
+      "url": "https://www.gooood.cn/",
+      "group": "设计灵感与内容社区",
+      "status": "pending"
+    },
+    {
+      "name": "TOPYS",
+      "url": "https://www.topys.cn/",
+      "group": "设计灵感与内容社区",
+      "status": "pending"
+    },
+    {
+      "name": "站酷发现",
+      "url": "https://www.zcool.com.cn/discover",
+      "group": "设计灵感与内容社区",
+      "status": "pending"
+    },
+    {
+      "name": "优设专题",
+      "url": "https://www.uisdc.com/zt",
+      "group": "设计灵感与内容社区",
+      "status": "pending"
+    },
+    {
+      "name": "少数派",
+      "url": "https://sspai.com/",
+      "group": "设计灵感与内容社区",
+      "status": "pending"
+    },
+    {
+      "name": "机核",
+      "url": "https://www.gcores.com/",
+      "group": "设计灵感与内容社区",
+      "status": "published",
+      "style_id": "youth-culture-zine"
+    },
+    {
+      "name": "数字尾巴",
+      "url": "https://www.dgtle.com/",
+      "group": "设计灵感与内容社区",
+      "status": "pending"
+    },
+    {
+      "name": "豆瓣豆列",
+      "url": "https://www.douban.com/doulist/",
+      "group": "设计灵感与内容社区",
+      "status": "pending"
+    },
+    {
+      "name": "豆瓣同城",
+      "url": "https://www.douban.com/location/beijing/",
+      "group": "设计灵感与内容社区",
+      "status": "pending"
+    },
+    {
+      "name": "TapTap",
+      "url": "https://www.taptap.cn/",
+      "group": "设计灵感与内容社区",
+      "status": "pending"
+    },
+    {
+      "name": "奇迹秀",
+      "url": "https://www.qijishow.com/",
+      "group": "设计灵感与内容社区",
+      "status": "pending"
+    },
+    {
+      "name": "Figma 中文社区",
+      "url": "https://www.figma.cool/",
+      "group": "设计灵感与内容社区",
+      "status": "pending"
+    },
+    {
+      "name": "字由",
+      "url": "https://www.hellofont.cn/",
+      "group": "中文字体与传统文化",
+      "status": "pending"
+    },
+    {
+      "name": "猫啃网",
+      "url": "https://www.maoken.com/",
+      "group": "中文字体与传统文化",
+      "status": "pending"
+    },
+    {
+      "name": "字体天下",
+      "url": "https://www.fonts.net.cn/",
+      "group": "中文字体与传统文化",
+      "status": "pending"
+    },
+    {
+      "name": "书格",
+      "url": "https://www.shuge.org/",
+      "group": "中文字体与传统文化",
+      "status": "pending"
+    },
+    {
+      "name": "苏州博物馆",
+      "url": "https://www.szmuseum.com/",
+      "group": "中文字体与传统文化",
+      "status": "pending"
+    },
+    {
+      "name": "上海博物馆",
+      "url": "https://www.shanghaimuseum.net/",
+      "group": "中文字体与传统文化",
+      "status": "pending"
+    },
+    {
+      "name": "中国国家博物馆",
+      "url": "https://www.chnmuseum.cn/",
+      "group": "中文字体与传统文化",
+      "status": "pending"
+    },
+    {
+      "name": "敦煌研究院",
+      "url": "https://www.dha.ac.cn/",
+      "group": "中文字体与传统文化",
+      "status": "pending"
+    },
+    {
+      "name": "数字敦煌·莫高窟第003窟",
+      "url": "https://www.e-dunhuang.com/cave/10.0001/0001.0001.0003",
+      "group": "中文字体与传统文化",
+      "status": "pending"
+    },
+    {
+      "name": "腾讯 TDesign",
+      "url": "https://tdesign.tencent.com/",
+      "group": "开源 UI 设计体系与组件库",
+      "status": "pending"
+    },
+    {
+      "name": "字节跳动 Semi Design",
+      "url": "https://semi.design/zh-CN",
+      "group": "开源 UI 设计体系与组件库",
+      "status": "pending"
+    },
+    {
+      "name": "Semi Design 表格组件",
+      "url": "https://semi.design/zh-CN/show/table",
+      "group": "开源 UI 设计体系与组件库",
+      "status": "pending"
+    },
+    {
+      "name": "Apache ECharts 示例库",
+      "url": "https://echarts.apache.org/examples/zh/index.html",
+      "group": "开源 UI 设计体系与组件库",
+      "status": "pending"
+    }
+  ]
+}
