@@ -6,13 +6,15 @@
       "name": "明日方舟 - Arknights",
       "url": "https://ak.hypergryph.com/",
       "group": "特色设计与创意网站",
-      "status": "pending"
+      "status": "published",
+      "style_id": "tactical-mono-grid"
     },
     {
       "name": "明日方舟：终末地",
       "url": "https://endfield.hypergryph.com/",
       "group": "特色设计与创意网站",
-      "status": "pending"
+      "status": "published",
+      "style_id": "scifi-precision-hud"
     },
     {
       "name": "哔哩哔哩",
@@ -80,79 +82,92 @@
       "name": "故宫数字文物库",
       "url": "https://digicol.dpm.org.cn/",
       "group": "特色设计与创意网站",
-      "status": "pending"
+      "status": "published",
+      "style_id": "palace-artifact-gallery"
     },
     {
       "name": "黑神话：悟空",
       "url": "https://gamesci.cn/wukong/",
       "group": "特色设计与创意网站",
-      "status": "pending"
+      "status": "published",
+      "style_id": "dark-myth-cinema"
     },
     {
       "name": "永劫无间",
       "url": "https://www.yjwujian.cn/",
       "group": "特色设计与创意网站",
-      "status": "pending"
+      "status": "published",
+      "style_id": "wuxia-ink-motion"
     },
     {
       "name": "美叶",
       "url": "https://meiye.art/",
       "group": "特色设计与创意网站",
-      "status": "pending"
+      "status": "published",
+      "style_id": "curated-inspiration-wall"
     },
     {
       "name": "观沧海",
       "url": "https://www.ageeye.cn/",
       "group": "特色设计与创意网站",
-      "status": "pending"
+      "status": "published",
+      "style_id": "historical-atlas-map"
     },
     {
       "name": "全历史",
       "url": "https://www.allhistory.com/",
       "group": "特色设计与创意网站",
-      "status": "pending"
+      "status": "published",
+      "style_id": "history-timeline-graph"
     },
     {
       "name": "古文岛",
       "url": "https://www.gushiwen.cn/",
       "group": "特色设计与创意网站",
-      "status": "pending"
+      "status": "published",
+      "style_id": "classic-poetry-reader"
     },
     {
       "name": "影石 Insta360",
       "url": "https://www.insta360.com/cn/",
       "group": "品牌官网与商业设计",
-      "status": "pending"
+      "status": "published",
+      "style_id": "action-cam-showcase"
     },
     {
       "name": "小鹏汽车",
       "url": "https://www.xiaopeng.com/",
       "group": "品牌官网与商业设计",
-      "status": "pending"
+      "status": "published",
+      "style_id": "future-ev-fullscreen"
     },
     {
       "name": "蔚来汽车",
       "url": "https://www.nio.cn/",
       "group": "品牌官网与商业设计",
-      "status": "pending"
+      "status": "published",
+      "style_id": "luxury-lifestyle-ev"
     },
     {
       "name": "理想汽车",
       "url": "https://www.lixiang.com/",
       "group": "品牌官网与商业设计",
-      "status": "pending"
+      "status": "published",
+      "style_id": "warm-family-ev"
     },
     {
       "name": "魅族",
       "url": "https://www.meizu.com/",
       "group": "品牌官网与商业设计",
-      "status": "pending"
+      "status": "published",
+      "style_id": "minimal-digital-store"
     },
     {
       "name": "荣耀",
       "url": "https://www.honor.com/cn/",
       "group": "品牌官网与商业设计",
-      "status": "pending"
+      "status": "published",
+      "style_id": "consumer-tech-flagship"
     },
     {
       "name": "喜茶",
@@ -165,7 +180,8 @@
       "name": "小宇宙",
       "url": "https://www.xiaoyuzhoufm.com/",
       "group": "品牌官网与商业设计",
-      "status": "pending"
+      "status": "published",
+      "style_id": "clean-podcast-community"
     },
     {
       "name": "幕布",
@@ -273,7 +289,8 @@
       "name": "少数派",
       "url": "https://sspai.com/",
       "group": "设计灵感与内容社区",
-      "status": "pending"
+      "status": "published",
+      "style_id": "digital-life-editorial"
     },
     {
       "name": "机核",
@@ -346,7 +363,8 @@
       "name": "苏州博物馆",
       "url": "https://www.szmuseum.com/",
       "group": "中文字体与传统文化",
-      "status": "pending"
+      "status": "published",
+      "style_id": "suzhou-modern-museum"
     },
     {
       "name": "上海博物馆",
@@ -376,13 +394,15 @@
       "name": "腾讯 TDesign",
       "url": "https://tdesign.tencent.com/",
       "group": "开源 UI 设计体系与组件库",
-      "status": "pending"
+      "status": "published",
+      "style_id": "enterprise-design-system"
     },
     {
       "name": "字节跳动 Semi Design",
       "url": "https://semi.design/zh-CN",
       "group": "开源 UI 设计体系与组件库",
-      "status": "pending"
+      "status": "published",
+      "style_id": "modern-ui-workbench"
     },
     {
       "name": "Semi Design 表格组件",

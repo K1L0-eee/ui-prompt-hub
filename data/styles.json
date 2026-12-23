@@ -722,6 +722,1206 @@
       "screenshot": "/screenshots/zen-beverage-minimal.png"
     },
     {
+      "id": "tactical-mono-grid",
+      "name": "工业冷白亮蓝战术风",
+      "category": "游戏与娱乐",
+      "vibes": [
+        "工业",
+        "冷白",
+        "亮蓝",
+        "瑞士",
+        "高对比"
+      ],
+      "color_group": "ocean-blue",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "纯净冷白底色搭配大面积亮青色色块、巨幅英文水印、深黑顶栏与右侧竖排功能按钮列，极具先锋战术机能感。",
+      "layout_archetype": "tactical",
+      "palette": {
+        "bg": "#f3f5f7",
+        "surface": "#ffffff",
+        "text": "#111316",
+        "muted": "#646c75",
+        "accent": "#46c2f5",
+        "border": "#d6dde3"
+      },
+      "typography": {
+        "heading": "紧字距粗重工业无衬线体与巨型水印字",
+        "body": "中英双行导航 + 紧凑等宽编号",
+        "scale": "1.333 强视觉反差"
+      },
+      "anti_ai_rules": [
+        "严禁使用廉价暗黑蓝紫赛博发光",
+        "保持大面积干净冷白留白与硬朗直角按钮",
+        "色彩聚焦单一亮青蓝与纯黑对比"
+      ],
+      "design_spec_prompt": "视觉基调：先锋冷白工业战术风。全局采用冷白画布 #f3f5f7 与纯黑功能块 #111316，唯一高饱和视觉锚点为明快亮青蓝 #46c2f5（大色块与导航激活指示）。布局骨架：顶部深色/半透明双语导航栏（英文大标+中文副标），右侧固定竖排功能下载按钮矩阵（直角深黑/鲜绿/亮蓝实体块），首屏左下叠加巨幅超淡水印字与主体视觉。整体克制锐利、零模糊圆角阴影。",
+      "preview_mockup": {
+        "brand": "北纬七度",
+        "headline": "前线档案终端",
+        "subtitle": "工业战术视觉与多维编年设定",
+        "cta": "进入档案",
+        "nav": [
+          "首页",
+          "情报",
+          "图鉴"
+        ],
+        "metrics": [
+          {
+            "label": "记录",
+            "value": "412"
+          },
+          {
+            "label": "区域",
+            "value": "09"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "SEC-A",
+            "title": "行动日志索引",
+            "desc": "高对比双语目录排布"
+          },
+          {
+            "tag": "SEC-B",
+            "title": "装备参数矩阵",
+            "desc": "精密工业网格展示"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "先锋工业游戏官网参考",
+          "url": "https://ak.hypergryph.com/",
+          "note": "感受冷白底色与亮青战术色块反差"
+        }
+      ],
+      "screenshot": "/screenshots/tactical-mono-grid.png"
+    },
+    {
+      "id": "scifi-precision-hud",
+      "name": "左侧竖轨科幻工业风",
+      "category": "游戏与娱乐",
+      "vibes": [
+        "科幻",
+        "竖向导航",
+        "亮白",
+        "精密",
+        "高饱和"
+      ],
+      "color_group": "pastel-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "极窄左侧纯白竖向图标轨配合高能主视觉画卷与纯黑高亮行动键，兼顾精密工具感与潮流活力。",
+      "layout_archetype": "swiss",
+      "palette": {
+        "bg": "#f7f7f7",
+        "surface": "#ffffff",
+        "text": "#141414",
+        "muted": "#6e6e73",
+        "accent": "#141414",
+        "border": "#e2e2e5"
+      },
+      "typography": {
+        "heading": "现代硬朗无衬线大字搭配描边字牌",
+        "body": "极简图标提示 + 紧凑状态短签",
+        "scale": "1.25 清晰导航层级"
+      },
+      "anti_ai_rules": [
+        "严禁把左侧窄导航做成臃肿后台菜单",
+        "严禁滥用廉价深色霓虹边框",
+        "保持左侧纯白竖轨的利落秩序"
+      ],
+      "design_spec_prompt": "视觉基调：精密科幻工业与全屏画卷结合。左侧固定 64px 宽极窄纯白竖向导航轨 #f7f7f7，顶部放置品牌标，当前激活项用纯黑方框 #141414 反白图标突出，底部收拢「前往主站」实体按钮；右侧整屏留给高能主视觉画面与简洁漂浮标题。组件质感：直角或 2px 极小圆角、1px 淡灰分隔线 #e2e2e5，信息层级极度克制。",
+      "preview_mockup": {
+        "brand": "边疆拓荒",
+        "headline": "跨越未知星域",
+        "subtitle": "工业拓荒与多端协作世界观",
+        "cta": "立即前往",
+        "nav": [
+          "总览",
+          "基地",
+          "日志"
+        ],
+        "metrics": [
+          {
+            "label": "站点",
+            "value": "16"
+          },
+          {
+            "label": "周期",
+            "value": "S02"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "OP-1",
+            "title": "协议节点总览",
+            "desc": "左侧竖轨一键切换模块"
+          },
+          {
+            "tag": "OP-2",
+            "title": "资源勘探简报",
+            "desc": "高饱和主视觉聚焦体验"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "精密科幻工业官网参考",
+          "url": "https://endfield.hypergryph.com/",
+          "note": "感受极窄竖向轨道与全屏主视觉"
+        }
+      ],
+      "screenshot": "/screenshots/scifi-precision-hud.png"
+    },
+    {
+      "id": "palace-artifact-gallery",
+      "name": "青釉雅绿文物典藏风",
+      "category": "创意与艺术",
+      "vibes": [
+        "国风",
+        "青釉绿",
+        "博物馆",
+        "检索",
+        "优雅"
+      ],
+      "color_group": "ocean-blue",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "温润青釉绿作为展墙底色，配纯白胶囊检索栏、朱红专题横幅与左侧极简勾选项，典雅而实用。",
+      "layout_archetype": "editorial",
+      "palette": {
+        "bg": "#668f83",
+        "surface": "#ffffff",
+        "text": "#1f2d29",
+        "muted": "#5d6f6a",
+        "accent": "#cf4336",
+        "border": "#d6e0dd"
+      },
+      "typography": {
+        "heading": "雅致宋体与纤细黑体混排",
+        "body": "清晰编目编号 + 朝代/材质短标签",
+        "scale": "1.2 舒朗馆藏层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用刺眼荧光绿或廉价暗黑后台风",
+        "保持青釉低饱和雅致质感与朱红小面积点缀",
+        "检索栏与筛选树要简洁克制"
+      ],
+      "design_spec_prompt": "视觉基调：中式博物馆数字典藏美学。主背景采用低饱和青釉灰绿 #668f83（衬托器物与书画的沉稳质感），筛选侧栏与搜索框采用纯白 #ffffff 形成清爽呼吸感；顶部专题横幅点缀克制朱红 #cf4336。布局骨架：顶栏居中白色胶囊检索框，下方双栏专题 Banner，主体采用「左侧可勾选分类树 + 右侧多列带编号展品卡」的高效检索布局。每张卡片下方用极简文字标明名称、编号与年代。",
+      "preview_mockup": {
+        "brand": "萃雅典藏",
+        "headline": "器物数字图录",
+        "subtitle": "历代工艺与馆藏检索档案库",
+        "cta": "浏览藏品",
+        "nav": [
+          "总目",
+          "专题",
+          "分类"
+        ],
+        "metrics": [
+          {
+            "label": "馆藏",
+            "value": "15万+"
+          },
+          {
+            "label": "门类",
+            "value": "18"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "藏-01",
+            "title": "青玉瑞兽佩",
+            "desc": "礼器工艺与纹样解析"
+          },
+          {
+            "tag": "藏-02",
+            "title": "粉彩花鸟瓶",
+            "desc": "釉色配比与形制记录"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "数字文物库参考外链",
+          "url": "https://digicol.dpm.org.cn/",
+          "note": "感受青釉灰绿背景与高效文物检索"
+        }
+      ],
+      "screenshot": "/screenshots/palace-artifact-gallery.png"
+    },
+    {
+      "id": "dark-myth-cinema",
+      "name": "暗黑古金映画神话风",
+      "category": "游戏与娱乐",
+      "vibes": [
+        "暗黑",
+        "电影感",
+        "古金",
+        "厚重",
+        "史诗"
+      ],
+      "color_group": "obsidian",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "深沉电影级曜黑底色托起古朴烫金书法与毛笔撕边行动按钮，下方辅以克制的荣誉勋章陈列栏。",
+      "layout_archetype": "museum-dark",
+      "palette": {
+        "bg": "#0e0c0a",
+        "surface": "#1c1915",
+        "text": "#ebe2d2",
+        "muted": "#9c8f7a",
+        "accent": "#caa467",
+        "border": "#383024"
+      },
+      "typography": {
+        "heading": "苍劲书法展示字搭配宽字距宋体",
+        "body": "克制古金副标与简洁英文辅注",
+        "scale": "1.4 电影银幕层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用霓虹紫蓝赛博光效",
+        "严禁使用圆滚滚现代糖果按钮",
+        "保持暗调沉稳与哑光古金克制光泽"
+      ],
+      "design_spec_prompt": "视觉基调：暗黑史诗映画级中式奇幻风。背景 80% 为深炭黑 #0e0c0a 与暖褐影层 #1c1915，主文字采用宣纸米白 #ebe2d2，唯一强调色使用哑光做旧古金 #caa467（毛笔刷边主按钮与获奖徽章）。布局骨架：左侧极窄竖向文字导航，中央全屏留给电影感暗调主视觉，右侧偏下布置主标题与古金撕边横幅按钮；页面底部横向陈列 monochrome 单色荣誉徽章带，庄重有质感。",
+      "preview_mockup": {
+        "brand": "玄渊志",
+        "headline": "直面山海劫",
+        "subtitle": "东方神话动作叙事专题站",
+        "cta": "探索章节",
+        "nav": [
+          "前瞻",
+          "图录",
+          "影音"
+        ],
+        "metrics": [
+          {
+            "label": "章节",
+            "value": "06"
+          },
+          {
+            "label": "原声",
+            "value": "42首"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "卷一",
+            "title": "苍山古刹篇",
+            "desc": "暗调光影与氛围考据"
+          },
+          {
+            "tag": "卷二",
+            "title": "金石器物录",
+            "desc": "兵器与甲胄形制档案"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "暗黑电影感官网参考",
+          "url": "https://gamesci.cn/wukong/",
+          "note": "感受暗调电影感与哑光古金 CTA"
+        }
+      ],
+      "screenshot": "/screenshots/dark-myth-cinema.png"
+    },
+    {
+      "id": "wuxia-ink-motion",
+      "name": "赤金武侠水墨竞技风",
+      "category": "游戏与娱乐",
+      "vibes": [
+        "武侠",
+        "水墨",
+        "赤红",
+        "鎏金",
+        "张力"
+      ],
+      "color_group": "terracotta",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "深绯红墨顶栏搭配暖金云雾主视觉、飞白毛笔大标题与朱红金属框行动按钮，江湖气势十足。",
+      "layout_archetype": "museum-dark",
+      "palette": {
+        "bg": "#590e0e",
+        "surface": "#7c1415",
+        "text": "#ffffff",
+        "muted": "#f0d4a8",
+        "accent": "#d9a04a",
+        "border": "#d9a04a"
+      },
+      "typography": {
+        "heading": "飞白毛笔书法大标题",
+        "body": "干练黑体导航与细金线装饰副标",
+        "scale": "1.333 江湖海报层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用冷调赛博蓝紫渐变",
+        "严禁把按钮做成软塌塌的圆角气泡",
+        "控制赤红与鎏金比例避免俗艳"
+      ],
+      "design_spec_prompt": "视觉基调：中式武侠竞技与鎏金赤红美学。顶部采用深绯红 #590e0e 窄导航，首屏结合暖金光雾视觉底与朱红印章式主按钮 #7c1415（配 1px 鎏金描边 #d9a04a）。布局骨架：左侧居中对齐飞白书法主标题、细线短标语与醒目红色长条行动按钮，右下角悬浮精巧入口卡，整体动势凌厉而聚焦。",
+      "preview_mockup": {
+        "brand": "断水阁",
+        "headline": "剑影逐江湖",
+        "subtitle": "中式冷兵器竞技与武学图鉴",
+        "cta": "立即入局",
+        "nav": [
+          "门派",
+          "赛事",
+          "公告"
+        ],
+        "metrics": [
+          {
+            "label": "兵刃",
+            "value": "14"
+          },
+          {
+            "label": "赛季",
+            "value": "S12"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "兵谱",
+            "title": "重锋长兵篇",
+            "desc": "招式连段与水墨特效"
+          },
+          {
+            "tag": "秘境",
+            "title": "赤壁演武场",
+            "desc": "立体地形与光影叙事"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "武侠水墨竞技官网参考",
+          "url": "https://www.yjwujian.cn/",
+          "note": "感受飞白书法与赤金视觉张力"
+        }
+      ],
+      "screenshot": "/screenshots/wuxia-ink-motion.png"
+    },
+    {
+      "id": "curated-inspiration-wall",
+      "name": "纯白漂浮卡片画廊风",
+      "category": "创意与艺术",
+      "vibes": [
+        "极简",
+        "纯白",
+        "漂浮卡片",
+        "画廊",
+        "轻盈"
+      ],
+      "color_group": "pastel-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "纯白画布中央悬浮极具冲击力的黑体宣言与胶囊按钮，四周错落漂浮柔和倾斜的圆角作品缩略图。",
+      "layout_archetype": "swiss",
+      "palette": {
+        "bg": "#ffffff",
+        "surface": "#f7f7f8",
+        "text": "#111111",
+        "muted": "#6e6e73",
+        "accent": "#ff7a00",
+        "border": "#e7e7ea"
+      },
+      "typography": {
+        "heading": "大号清透中性黑体，居中舒展",
+        "body": "极简灰色副标与导航文字",
+        "scale": "1.4 策展海报层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用厚重边框和深色阴影",
+        "保持 65% 以上纯净白底呼吸感",
+        "装饰缩略图低对比错落排布，不抢主标题"
+      ],
+      "design_spec_prompt": "视觉基调：设计师画廊级纯白策展风。背景采用极净纯白 #ffffff，文字与主 CTA 胶囊按钮采用高级墨黑 #111111，辅以 1% 活力暖橙 #ff7a00 点缀品牌徽标。布局骨架：顶部悬浮胶囊状毛玻璃轻导航，首屏中央绝对聚焦大标题、单行简介与黑色胶囊按钮，四周以不同景深透明度漂浮小尺寸圆角作品卡。下方自然衔接极简多列瀑布流画廊。",
+      "preview_mockup": {
+        "brand": "采风集",
+        "headline": "发现好设计直觉",
+        "subtitle": "精选界面灵感与产品美学档案",
+        "cta": "免费浏览",
+        "nav": [
+          "灵感",
+          "截屏",
+          "专题"
+        ],
+        "metrics": [
+          {
+            "label": "收录",
+            "value": "8.5k"
+          },
+          {
+            "label": "精选",
+            "value": "每日"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "UI",
+            "title": "移动界面合集",
+            "desc": "按页面模式高效归档"
+          },
+          {
+            "tag": "WEB",
+            "title": "品牌官网画廊",
+            "desc": "聚焦留白与字体张力"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "极简设计画廊参考外链",
+          "url": "https://meiye.art/",
+          "note": "感受纯白画布与漂浮卡片留白"
+        }
+      ],
+      "screenshot": "/screenshots/curated-inspiration-wall.png"
+    },
+    {
+      "id": "history-timeline-graph",
+      "name": "时空轴知识图谱暗场风",
+      "category": "阅读与内容",
+      "vibes": [
+        "时间轴",
+        "暗黑",
+        "知识图谱",
+        "高密度",
+        "朱红"
+      ],
+      "color_group": "obsidian",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "清爽白底搜索顶栏衔接深邃暗黑纪元卡片、可拖动横向历史时间轴与关系图谱入口，层次丰富。",
+      "layout_archetype": "terminal",
+      "palette": {
+        "bg": "#151517",
+        "surface": "#222328",
+        "text": "#f2f2f5",
+        "muted": "#9a9da6",
+        "accent": "#e0483a",
+        "border": "#363840"
+      },
+      "typography": {
+        "heading": "大气现代黑体纪元标题",
+        "body": "紧凑等宽年代刻度 + 简洁科普摘要",
+        "scale": "1.25 信息分层清晰"
+      },
+      "anti_ai_rules": [
+        "严禁使用杂乱荧光霓虹线条",
+        "时间轴刻度必须对齐清晰",
+        "顶部检索区与暗场内容区过渡自然"
+      ],
+      "design_spec_prompt": "视觉基调：历史时间轴与知识图谱双态风。顶栏采用简洁白色检索栏与图标功能导航（搭配朱红 #e0483a 醒目横幅），主体切入深邃暗灰 #151517 纪元卡片流。布局骨架：首屏横向分栏展示不同时代卡片，下方紧贴可滑动横向年代时间轴（含国家/地区标签行），底部再拆出「关系图谱」与「时空地图」双深色入口卡。信息密度高但视觉秩序井然。",
+      "preview_mockup": {
+        "brand": "纪年图谱",
+        "headline": "文明脉络总览",
+        "subtitle": "串联古籍、人物与时空演进",
+        "cta": "进入图谱",
+        "nav": [
+          "时间轴",
+          "图谱",
+          "古籍"
+        ],
+        "metrics": [
+          {
+            "label": "节点",
+            "value": "5.6万"
+          },
+          {
+            "label": "跨度",
+            "value": "5000年"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "GRAPH",
+            "title": "人物关系图谱",
+            "desc": "多维脉络联动探索"
+          },
+          {
+            "tag": "AXIS",
+            "title": "横轴朝代对照",
+            "desc": "中外历史同期映射"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "历史时间轴图谱参考外链",
+          "url": "https://www.allhistory.com/",
+          "note": "感受横向时间轴与双入口卡片"
+        }
+      ],
+      "screenshot": "/screenshots/history-timeline-graph.png"
+    },
+    {
+      "id": "classic-poetry-reader",
+      "name": "宣纸青灰古典诗词阅读风",
+      "category": "阅读与内容",
+      "vibes": [
+        "古典",
+        "宣纸",
+        "阅读",
+        "素雅",
+        "双栏"
+      ],
+      "color_group": "warm-paper",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "浅米宣纸底色、青灰雅致导航栏、居中宽搜索条与右侧标签云索引，长时间阅读柔和护眼。",
+      "layout_archetype": "paper",
+      "palette": {
+        "bg": "#e1e0c7",
+        "surface": "#f0efe2",
+        "text": "#2c2f2c",
+        "muted": "#666b64",
+        "accent": "#19537d",
+        "border": "#cbcab3"
+      },
+      "typography": {
+        "heading": "传统典雅宋体诗题，靛蓝链接高亮",
+        "body": "高舒适度行高（1.8）古典阅读排版",
+        "scale": "1.2 舒朗纸书层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用刺眼纯白背景配纯黑字",
+        "严禁使用花哨现代渐变卡片",
+        "右侧标签云统一柔和灰绿胶囊"
+      ],
+      "design_spec_prompt": "视觉基调：古典诗词宣纸阅读社区风。底色采用护眼宣纸暖青灰 #e1e0c7，文章卡片使用微亮 #f0efe2 配 1px #cbcab3 细边，诗题标题采用沉静靛蓝 #19537d，操作图标（译/注/赏/音）克制使用淡灰圆圈。布局骨架：顶栏素雅横幅配居中胶囊搜索框，主体为经典的「7:3 双栏布局」（左流式诗词正文卡，右整齐分类标签矩阵）。",
+      "preview_mockup": {
+        "brand": "清韵书阁",
+        "headline": "古典诗文典选",
+        "subtitle": "简洁护眼的诗词译注与赏析阅读",
+        "cta": "随机一首",
+        "nav": [
+          "诗词",
+          "古籍",
+          "作者"
+        ],
+        "metrics": [
+          {
+            "label": "篇章",
+            "value": "8.2万"
+          },
+          {
+            "label": "注解",
+            "value": "完备"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "宋词",
+            "title": "山居秋暝选读",
+            "desc": "附译文、注释与赏析"
+          },
+          {
+            "tag": "古籍",
+            "title": "先秦散文索引",
+            "desc": "按主题与朝代检索"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "古典阅读社区参考外链",
+          "url": "https://www.gushiwen.cn/",
+          "note": "感受护眼宣纸底色与 7:3 双栏排版"
+        }
+      ],
+      "screenshot": "/screenshots/classic-poetry-reader.png"
+    },
+    {
+      "id": "future-ev-fullscreen",
+      "name": "晴空全屏未来出行风",
+      "category": "电商与品牌",
+      "vibes": [
+        "全屏",
+        "清新",
+        "未来",
+        "摄影",
+        "明亮"
+      ],
+      "color_group": "ocean-blue",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "通透晴空蓝全屏生活方式视觉配明黄手写大字标语与极简透明线框按钮，充满年轻自由感。",
+      "layout_archetype": "glass",
+      "palette": {
+        "bg": "#1c6ca8",
+        "surface": "#f4f7fa",
+        "text": "#ffffff",
+        "muted": "#d9eaf7",
+        "accent": "#f5e642",
+        "border": "rgba(255,255,255,0.55)"
+      },
+      "typography": {
+        "heading": "手写活力主标搭配细线无衬线型号名",
+        "body": "极简透明导航与清晰胶囊操作字",
+        "scale": "1.333 开阔画幅层级"
+      },
+      "anti_ai_rules": [
+        "严禁在全屏风景视觉上堆砌厚重白框卡片",
+        "保持透明细线按钮的轻量感",
+        "留出充足天空与人物呼吸空间"
+      ],
+      "design_spec_prompt": "视觉基调：年轻化全屏生活方式出行官网风。背景以通透晴空蓝 #1c6ca8 承载全屏实景视觉，主标语采用醒目明黄手写笔触 #f5e642，常规文案保持纯净白色 #ffffff。布局骨架：顶部透明极简导航（右侧「预约体验」线框胶囊），首屏居中或偏左布置手写口号、型号短标与一对透明描边按钮，底部居中设置细条轮播进度指示。",
+      "preview_mockup": {
+        "brand": "风行电车",
+        "headline": "自由驶向旷野",
+        "subtitle": "智能纯电五座 SUV 与补能网络",
+        "cta": "预约试驾",
+        "nav": [
+          "车型",
+          "智驾",
+          "补能"
+        ],
+        "metrics": [
+          {
+            "label": "续航",
+            "value": "680km"
+          },
+          {
+            "label": "补能",
+            "value": "12分"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "EV-1",
+            "title": "全景天幕座舱",
+            "desc": "开阔通透的移动空间"
+          },
+          {
+            "tag": "AI-2",
+            "title": "全域辅助驾驶",
+            "desc": "城市与高速流畅领航"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "未来出行官网参考外链",
+          "url": "https://www.xiaopeng.com/",
+          "note": "感受全屏明亮天空与透明描边 CTA"
+        }
+      ],
+      "screenshot": "/screenshots/future-ev-fullscreen.png"
+    },
+    {
+      "id": "warm-family-ev",
+      "name": "暗调多列场景矩阵展厅风",
+      "category": "电商与品牌",
+      "vibes": [
+        "矩阵",
+        "场景化",
+        "高级感",
+        "暗黑",
+        "对称"
+      ],
+      "color_group": "obsidian",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "深黑极简顶栏下方用无间隙拼图式多列竖幅场景图并行展示全系车型，直观震撼且秩序极强。",
+      "layout_archetype": "bento",
+      "palette": {
+        "bg": "#111214",
+        "surface": "#1c1e22",
+        "text": "#ffffff",
+        "muted": "#b8bcc4",
+        "accent": "#e5e7eb",
+        "border": "#2c2f36"
+      },
+      "typography": {
+        "heading": "精致细黑车型大字居中压图",
+        "body": "极简底部价格标签与紧凑顶部导航",
+        "scale": "1.2 规整展厅层级"
+      },
+      "anti_ai_rules": [
+        "严禁在拼图矩阵之间塞入杂乱大白边",
+        "严禁花哨彩色按钮破坏场景质感",
+        "每格仅保留标题、短注与价格三要素"
+      ],
+      "design_spec_prompt": "视觉基调：高级感场景化车型矩阵展厅风。全局以深曜黑 #111214 打底，顶部简洁透明黑栏（右侧「预约试驾」线框胶囊）。布局骨架：首屏采用无间隙分栏拼图结构——左侧大宽幅主推旗舰竖图，右侧 3×2 均分矩阵呈现全系产品场景；每格顶部居中标注名称与一句话定位，底部居中清晰标注售价，信息一目了然且极具高级陈列感。",
+      "preview_mockup": {
+        "brand": "家悦出行",
+        "headline": "全系场景展厅",
+        "subtitle": "为家庭打造的宽适智能空间",
+        "cta": "预约试驾",
+        "nav": [
+          "车型",
+          "技术",
+          "服务"
+        ],
+        "metrics": [
+          {
+            "label": "空间",
+            "value": "六座"
+          },
+          {
+            "label": "续航",
+            "value": "1200km"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "M-9",
+            "title": "旗舰家庭空间",
+            "desc": "舒适出行与静谧座舱"
+          },
+          {
+            "tag": "S-6",
+            "title": "城市轻旅首选",
+            "desc": "灵活好开兼顾大空间"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "场景矩阵展厅官网参考",
+          "url": "https://www.lixiang.com/",
+          "note": "感受无间隙多列场景拼图陈列"
+        }
+      ],
+      "screenshot": "/screenshots/warm-family-ev.png"
+    },
+    {
+      "id": "consumer-tech-flagship",
+      "name": "纯白清透消费电子旗舰风",
+      "category": "电商与品牌",
+      "vibes": [
+        "清透",
+        "旗舰",
+        "现代",
+        "留白",
+        "对称"
+      ],
+      "color_group": "pastel-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "亮白影棚光效首屏、醒目品牌黑字标题、黑色胶囊购买键与清爽通知公告条，标准大厂旗舰水准。",
+      "layout_archetype": "swiss",
+      "palette": {
+        "bg": "#ffffff",
+        "surface": "#f5f6f8",
+        "text": "#111111",
+        "muted": "#666a73",
+        "accent": "#0066ff",
+        "border": "#e5e7eb"
+      },
+      "typography": {
+        "heading": "干练现代黑体搭配清晰型号数字",
+        "body": "简洁卖点短句 + 链接箭头",
+        "scale": "1.333 旗舰层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用暗黑紫蓝科幻风",
+        "严禁首屏塞满超过两个按钮",
+        "保持亮白影棚干净底色"
+      ],
+      "design_spec_prompt": "视觉基调：现代消费电子旗舰官网风。纯白影棚画布 #ffffff 搭配浅灰公告与辅区 #f5f6f8，主文字与主按钮采用高对比纯黑 #111111，小面积电光蓝 #0066ff 仅作公告链接点缀。布局骨架：顶部单行全品导航 + 细黑预订公告条，首屏左文右产品视觉，左侧居中排列系列名、一句话亮点及「黑色胶囊主按钮 + 了解更多箭头」。",
+      "preview_mockup": {
+        "brand": "星曜科技",
+        "headline": "星曜 M9 影像旗舰",
+        "subtitle": "超清双主摄 · 掌中电影机",
+        "cta": "立即购买",
+        "nav": [
+          "手机",
+          "笔电",
+          "穿戴"
+        ],
+        "metrics": [
+          {
+            "label": "主摄",
+            "value": "2亿"
+          },
+          {
+            "label": "快充",
+            "value": "100W"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "M9",
+            "title": "电影感人像模式",
+            "desc": "自然景深与柔和肤色"
+          },
+          {
+            "tag": "OS",
+            "title": "跨设备协同流转",
+            "desc": "手机平板无缝拖拽"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "消费电子旗舰官网参考",
+          "url": "https://www.honor.com/cn/",
+          "note": "感受亮白影棚与极简双 CTA 层级"
+        }
+      ],
+      "screenshot": "/screenshots/consumer-tech-flagship.png"
+    },
+    {
+      "id": "clean-podcast-community",
+      "name": "天蓝撞色播客海报风",
+      "category": "创意与艺术",
+      "vibes": [
+        "撞色",
+        "天蓝",
+        "海报",
+        "活力",
+        "圆形"
+      ],
+      "color_group": "ocean-blue",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "暖米白纸底上绽放巨大天蓝正圆与珊瑚粉锯齿贴纸，配粗重纯黑大标题，年轻鲜活记忆点拉满。",
+      "layout_archetype": "brutal",
+      "palette": {
+        "bg": "#f7f6f1",
+        "surface": "#ffffff",
+        "text": "#111111",
+        "muted": "#5a5852",
+        "accent": "#38b6db",
+        "border": "#111111"
+      },
+      "typography": {
+        "heading": "超大号粗黑无衬线体（支持竖排右侧标语）",
+        "body": "清晰简洁的音频节目卡片文字",
+        "scale": "1.5 强海报张力"
+      },
+      "anti_ai_rules": [
+        "严禁使用暗黑发光声波特效",
+        "保持天蓝圆盘与暖米白底的清爽对比",
+        "贴纸徽章克制保留 1-2 个"
+      ],
+      "design_spec_prompt": "视觉基调：年轻活力播客海报风。底色采用温暖浅米白 #f7f6f1，核心视觉锚点为巨幅明亮天蓝正圆 #38b6db，点缀一枚珊瑚粉锯齿形「下载」贴纸徽章。布局骨架：左上角超大粗黑两行口号，右侧边缘竖排行动短语，中央交叠两张移动应用界面模型，整体如一张极具感染力的独立音乐节海报。",
+      "preview_mockup": {
+        "brand": "回声电台",
+        "headline": "听播客，来回声",
+        "subtitle": "发现有趣的声音与深度对谈",
+        "cta": "立即收听",
+        "nav": [
+          "发现",
+          "订阅",
+          "榜单"
+        ],
+        "metrics": [
+          {
+            "label": "节目",
+            "value": "5万+"
+          },
+          {
+            "label": "听友",
+            "value": "百万"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "TOP",
+            "title": "设计师夜间电台",
+            "desc": "聊审美、产品与创作日常"
+          },
+          {
+            "tag": "NEW",
+            "title": "城市声音观察",
+            "desc": "记录日常角落的故事"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "播客应用官网参考外链",
+          "url": "https://www.xiaoyuzhoufm.com/",
+          "note": "感受大色块圆形与撞色贴纸海报"
+        }
+      ],
+      "screenshot": "/screenshots/clean-podcast-community.png"
+    },
+    {
+      "id": "digital-life-editorial",
+      "name": "清爽圆角科技杂志风",
+      "category": "阅读与内容",
+      "vibes": [
+        "杂志",
+        "圆角",
+        "清爽",
+        "红白",
+        "社区"
+      ],
+      "color_group": "pastel-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "纯白画布上以饱满圆角 Bento 专题卡搭配克制鲜红点缀，下方衔接左菜单右文章的舒适数字阅读流。",
+      "layout_archetype": "bento",
+      "palette": {
+        "bg": "#ffffff",
+        "surface": "#f7f7f8",
+        "text": "#1f2024",
+        "muted": "#6e7178",
+        "accent": "#e03131",
+        "border": "#e9ecef"
+      },
+      "typography": {
+        "heading": "现代亲和黑体专题标题",
+        "body": "清晰杂志正文与简洁作者/时间元信息",
+        "scale": "1.25 舒适刊物层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用厚重黑线和花哨渐变",
+        "圆角统一控制在 12px-16px",
+        "鲜红仅用于品牌标志与重点标签"
+      ],
+      "design_spec_prompt": "视觉基调：当代数字生活科技杂志风。纯白主底 #ffffff 配浅灰副卡 #f7f7f8 与极细边框 #e9ecef，以克制鲜红 #e03131 作为品牌识别点。布局骨架：顶部居中精简导航（共创/专栏/商店）加右上图标，首屏采用 3 列圆角 Bento 焦点拼图（中间大主图、两侧上下双小卡），下方为「左侧轻量筛选栏 + 中间文章信息流 + 右侧精选短栏」的三栏阅读布局。",
+      "preview_mockup": {
+        "brand": "效率志",
+        "headline": "探索更好的数字生活",
+        "subtitle": "效率工具、设计与硬件深度体验",
+        "cta": "阅读专栏",
+        "nav": [
+          "推荐",
+          "专栏",
+          "好物"
+        ],
+        "metrics": [
+          {
+            "label": "文章",
+            "value": "12k"
+          },
+          {
+            "label": "作者",
+            "value": "800+"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "精选",
+            "title": "年度桌面工作流整理",
+            "desc": "软硬件协同效率实践"
+          },
+          {
+            "tag": "评测",
+            "title": "轻量墨水屏写作体验",
+            "desc": "回归专注的文字空间"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "数字生活杂志参考外链",
+          "url": "https://sspai.com/",
+          "note": "感受圆角 Bento 焦点图与清爽三栏"
+        }
+      ],
+      "screenshot": "/screenshots/digital-life-editorial.png"
+    },
+    {
+      "id": "enterprise-design-system",
+      "name": "纯净白蓝三维设计体系风",
+      "category": "工具与SaaS",
+      "vibes": [
+        "设计系统",
+        "企业级",
+        "蓝白",
+        "通透",
+        "现代"
+      ],
+      "color_group": "ocean-blue",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "通透纯白几何背景配标志性明朗品牌蓝与整齐半透明公告卡片，展现工业级设计规范的专业秩序。",
+      "layout_archetype": "glass",
+      "palette": {
+        "bg": "#f5f7fa",
+        "surface": "#ffffff",
+        "text": "#181d25",
+        "muted": "#667080",
+        "accent": "#0052d9",
+        "border": "#e3e8f0"
+      },
+      "typography": {
+        "heading": "现代几何无衬线标题配斜体英文主标",
+        "body": "清晰文档说明与整齐更新日期",
+        "scale": "1.25 工程规范层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用暗黑霓虹紫发光风格",
+        "保持品牌蓝克制聚焦，大面积保留洁净白灰",
+        "卡片层级清晰，阴影轻柔通透"
+      ],
+      "design_spec_prompt": "视觉基调：企业级开源设计体系官网风。全局采用洁净浅灰白 #f5f7fa 与纯白卡面 #ffffff，核心强调色为明朗稳重的科技蓝 #0052d9。布局骨架：顶栏左侧简洁品牌标、右侧组件/资源/主题切换，首屏左侧展示斜体品牌名与一句话主张（背景为抽象洁净白蓝 3D 几何装置），底部水平排布 4 张半透明纯白更新公告卡。",
+      "preview_mockup": {
+        "brand": "矩格设计",
+        "headline": "打造一致的工作美学",
+        "subtitle": "面向多端应用的开源组件规范",
+        "cta": "查看组件",
+        "nav": [
+          "语言",
+          "组件",
+          "模板"
+        ],
+        "metrics": [
+          {
+            "label": "组件",
+            "value": "90+"
+          },
+          {
+            "label": "主题",
+            "value": "可定制"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "V2.0",
+            "title": "设计变量全面升级",
+            "desc": "轻松适配深浅色模式"
+          },
+          {
+            "tag": "FIG",
+            "title": "矢量图标资源包",
+            "desc": "支持可变粗细与双色"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "开源设计体系参考外链",
+          "url": "https://tdesign.tencent.com/",
+          "note": "感受洁净白蓝设计系统官网秩序"
+        }
+      ],
+      "screenshot": "/screenshots/enterprise-design-system.png"
+    },
+    {
+      "id": "modern-ui-workbench",
+      "name": "清爽双栏组件系统工作台风",
+      "category": "工具与SaaS",
+      "vibes": [
+        "组件库",
+        "清爽",
+        "左文右图",
+        "亮蓝",
+        "专业"
+      ],
+      "color_group": "ocean-blue",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "极净白底配合醒目亮蓝主按钮、框架图标矩阵与右侧真实工作台界面预览，专业感与亲和力兼备。",
+      "layout_archetype": "bento",
+      "palette": {
+        "bg": "#ffffff",
+        "surface": "#f7f9fc",
+        "text": "#1c1f23",
+        "muted": "#646a73",
+        "accent": "#0064fa",
+        "border": "#e6e8eb"
+      },
+      "typography": {
+        "heading": "干练现代粗黑体，左对齐舒展",
+        "body": "清晰简介与规范化数据指标",
+        "scale": "1.333 产品工作台层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用杂乱渐变与无意义装饰波浪",
+        "保持左文案右产品界面预览的清晰黄金比例",
+        "控件边框轻盈干净"
+      ],
+      "design_spec_prompt": "视觉基调：现代前端组件库与设计工具官网风。画布纯白 #ffffff，工作台副区 #f7f9fc 配 1px 淡灰描边 #e6e8eb，核心主按钮采用清澈亮蓝 #0064fa。布局骨架：顶部单行导航（含快捷键搜索框与亮暗切换），首屏左半部分大字主张 + 双按钮（「开始使用」亮蓝实心 + 「GitHub」线框）+ 生态框架小图标行；右半部分展示精致微缩真实后台工作台卡片。",
+      "preview_mockup": {
+        "brand": "合界 UI",
+        "headline": "连接设计与开发效率",
+        "subtitle": "易于定制的现代化跨端设计系统",
+        "cta": "开始使用",
+        "nav": [
+          "组件",
+          "主题",
+          "模板"
+        ],
+        "metrics": [
+          {
+            "label": "指标",
+            "value": "1,213"
+          },
+          {
+            "label": "响应",
+            "value": "12ms"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "UI",
+            "title": "工作台核心套件",
+            "desc": "表格、表单与弹窗开箱即用"
+          },
+          {
+            "tag": "TOK",
+            "title": "在线主题编辑器",
+            "desc": "可视化微调色板与圆角"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "现代设计系统参考外链",
+          "url": "https://semi.design/zh-CN",
+          "note": "感受左文右真实工作台清晰构图"
+        }
+      ],
+      "screenshot": "/screenshots/modern-ui-workbench.png"
+    },
+    {
       "id": "tactical-hud",
       "name": "工业战术机能风",
       "category": "游戏与娱乐",
@@ -1815,6 +3015,401 @@
           "title": "机核 参考外链",
           "url": "https://www.gcores.com/",
           "note": "体验文化内容杂志与播客排版"
+        }
+      ]
+    },
+    {
+      "id": "historical-atlas-map",
+      "name": "简明文献索引导航风",
+      "category": "阅读与内容",
+      "vibes": [
+        "极简",
+        "文献",
+        "高效",
+        "纯白",
+        "直达"
+      ],
+      "color_group": "terracotta",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "极致克制的纯白单栏文本说明配暗红矩形直达按钮，强调地图/知识工具的清爽入口与零干扰阅读。",
+      "layout_archetype": "paper",
+      "palette": {
+        "bg": "#ffffff",
+        "surface": "#f7f5f2",
+        "text": "#222222",
+        "muted": "#666666",
+        "accent": "#a61c24",
+        "border": "#e0dad3"
+      },
+      "typography": {
+        "heading": "清爽无衬线标题",
+        "body": "高可读常规段落文字，适度行宽",
+        "scale": "1.2 实用文档层级"
+      },
+      "anti_ai_rules": [
+        "严禁添加无意义的背景插画与弹窗",
+        "严禁花哨渐变卡片",
+        "保证链接与按钮清晰直达"
+      ],
+      "design_spec_prompt": "视觉基调：克制实用的知识地图与文献入口风。全局纯白 #ffffff 底色配深灰正文 #222222，关键入口按钮采用沉稳朱红 #a61c24 实心块面（小圆角 4px）。布局骨架：顶部单栏介绍平台背景与版本切换说明，紧随一排紧凑直达入口按钮，底部保留极简备案与版权信息。适合历史地图、学术工具或轻量文档门户。",
+      "preview_mockup": {
+        "brand": "舆图志",
+        "headline": "历史地理知识库",
+        "subtitle": "可交互古今地图图层与标注索引",
+        "cta": "打开地图",
+        "nav": [
+          "新版",
+          "图库",
+          "编辑"
+        ],
+        "metrics": [
+          {
+            "label": "图层",
+            "value": "240+"
+          },
+          {
+            "label": "朝代",
+            "value": "14"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "MAP",
+            "title": "古道变迁图层",
+            "desc": "多时代疆域对比切换"
+          },
+          {
+            "tag": "LIB",
+            "title": "文献地理索引",
+            "desc": "关联地名与史料出处"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "历史地图工具参考外链",
+          "url": "https://www.ageeye.cn/",
+          "note": "参考简明工具入口（待新版迁移）"
+        }
+      ]
+    },
+    {
+      "id": "action-cam-showcase",
+      "name": "运动影像全屏沉浸官网风",
+      "category": "电商与品牌",
+      "vibes": [
+        "运动",
+        "沉浸",
+        "硬朗",
+        "亮黄",
+        "科技"
+      ],
+      "color_group": "obsidian",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "暗黑高对比全屏视觉搭配明快运动亮黄点缀与清晰参数卖点，适合硬件产品与户外影像品牌。",
+      "layout_archetype": "poster-dark",
+      "palette": {
+        "bg": "#0f1114",
+        "surface": "#1b1e24",
+        "text": "#ffffff",
+        "muted": "#9aa1ac",
+        "accent": "#ffd600",
+        "border": "#2d323b"
+      },
+      "typography": {
+        "heading": "强冲击粗体几何无衬线标题",
+        "body": "干练性能参数与短句卖点",
+        "scale": "1.333 硬件画报层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用温和粉彩糖果配色",
+        "保持高对比暗底与视频/产品视觉主导地位",
+        "参数文字简洁不堆砌"
+      ],
+      "design_spec_prompt": "视觉基调：硬核运动影像硬件官网风。全局采用深曜灰黑 #0f1114 与模块面板 #1b1e24，突出高饱和运动黄 #ffd600 作为关键行动点缀。布局骨架：顶部精简透明导航，首屏 100% 全宽大片视觉配简洁标题与双胶囊按钮（「立即选购」+「观看演示」），下方通过多屏交替图文模块展示防抖、防水、画质等核心卖点。",
+      "preview_mockup": {
+        "brand": "极景影像",
+        "headline": "记录每一次跃动",
+        "subtitle": "全景防抖运动相机与剪辑生态",
+        "cta": "探索新品",
+        "nav": [
+          "相机",
+          "配件",
+          "社区"
+        ],
+        "metrics": [
+          {
+            "label": "画质",
+            "value": "8K"
+          },
+          {
+            "label": "防水",
+            "value": "10m"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "PRO",
+            "title": "全景隐形拍摄",
+            "desc": "自动消除支架画面"
+          },
+          {
+            "tag": "AI",
+            "title": "一键智能成片",
+            "desc": "自动卡点与稳像输出"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "运动影像官网参考外链",
+          "url": "https://www.insta360.com/cn/",
+          "note": "感受全屏硬件大片与双按钮聚焦"
+        }
+      ]
+    },
+    {
+      "id": "luxury-lifestyle-ev",
+      "name": "高端极简生活方式车企风",
+      "category": "电商与品牌",
+      "vibes": [
+        "高端",
+        "克制",
+        "留白",
+        "摄影",
+        "精致"
+      ],
+      "color_group": "ink-neutral",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "大面积冷峻极简留白与精致摄影构图，突出高端纯电生活方式与冷静优雅的品牌气场。",
+      "layout_archetype": "swiss",
+      "palette": {
+        "bg": "#f5f5f5",
+        "surface": "#ffffff",
+        "text": "#111214",
+        "muted": "#6a6e75",
+        "accent": "#008299",
+        "border": "#e0e2e5"
+      },
+      "typography": {
+        "heading": "宽字距极简现代无衬线标题",
+        "body": "轻量化克制正文与细腻数字参数",
+        "scale": "1.25 优雅品牌层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用喧闹促销贴纸与多重霓虹色",
+        "严禁拥挤信息卡片堆砌",
+        "突出留白、对称与高品质视觉呼吸感"
+      ],
+      "design_spec_prompt": "视觉基调：克制优雅的高端生活方式品牌风。全局 75% 采用冷白浅灰 #f5f5f5 与纯白 #ffffff，主文字沉静石墨黑 #111214，仅以极少量青碧蓝 #008299 作微弱科技点缀。布局骨架：单行极简居中导航，每屏专注呈现一款核心产品或生活场景，配合简短两行文字与轻量胶囊按钮，底部整齐排列服务体系与社区入口。",
+      "preview_mockup": {
+        "brand": "澄境汽车",
+        "headline": "蔚然自在同行",
+        "subtitle": "高端智能纯电与用户生活方式",
+        "cta": "了解详情",
+        "nav": [
+          "车型",
+          "换电",
+          "空间"
+        ],
+        "metrics": [
+          {
+            "label": "换电",
+            "value": "3分钟"
+          },
+          {
+            "label": "门店",
+            "value": "160+"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "S-08",
+            "title": "静谧旗舰座舱",
+            "desc": "声学隔音与舒展比例"
+          },
+          {
+            "tag": "LIFE",
+            "title": "城市会客厅",
+            "desc": "阅读、咖啡与社区活动"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "高端生活方式官网参考",
+          "url": "https://www.nio.cn/",
+          "note": "参考高端留白与生活方式构图"
+        }
+      ]
+    },
+    {
+      "id": "minimal-digital-store",
+      "name": "极简白底数码产品美学风",
+      "category": "电商与品牌",
+      "vibes": [
+        "极简",
+        "数码",
+        "纯白",
+        "对称",
+        "清爽"
+      ],
+      "color_group": "pastel-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "干净清爽的纯白数码陈列网格、精确的对称产品留白与克制品牌蓝点缀，经典消费电子官网质感。",
+      "layout_archetype": "swiss",
+      "palette": {
+        "bg": "#f4f4f4",
+        "surface": "#ffffff",
+        "text": "#1f2024",
+        "muted": "#72757e",
+        "accent": "#008cff",
+        "border": "#e6e7eb"
+      },
+      "typography": {
+        "heading": "纤细现代几何无衬线体",
+        "body": "清晰价格标签与短句卖点",
+        "scale": "1.2 规整商品层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用杂乱电商促销红框",
+        "保持大面积浅灰白背景衬托产品主体",
+        "卡片对齐严谨，零多余阴影"
+      ],
+      "design_spec_prompt": "视觉基调：经典极简数码官网风。浅灰画布 #f4f4f4 衬托纯白商品卡 #ffffff，主文字沉静石墨黑 #1f2024，单一品牌亮蓝 #008cff 用于行动链接与高亮参数。布局骨架：简洁居中导航，首屏大图产品主视觉，下方整齐排列 4 列对称商品卡与 2 列特色专题卡，每张卡片保持充足四周留白。",
+      "preview_mockup": {
+        "brand": "素影数码",
+        "headline": "纯粹手感旗舰",
+        "subtitle": "极简工业设计与流畅系统体验",
+        "cta": "立即购买",
+        "nav": [
+          "手机",
+          "声学",
+          "配件"
+        ],
+        "metrics": [
+          {
+            "label": "重量",
+            "value": "192g"
+          },
+          {
+            "label": "屏幕",
+            "value": "120Hz"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "NEW",
+            "title": "素影 Note 9",
+            "desc": "轻量直屏与长续航"
+          },
+          {
+            "tag": "AUDIO",
+            "title": "静听无线耳机",
+            "desc": "温润亲肤充电盒"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "极简数码官网参考外链",
+          "url": "https://www.meizu.com/",
+          "note": "参考极简白底数码构图"
+        }
+      ]
+    },
+    {
+      "id": "suzhou-modern-museum",
+      "name": "粉墙黛瓦现代园林展馆风",
+      "category": "创意与艺术",
+      "vibes": [
+        "园林",
+        "粉墙黛瓦",
+        "几何",
+        "留白",
+        "静谧"
+      ],
+      "color_group": "ink-neutral",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "取意江南粉墙黛瓦的纯白与深炭灰几何切面，大量素雅留白营造安静诗意的现代博物馆氛围。",
+      "layout_archetype": "ink",
+      "palette": {
+        "bg": "#f4f4f2",
+        "surface": "#ffffff",
+        "text": "#232527",
+        "muted": "#6c7075",
+        "accent": "#3a4046",
+        "border": "#dcdfe2"
+      },
+      "typography": {
+        "heading": "清雅宋体与宽字距标题",
+        "body": "极简展期时间与导览说明",
+        "scale": "1.25 静谧园林层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用高饱和艳丽撞色",
+        "严禁拥挤堆砌弹窗广告",
+        "保持几何直线与留白节奏"
+      ],
+      "design_spec_prompt": "视觉基调：江南现代建筑与博物馆美学。全局采用粉墙米白 #f4f4f2 与纯白卡片 #ffffff，配合黛瓦深灰 #232527 / #3a4046 构成极简几何构图，细线 #dcdfe2 分割展陈单元。布局骨架：顶栏极简文字导航，首屏大面积建筑与光影留白，下方对称陈列展览日程、馆藏精品与预约参观入口。整体宁静克制，充满东方现代主义气质。",
+      "preview_mockup": {
+        "brand": "吴门雅馆",
+        "headline": "山水与几何之间",
+        "subtitle": "现当代空间与古典文物特展",
+        "cta": "预约参观",
+        "nav": [
+          "展览",
+          "典藏",
+          "导览"
+        ],
+        "metrics": [
+          {
+            "label": "展厅",
+            "value": "08"
+          },
+          {
+            "label": "特展",
+            "value": "04"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "特展",
+            "title": "素器雅韵专题",
+            "desc": "宋明瓷器光影陈列"
+          },
+          {
+            "tag": "导览",
+            "title": "建筑动线漫游",
+            "desc": "天窗几何与庭院借景"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "现代园林博物馆参考外链",
+          "url": "https://www.szmuseum.com/",
+          "note": "参考粉墙黛瓦现代几何展馆风"
         }
       ]
     }
