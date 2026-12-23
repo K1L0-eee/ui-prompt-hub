@@ -8,6 +8,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from compliance.validator import load_guardrails
 from prompt_engine import generate_prompt
+from ingest_site import ingest_url
 
 ROOT = Path(__file__).resolve().parent
 MAX_BODY = 1024 * 1024
@@ -124,13 +125,19 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None):
 
         def do_POST(self):
             path = unquote(urlsplit(self.path).path)
-            if path not in ("/api/generate-prompt", "/api/feedback"):
+            if path not in ("/api/generate-prompt", "/api/feedback", "/api/ingest"):
                 return self.error_json(404, "Not found")
             try:
                 body = self.read_body()
             except ValueError as exc:
                 self.close_connection = True
                 return self.error_json(400, str(exc))
+            if path == "/api/ingest":
+                try:
+                    style, existed = ingest_url(body.get("url"), data_path, body.get("use_ai", False))
+                except (ValueError, OSError) as exc:
+                    return self.error_json(400, str(exc))
+                return self.json_response(200 if existed else 201, {"style": style, "already_existed": existed})
             if path == "/api/feedback":
                 if (body.get("type") not in ("takedown", "suggestion") or
                     not isinstance(body.get("message"), str) or not body["message"].strip() or
