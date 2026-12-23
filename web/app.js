@@ -21,6 +21,8 @@
     'ocean-blue': '#38bdf8', 'ink-neutral': '#e63329', terracotta: '#b5562d', 'pastel-light': '#e25744',
   };
   const FW_LABELS = { html: 'HTML', tailwind: 'Tailwind', react: 'React' };
+  const CATEGORY_TABS = ['游戏与娱乐', '工具与SaaS', '创意与艺术', '阅读与内容', '电商与品牌', '数据与金融'];
+  const ALL_TAB_LABEL = '全部发现';
   const FALLBACK_MESSAGES = {
     'DeepSeek API key is not configured': '未检测到 DeepSeek API Key，已使用零 Token 模板引擎生成。',
     'DeepSeek unavailable or response failed validation': 'DeepSeek 暂时不可用或返回内容未通过合规校验，已降级为零 Token 模板引擎。',
@@ -33,8 +35,9 @@
     q: '', category: '', vibe: '', framework: '', color: '',
     styles: [], catalog: [], facets: null,
     reqId: 0, controller: null,
-    vibesExpanded: false,
+    vibesExpanded: false, drawerOpen: false,
     detail: null, lastPrompt: '', copyTimer: null,
+    ingestBusy: false,
   };
 
   /* -------------------------------------------------------------- Helpers */
@@ -61,6 +64,32 @@
     } catch (err) {
       return null;
     }
+  }
+
+  function normalizeSiteUrl(raw) {
+    const value = str(raw).trim();
+    if (!value || /\s/.test(value)) return null;
+    const withScheme = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(value) ? value : `https://${value}`;
+    const href = safeExternalUrl(withScheme);
+    if (!href) return null;
+    try {
+      const parsed = new URL(href);
+      return parsed.hostname && parsed.hostname.includes('.') ? href : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function firstRefUrl(style) {
+    const refs = safeArray(style && style.references);
+    for (let i = 0; i < refs.length; i += 1) {
+      const ref = refs[i];
+      if (ref && typeof ref === 'object') {
+        const href = safeExternalUrl(ref.url);
+        if (href) return href;
+      }
+    }
+    return null;
   }
 
   function archOf(code) {
@@ -130,7 +159,22 @@
     window.setTimeout(() => {
       node.classList.add('is-out');
       window.setTimeout(() => node.remove(), 240);
-    }, 2200);
+    }, 3200);
+  }
+
+  function showDialog(dlg) {
+    if (!dlg) return;
+    if (typeof dlg.showModal === 'function') {
+      if (!dlg.open) dlg.showModal();
+    } else {
+      dlg.setAttribute('open', '');
+    }
+  }
+
+  function closeDialog(dlg) {
+    if (!dlg) return;
+    if (typeof dlg.close === 'function' && dlg.open) dlg.close();
+    else dlg.removeAttribute('open');
   }
 
   /* ------------------------------------------------- Live micro-UI preview */
@@ -205,9 +249,34 @@
     return Boolean(state.q || state.category || state.vibe || state.framework || state.color);
   }
 
+  function activeDrawerCount() {
+    return [state.vibe, state.framework, state.color].filter(Boolean).length;
+  }
+
   function syncFilterUI() {
+    const searchInput = $('#searchInput');
     $('#clearFilters').hidden = !hasActiveFilters();
-    $('#clearSearch').hidden = !$('#searchInput').value;
+    $('#clearSearch').hidden = !searchInput.value;
+
+    const count = activeDrawerCount();
+    const badge = $('#filterCount');
+    badge.hidden = count === 0;
+    badge.textContent = String(count);
+
+    const toggle = $('#filterToggle');
+    toggle.setAttribute('aria-expanded', state.drawerOpen ? 'true' : 'false');
+    toggle.classList.toggle('is-open', state.drawerOpen);
+
+    const drawer = $('#filterDrawer');
+    drawer.classList.toggle('is-open', state.drawerOpen);
+    const inner = $('#filterDrawerInner');
+    if (inner) {
+      if (state.drawerOpen) inner.removeAttribute('inert');
+      else inner.setAttribute('inert', '');
+    }
+
+    const reset = $('#resetFilters');
+    if (reset) reset.disabled = !(state.vibe || state.framework || state.color);
   }
 
   function swatchForColorGroup(group) {
@@ -229,25 +298,48 @@
 
   function orderVibes(vibes) {
     const freq = new Map();
-    state.catalog.forEach((s) => safeArray(s && s.vibes).forEach((v) => freq.set(v, (freq.get(v) || 0) + 1)));
+    const pool = state.catalog.length ? state.catalog : state.styles;
+    pool.forEach((s) => safeArray(s && s.vibes).forEach((v) => freq.set(v, (freq.get(v) || 0) + 1)));
     return vibes.slice().sort((a, b) => (freq.get(b) || 0) - (freq.get(a) || 0) || a.localeCompare(b, 'zh-Hans-CN'));
+  }
+
+  function renderTabs() {
+    const wrap = $('#categoryTabs');
+    if (!wrap) return;
+    wrap.replaceChildren();
+
+    const cats = CATEGORY_TABS.slice();
+    if (state.facets) {
+      safeArray(state.facets.categories).forEach((c) => {
+        const name = str(c);
+        if (name && !cats.includes(name)) cats.push(name);
+      });
+    }
+
+    const makeTab = (label, value) => {
+      const btn = el('button', 'cat-tab', label);
+      btn.type = 'button';
+      const active = state.category === value;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.addEventListener('click', () => {
+        if (state.category === value) return;
+        state.category = value;
+        applyFilters();
+      });
+      return btn;
+    };
+
+    wrap.append(makeTab(ALL_TAB_LABEL, ''));
+    cats.forEach((cat) => wrap.append(makeTab(cat, cat)));
   }
 
   function renderFacets() {
     const facets = state.facets;
-    const catWrap = $('#filterCategory');
     const vibeWrap = $('#filterVibe');
     const fwWrap = $('#filterFramework');
     const colorWrap = $('#filterColor');
-    [catWrap, vibeWrap, fwWrap, colorWrap].forEach((w) => w.replaceChildren());
+    [vibeWrap, fwWrap, colorWrap].forEach((w) => w.replaceChildren());
     if (!facets) return;
-
-    safeArray(facets.categories).forEach((cat) => {
-      catWrap.append(makeChip(str(cat), state.category === cat, () => {
-        state.category = state.category === cat ? '' : cat;
-        applyFilters();
-      }));
-    });
 
     let vibes = orderVibes(safeArray(facets.vibes).map(str).filter(Boolean));
     const LIMIT = 12;
@@ -299,22 +391,29 @@
   }
 
   function applyFilters() {
+    renderTabs();
     renderFacets();
     syncFilterUI();
     loadStyles();
   }
 
-  function filterByVibe(vibe) {
-    state.vibe = state.vibe === vibe ? '' : vibe;
-    applyFilters();
-    const lib = $('#library');
-    const top = lib.getBoundingClientRect().top + window.scrollY - 84;
-    if (window.scrollY > top + 40) window.scrollTo({ top: Math.max(top, 0), behavior: prefersReduced() ? 'auto' : 'smooth' });
-  }
-
   function clearAllFilters() {
     state.q = ''; state.category = ''; state.vibe = ''; state.framework = ''; state.color = '';
     $('#searchInput').value = '';
+    applyFilters();
+  }
+
+  function resetDrawerFilters() {
+    state.vibe = ''; state.framework = ''; state.color = '';
+    applyFilters();
+  }
+
+  function refreshLibrary() {
+    state.q = ''; state.category = ''; state.vibe = ''; state.framework = ''; state.color = '';
+    const searchInput = $('#searchInput');
+    if (searchInput) searchInput.value = '';
+    state.catalog = [];
+    state.drawerOpen = false;
     applyFilters();
   }
 
@@ -324,14 +423,12 @@
     $('#stateBox').hidden = true;
     grid.hidden = false;
     grid.replaceChildren();
-    for (let i = 0; i < 6; i += 1) {
+    for (let i = 0; i < 8; i += 1) {
       const card = el('div', 'skeleton-card');
       card.setAttribute('aria-hidden', 'true');
       card.append(
         el('div', 'sk sk-preview'),
         el('div', 'sk sk-line mid'),
-        el('div', 'sk sk-line tall'),
-        el('div', 'sk sk-line'),
         el('div', 'sk sk-line short')
       );
       grid.append(card);
@@ -370,6 +467,7 @@
         state.catalog = styles.slice();
         onCatalogReady(styles, state.facets);
       }
+      renderTabs();
       renderFacets();
       syncFilterUI();
       renderGrid();
@@ -380,32 +478,16 @@
     }
   }
 
-  function onCatalogReady(styles, facets) {
-    const first = styles[0] || null;
-    const cats = facets ? safeArray(facets.categories).length : 0;
-    $('#statStyles').textContent = String(styles.length);
-    $('#statCats').textContent = String(cats);
-    $('#headerCount').textContent = `INDEX · ${String(styles.length).padStart(2, '0')}`;
-
-    const stage = $('#specimenStage');
-    stage.replaceChildren();
-    if (first) {
-      stage.append(renderPreview(first));
-      stage.setAttribute('aria-label', `查看本期样张：${str(first.name)}`);
-      $('#specimenArch').textContent = archOf(first.layout_archetype)[1];
-      $('#specimenName').textContent = str(first.name);
-    } else {
-      $('#specimenArch').textContent = '—';
-      $('#specimenName').textContent = '暂无样张';
-    }
-
+  function onCatalogReady(styles) {
     const select = $('#fbStyle');
-    safeArray($$('option', select)).slice(1).forEach((o) => o.remove());
-    styles.forEach((s) => {
-      const opt = el('option', '', `${str(s.name)} · ${str(s.category)}`);
-      opt.value = str(s.id);
-      select.append(opt);
-    });
+    if (select) {
+      safeArray($$('option', select)).slice(1).forEach((o) => o.remove());
+      styles.forEach((s) => {
+        const opt = el('option', '', `${str(s.name)} · ${str(s.category)}`);
+        opt.value = str(s.id);
+        select.append(opt);
+      });
+    }
   }
 
   function renderError(err) {
@@ -421,7 +503,7 @@
       el('h3', '', '风格库暂时无法载入'),
       el('p', '', err && err.message ? `服务返回：${err.message}。请确认本地服务已启动后重试。` : '请确认本地服务已启动后重试。')
     );
-    const retry = el('button', 'btn btn-primary', '重新载入');
+    const retry = el('button', 'btn btn-primary btn-pill', '重新载入');
     retry.type = 'button';
     retry.addEventListener('click', () => loadStyles());
     box.append(retry);
@@ -441,10 +523,10 @@
       box.append(
         el('span', 'state-mark', '∅'),
         el('h3', '', '没有匹配的风格'),
-        el('p', '', '试试更换关键词，或减少一两个筛选条件——策展库里的 12 种布局原型正等着你。')
+        el('p', '', '试试更换关键词，或减少一两个筛选条件——风格画廊里还有更多原创微缩样板等着你。')
       );
       if (hasActiveFilters()) {
-        const clear = el('button', 'btn btn-primary', '清除全部筛选');
+        const clear = el('button', 'btn btn-primary btn-pill', '清除全部筛选');
         clear.type = 'button';
         clear.addEventListener('click', clearAllFilters);
         box.append(clear);
@@ -469,52 +551,56 @@
     const preview = el('div', 'card-preview');
     preview.append(renderPreview(style));
 
-    const meta = el('div', 'card-meta');
-    const main = el('button', 'card-main');
-    main.type = 'button';
-    main.setAttribute('aria-label', `查看 ${str(style.name)} 详情`);
-    const topLine = el('span', 'card-topline');
-    topLine.append(
-      el('span', 'card-cat', str(style.category)),
-      el('span', '', `Nº ${String(index + 1).padStart(2, '0')} · ${archOf(style.layout_archetype)[1]}`)
-    );
-    main.append(
-      topLine,
-      el('span', 'card-name', str(style.name)),
-      el('span', 'card-summary', str(style.summary))
-    );
-    main.addEventListener('click', () => openDetail(style));
+    const hit = el('button', 'card-hit');
+    hit.type = 'button';
+    hit.setAttribute('aria-label', `查看 ${str(style.name) || '该风格'} 详情`);
+    hit.addEventListener('click', () => openDetail(style));
+    preview.append(hit);
 
-    const tags = el('div', 'card-tags');
-    safeArray(style.vibes).slice(0, 4).forEach((vibe) => {
-      const tag = el('button', 'tag-btn', `#${str(vibe)}`);
-      tag.type = 'button';
-      tag.setAttribute('aria-label', `按标签 ${str(vibe)} 筛选`);
-      tag.addEventListener('click', (e) => {
-        e.stopPropagation();
-        filterByVibe(vibe);
-      });
-      tags.append(tag);
+    const overlay = el('div', 'card-overlay');
+    const title = el('h3', 'overlay-title', str(style.name) || '未命名风格');
+    const actions = el('div', 'overlay-actions');
+    const promptBtn = el('button', 'overlay-btn overlay-btn-primary', '生成提示词');
+    promptBtn.type = 'button';
+    promptBtn.setAttribute('aria-label', `为 ${str(style.name) || '该风格'} 生成提示词`);
+    promptBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openDetail(style, { focusGenerator: true });
     });
+    actions.append(promptBtn);
 
-    const foot = el('div', 'card-foot');
-    const dots = el('div', 'pal-dots');
+    const href = firstRefUrl(style);
+    if (href) {
+      const link = el('a', 'overlay-btn overlay-btn-ghost', '原站 ↗');
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', `打开 ${str(style.name) || '该风格'} 的参考网站（在新窗口打开）`);
+      link.addEventListener('click', (e) => e.stopPropagation());
+      actions.append(link);
+    }
+    overlay.append(title, actions);
+    preview.append(overlay);
+
+    const info = el('div', 'card-info');
+    const left = el('span', 'card-info-left');
+    const dots = el('span', 'pal-dots');
     dots.setAttribute('role', 'img');
     const palette = style.palette || {};
     const names = [];
-    PALETTE_KEYS.forEach((key) => {
+    ['bg', 'surface', 'text', 'accent'].forEach((key) => {
       const hex = safeHex(palette[key], PALETTE_FALLBACK[key]);
       const dot = el('span', 'pal-dot');
       dot.style.background = hex;
-      dot.title = `${key.toUpperCase()} ${hex}`;
       names.push(`${PALETTE_LABELS[key]} ${hex}`);
       dots.append(dot);
     });
     dots.setAttribute('aria-label', `配色：${names.join('，')}`);
-    foot.append(dots, el('span', 'card-more', '查看详情 ↗'));
+    left.append(dots, el('span', 'card-name', str(style.name) || '未命名风格'));
+    const right = el('span', 'card-cat', str(style.category) || archOf(style.layout_archetype)[0]);
+    info.append(left, right);
 
-    meta.append(main, tags, foot);
-    card.append(preview, meta);
+    card.append(preview, info);
     card.addEventListener('click', (e) => {
       if (e.target.closest('button, a')) return;
       openDetail(style);
@@ -523,7 +609,7 @@
   }
 
   /* ---------------------------------------------------------- Detail modal */
-  function openDetail(style) {
+  function openDetail(style, opts = {}) {
     if (!style) return;
     state.detail = style;
     const dlg = $('#detailDialog');
@@ -544,13 +630,21 @@
     renderReferences(style);
     resetGenerator();
 
-    if (typeof dlg.showModal === 'function') {
-      if (!dlg.open) dlg.showModal();
-    } else {
-      dlg.setAttribute('open', '');
-    }
+    showDialog(dlg);
     const body = $('.detail-body', dlg);
     if (body) body.scrollTop = 0;
+
+    if (opts && opts.focusGenerator) {
+      window.requestAnimationFrame(() => {
+        const goal = $('#genGoal');
+        if (!goal) return;
+        const right = goal.closest('.detail-right');
+        if (right && right.scrollIntoView) {
+          right.scrollIntoView({ block: 'start', behavior: prefersReduced() ? 'auto' : 'smooth' });
+        }
+        goal.focus({ preventScroll: true });
+      });
+    }
   }
 
   function renderPalette(style) {
@@ -794,6 +888,85 @@
     }, 2200);
   }
 
+  /* ---------------------------------------------------------- Ingest modal */
+  function openIngest() {
+    const dlg = $('#ingestDialog');
+    const form = $('#ingestForm');
+    if (form) form.reset();
+    clearFieldError($('#ingestUrl'), $('#ingestUrlError'));
+    const errorBox = $('#ingestError');
+    if (errorBox) { errorBox.hidden = true; errorBox.textContent = ''; }
+    setLoading($('#ingestSubmit'), $('#ingestSubmitText'), false, '收录并分析网站');
+    showDialog(dlg);
+    window.setTimeout(() => {
+      const input = $('#ingestUrl');
+      if (input) input.focus();
+    }, 40);
+  }
+
+  async function onIngestSubmit(e) {
+    e.preventDefault();
+    if (state.ingestBusy) return;
+    const input = $('#ingestUrl');
+    const errEl = $('#ingestUrlError');
+    const url = normalizeSiteUrl(input.value);
+    if (!url) {
+      showFieldError(input, errEl, '请输入有效的公开网站网址，例如 https://example.com');
+      input.focus();
+      return;
+    }
+    clearFieldError(input, errEl);
+
+    const errorBox = $('#ingestError');
+    errorBox.hidden = true;
+    errorBox.textContent = '';
+    const useAi = $('#ingestUseAi').checked === true;
+    const submitBtn = $('#ingestSubmit');
+    const submitText = $('#ingestSubmitText');
+    state.ingestBusy = true;
+    setLoading(submitBtn, submitText, true, useAi ? 'AI 深度分类中…' : '正在分析网站…');
+
+    try {
+      const result = await api('/api/ingest', {
+        method: 'POST',
+        body: JSON.stringify({ url, use_ai: useAi }),
+      });
+      const payload = (result && typeof result === 'object') ? result : {};
+      let nested = payload;
+      ['style', 'data', 'result', 'item', 'ingested'].some((key) => {
+        if (payload[key] && typeof payload[key] === 'object' && !Array.isArray(payload[key])) {
+          nested = payload[key];
+          return true;
+        }
+        return false;
+      });
+      const name = str(nested.name || payload.name).trim();
+      const category = str(nested.category || payload.category).trim();
+      const vibes = safeArray(nested.vibes || payload.vibes || payload.tags)
+        .map((v) => str(v).trim()).filter(Boolean);
+      const duplicate = payload.duplicate === true || payload.created === false;
+
+      closeDialog($('#ingestDialog'));
+
+      const bits = [];
+      if (name) bits.push(`「${name}」`);
+      if (category) bits.push(`类别：${category}`);
+      if (vibes.length) bits.push(`标签：${vibes.slice(0, 4).map((v) => `#${v}`).join(' ')}`);
+      let message;
+      if (duplicate) message = `该网站已在风格库中${category ? ` · 类别：${category}` : ''}`;
+      else message = bits.length ? `已收录 ${bits.join(' · ')}` : '网站已收录，风格库已刷新';
+      toast(message);
+
+      refreshLibrary();
+    } catch (err) {
+      errorBox.textContent = `收录失败：${err && err.message ? err.message : '请稍后重试。'}`;
+      errorBox.hidden = false;
+    } finally {
+      state.ingestBusy = false;
+      setLoading(submitBtn, submitText, false, '收录并分析网站');
+    }
+  }
+
   /* -------------------------------------------------------------- Feedback */
   function openFeedback() {
     const dlg = $('#feedbackDialog');
@@ -804,11 +977,7 @@
     $('#fbError').hidden = true;
     clearFieldError($('#fbMessage'), $('#fbMessageError'));
     setLoading($('#fbSubmit'), $('#fbSubmitText'), false, '提交反馈');
-    if (typeof dlg.showModal === 'function') {
-      if (!dlg.open) dlg.showModal();
-    } else {
-      dlg.setAttribute('open', '');
-    }
+    showDialog(dlg);
   }
 
   async function onFeedbackSubmit(e) {
@@ -875,14 +1044,17 @@
     let composing = false;
     let debounceTimer = null;
 
+    const runSearchNow = () => {
+      clearTimeout(debounceTimer);
+      const value = searchInput.value.trim();
+      if (value === state.q) return;
+      state.q = value;
+      applyFilters();
+    };
+
     const scheduleSearch = (delay = 250) => {
       clearTimeout(debounceTimer);
-      debounceTimer = window.setTimeout(() => {
-        const value = searchInput.value.trim();
-        if (value === state.q) return;
-        state.q = value;
-        applyFilters();
-      }, delay);
+      debounceTimer = window.setTimeout(runSearchNow, delay);
     };
 
     searchInput.addEventListener('compositionstart', () => { composing = true; });
@@ -899,7 +1071,7 @@
     searchInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !composing && !e.isComposing) {
         e.preventDefault();
-        scheduleSearch(0);
+        runSearchNow();
       } else if (e.key === 'Escape' && searchInput.value) {
         e.preventDefault();
         searchInput.value = '';
@@ -918,12 +1090,14 @@
       searchInput.focus();
     });
     $('#clearFilters').addEventListener('click', clearAllFilters);
+    $('#resetFilters').addEventListener('click', resetDrawerFilters);
 
-    $('#specimenStage').addEventListener('click', () => {
-      if (state.catalog[0]) openDetail(state.catalog[0]);
+    $('#filterToggle').addEventListener('click', () => {
+      state.drawerOpen = !state.drawerOpen;
+      syncFilterUI();
     });
 
-    $('#openFeedbackTop').addEventListener('click', openFeedback);
+    $('#openIngest').addEventListener('click', openIngest);
     $('#openFeedbackFooter').addEventListener('click', openFeedback);
 
     // Dialogs: backdrop click + explicit close buttons
@@ -934,6 +1108,10 @@
         if (closer && dlg.contains(closer)) dlg.close();
       });
     });
+
+    // Ingest form
+    $('#ingestForm').addEventListener('submit', onIngestSubmit);
+    $('#ingestUrl').addEventListener('input', () => clearFieldError($('#ingestUrl'), $('#ingestUrlError')));
 
     // Generator form
     $('#genForm').addEventListener('submit', onGenerate);
@@ -951,6 +1129,7 @@
 
   function init() {
     bindEvents();
+    renderTabs();
     syncFilterUI();
     loadCompliance();
     loadStyles();
