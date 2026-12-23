@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "policy_name": "UI Prompt Hub Originality & IP Compliance Guardrails",
+  "banned_brand_terms": [
+    "鹰角",
+    "明日方舟",
+    "米哈游",
+    "原神",
+    "崩坏",
+    "绝区零",
+    "网易",
+    "腾讯游戏",
+    "黑神话",
+    "1:1复刻",
+    "完全照搬",
+    "原样复制",
+    "同款源码",
+    "扒皮",
+    "盗版"
+  ],
+  "required_style_fields": [
+    "id",
+    "name",
+    "category",
+    "vibes",
+    "color_group",
+    "frameworks",
+    "summary",
+    "layout_archetype",
+    "palette",
+    "typography",
+    "anti_ai_rules",
+    "design_spec_prompt",
+    "preview_mockup",
+    "references"
+  ],
+  "required_palette_keys": [
+    "bg",
+    "surface",
+    "text",
+    "muted",
+    "accent",
+    "border"
+  ],
+  "mandatory_prompt_footer": "【原创合规红线】仅借鉴上述视觉语言、色彩权重、排版层级与组件质感；严禁复刻任何第三方品牌 Logo、商标、原画立绘、受版权保护素材或照搬既有网站完整布局，所有文案、图标与图形必须围绕用户自身业务原创生成。",
+  "site_disclaimer": "声明：本平台仅提供通用设计语言分析、设计令牌（Design Tokens）与 AI 提示词工程工具。所展示卡片均为原创微缩样板渲染，外部参考链接仅供学习体验且与本站无关联或授权关系。用户最终生成的网站与商业化内容须确保文案、商标及素材原创合法。如权利人认为任何信息或外链存在不当，请通过底部「反馈与下架」通道联系，我们将在核实后第一时间处理。"
+}

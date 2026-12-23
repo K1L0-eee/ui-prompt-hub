@@ -1,0 +1,7 @@
+.agent-runs/
+.worktrees/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+data/feedback.jsonl
