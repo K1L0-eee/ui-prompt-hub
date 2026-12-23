@@ -9,6 +9,7 @@ from unittest.mock import patch
 from compliance.validator import load_guardrails, validate_style, validate_styles_file, validate_text
 from prompt_engine import generate_prompt
 from server import create_server
+from ingest_site import fetch_site_signals, classify_site, ingest_url, _extract
 
 
 def sample_style():
@@ -144,6 +145,68 @@ class HTTPTests(unittest.TestCase):
         self.assertEqual(self.request("POST", "/api/feedback", b"{")[0], 400)
         self.assertEqual(self.request("GET", "/unknown")[0], 404)
         self.assertEqual(self.post("/unknown", {})[0], 404)
+
+
+class IngestTests(unittest.TestCase):
+    def test_ssrf(self):
+        for url in ("http://localhost", "http://127.0.0.1", "http://192.168.1.1", "file:///etc/passwd"):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                fetch_site_signals(url)
+        with patch("ingest_site.socket.getaddrinfo", return_value=[(2, 1, 6, "", ("8.8.8.8", 80)), (2, 1, 6, "", ("127.0.0.1", 80))]):
+            with self.assertRaises(ValueError):
+                fetch_site_signals("http://example.com")
+
+    def test_extract_and_classify(self):
+        signals = _extract('<title>Design studio</title><meta property="og:description" content="creative"><meta name="theme-color" content="#101010"><style>p{color:#abcdef;background:#abcdef}</style>')
+        self.assertEqual(signals["title"], "Design studio")
+        self.assertEqual(signals["description"], "creative")
+        self.assertEqual(signals["hex_colors"][0], "#abcdef")
+        self.assertTrue(signals["is_dark_hint"])
+        style = classify_site("https://example.com", signals)
+        self.assertEqual(style["category"], "\u521b\u610f\u4e0e\u827a\u672f")
+        self.assertEqual(validate_style(style), [])
+        with patch("ingest_site._api_key", return_value="key"), patch("ingest_site._rewrite", side_effect=OSError):
+            self.assertEqual(validate_style(classify_site("https://example.com", signals, True)), [])
+
+    def test_dedup_and_atomic_write(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "styles.json"
+            path.write_text('{"version": 1, "styles": []}', encoding="utf-8")
+            fetcher = lambda url: {"title": "data", "hex_colors": []}
+            with patch("ingest_site.os.replace", wraps=__import__("os").replace) as replace:
+                style, existed = ingest_url("https://example.com", path, fetcher=fetcher)
+                self.assertFalse(existed)
+                same, existed = ingest_url("https://EXAMPLE.com/", path, fetcher=fetcher)
+                self.assertTrue(existed)
+                self.assertEqual(style, same)
+                self.assertEqual(replace.call_count, 1)
+            self.assertEqual(len(json.loads(path.read_text(encoding="utf-8"))["styles"]), 1)
+
+    def test_ingest_http(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "styles.json"
+            path.write_text('{"styles": []}', encoding="utf-8")
+            server = create_server("127.0.0.1", 0, path)
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                with patch("ingest_site.fetch_site_signals", return_value={"title": "tools"}):
+                    def post(url):
+                        conn = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=3)
+                        conn.request("POST", "/api/ingest", json.dumps({"url": url}), {"Content-Type": "application/json"})
+                        response = conn.getresponse()
+                        result = response.status, json.loads(response.read())
+                        conn.close()
+                        return result
+                    self.assertEqual(post("https://example.com")[0], 201)
+                    status, result = post("https://example.com/")
+                    self.assertEqual(status, 200)
+                    self.assertTrue(result["already_existed"])
+                    self.assertEqual(post("file:///etc/passwd")[0], 400)
+            finally:
+                server.shutdown()
+                server.server_close()
+                thread.join()
 
 
 if __name__ == "__main__":
