@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI Prompt Hub · 去品牌化 UI 风格策展与提示词生成器</title>
+  <meta name="description" content="面向 AI 开发者的去品牌化 UI 风格灵感库：12 套原创实时渲染微缩样板，拆解色板、排版与反 AI 味禁令，零 Token 生成专属设计提示词。">
+  <meta name="theme-color" content="#0e0f11">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315171a'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%23d8a54a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#library">跳到风格库</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="UI Prompt Hub 首页">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <span class="brand-text">
+          <span class="brand-name">UI Prompt Hub</span>
+          <span class="brand-sub">策展型风格暗房</span>
+        </span>
+      </a>
+      <nav class="header-actions" aria-label="站点操作">
+        <span class="header-meta mono" id="headerCount" aria-hidden="true">INDEX</span>
+        <button class="btn btn-ghost" type="button" id="openFeedbackTop">
+          <span class="btn-dot" aria-hidden="true"></span>反馈与下架
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>CURATED UI LANGUAGES · 去品牌化灵感库</p>
+        <h1 id="heroTitle">把一种风格，<br>炼成<span class="hl">可执行的提示词</span>。</h1>
+        <p class="hero-lead">每一套风格都由原创微缩样板实时渲染，拆解为色板、排版、版式骨架与反 AI 味禁令。选一个方向，输入你的目标，零 Token 生成可直接投喂给 AI 的专属提示词。</p>
+        <ul class="hero-stats" aria-label="平台数据">
+          <li><strong id="statStyles">—</strong><span>原创风格</span></li>
+          <li><strong id="statCats">—</strong><span>内容类别</span></li>
+          <li><strong>12</strong><span>布局原型</span></li>
+          <li><strong>¥0</strong><span>模板引擎成本</span></li>
+        </ul>
+      </div>
+      <aside class="hero-specimen" aria-label="本期样张">
+        <div class="specimen-frame">
+          <div class="specimen-head mono"><span>SPECIMEN Nº 01</span><span id="specimenArch">—</span></div>
+          <button class="specimen-stage" type="button" id="specimenStage" aria-label="查看本期样张详情"></button>
+          <div class="specimen-foot"><span id="specimenName">正在冲洗样张…</span><span class="mono">点击查看 ↗</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="wrap toolbar" aria-label="检索与筛选">
+      <div class="search-row">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"></circle>
+            <path d="M13.2 13.2 17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+          <input id="searchInput" type="search" placeholder="搜索风格、场景或关键词…（如：游戏、终端、留白）" autocomplete="off" spellcheck="false" aria-label="关键字搜索风格" maxlength="80">
+          <button type="button" id="clearSearch" class="search-clear" aria-label="清空搜索" hidden>✕</button>
+        </div>
+        <p class="search-hint mono" aria-hidden="true">LIVE SEARCH · 中文输入法友好</p>
+      </div>
+      <div class="filter-grid">
+        <div class="filter-row" role="group" aria-label="按类别筛选">
+          <span class="filter-label">类别</span>
+          <div class="chips" id="filterCategory"></div>
+        </div>
+        <div class="filter-row" role="group" aria-label="按风格标签筛选">
+          <span class="filter-label">风格标签</span>
+          <div class="chips" id="filterVibe"></div>
+        </div>
+        <div class="filter-row" role="group" aria-label="按技术栈筛选">
+          <span class="filter-label">技术栈</span>
+          <div class="chips" id="filterFramework"></div>
+        </div>
+        <div class="filter-row" role="group" aria-label="按主色卡筛选">
+          <span class="filter-label">主色卡</span>
+          <div class="chips chips-color" id="filterColor"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap library" id="library" aria-labelledby="libraryTitle">
+      <div class="results-bar">
+        <h2 id="libraryTitle" class="results-title">
+          <span class="mono">THE COLLECTION</span>
+          <span class="results-count" id="resultsCount" aria-live="polite">正在载入风格库…</span>
+        </h2>
+        <button type="button" class="btn-text" id="clearFilters" hidden>清除全部筛选</button>
+      </div>
+      <div class="style-grid" id="styleGrid"></div>
+      <div class="state-box" id="stateBox" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-mark small" aria-hidden="true"><i></i></span>
+          <div>
+            <p class="footer-name">UI Prompt Hub</p>
+            <p class="footer-tag">去品牌化 UI 风格策展 · 提示词工程工具</p>
+          </div>
+        </div>
+        <button class="btn btn-outline" type="button" id="openFeedbackFooter">反馈与下架</button>
+      </div>
+      <div class="disclaimer-box">
+        <p class="disclaimer-label mono" id="policyName">COMPLIANCE · 合规声明</p>
+        <p class="disclaimer" id="siteDisclaimer">正在加载合规声明…</p>
+      </div>
+      <div class="footer-bottom mono">
+        <span>© 2026 UI PROMPT HUB · ORIGINAL MOCKUPS ONLY</span>
+        <span>NO BRAND ASSETS · NO TRADEMARKS</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="detailDialog" class="modal modal-detail" aria-labelledby="detailTitle">
+    <div class="modal-shell detail-shell">
+      <header class="detail-head">
+        <div class="detail-titles">
+          <p class="detail-eyebrow">
+            <span id="detailCat"></span><span aria-hidden="true">·</span>
+            <span id="detailArch"></span><span aria-hidden="true">·</span>
+            <span id="detailFw"></span>
+          </p>
+          <h2 id="detailTitle"></h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-dialog aria-label="关闭详情弹窗">✕</button>
+      </header>
+
+      <div class="detail-body">
+        <div class="detail-left">
+          <div class="detail-preview" id="detailPreview"></div>
+          <p class="detail-summary" id="detailSummary"></p>
+
+          <section class="spec-block">
+            <h3 class="spec-title"><span>调色板</span><span class="mono">PALETTE · 点击色卡复制 HEX</span></h3>
+            <div class="pal-grid" id="detailPalette"></div>
+          </section>
+
+          <section class="spec-block">
+            <h3 class="spec-title"><span>排版要点</span><span class="mono">TYPOGRAPHY</span></h3>
+            <dl class="typo-list" id="detailTypo"></dl>
+          </section>
+
+          <section class="spec-block">
+            <h3 class="spec-title"><span>反 AI 味禁令</span><span class="mono">ANTI-SLOP RULES</span></h3>
+            <ul class="rule-list" id="detailRules"></ul>
+          </section>
+
+          <section class="spec-block">
+            <h3 class="spec-title"><span>设计规范原文</span><span class="mono">DESIGN SPEC</span></h3>
+            <p class="detail-spec" id="detailSpec"></p>
+          </section>
+
+          <section class="spec-block">
+            <h3 class="spec-title"><span>外部参考</span><span class="mono">EXTERNAL REFERENCES</span></h3>
+            <p class="spec-note">以下为第三方参考站点，仅用于感受设计语言，与本站无关联或授权关系；请勿照搬其内容与素材。</p>
+            <ul class="ref-list" id="detailRefs"></ul>
+          </section>
+        </div>
+
+        <div class="detail-right">
+          <section class="gen-panel" aria-labelledby="genTitle">
+            <div class="gen-head">
+              <p class="eyebrow small"><span class="eyebrow-mark" aria-hidden="true"></span>ADAPTIVE PROMPT ENGINE</p>
+              <h3 id="genTitle">专属提示词生成器</h3>
+            </div>
+            <p class="gen-lead">把本风格的色板、版式与禁令融合进你的项目目标，输出可直接交给 AI 的提示词。默认模板引擎零 Token、秒级返回。</p>
+
+            <form id="genForm" novalidate>
+              <div class="field">
+                <label class="field-label" for="genGoal">你要做什么网站 / 软件？<span class="req">必填</span></label>
+                <input class="input" id="genGoal" name="project_goal" type="text" maxlength="160" placeholder="例如：独立游戏介绍官网、摄影作品集、量化策略工具…" autocomplete="off">
+                <p class="field-error" id="genGoalError" hidden></p>
+              </div>
+
+              <fieldset class="field">
+                <legend class="field-label">生成模式</legend>
+                <div class="seg">
+                  <label class="seg-opt">
+                    <input type="radio" name="mode" value="new" checked>
+                    <span><b>从零生成原型</b><small>全新结构 + 原创文案</small></span>
+                  </label>
+                  <label class="seg-opt">
+                    <input type="radio" name="mode" value="reskin">
+                    <span><b>给已有 HTML 换皮</b><small>保留内容与功能，只换视觉</small></span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend class="field-label">技术栈</legend>
+                <div class="seg seg-3">
+                  <label class="seg-opt">
+                    <input type="radio" name="framework" value="html" checked>
+                    <span><b>纯 HTML</b><small>HTML + CSS + JS</small></span>
+                  </label>
+                  <label class="seg-opt">
+                    <input type="radio" name="framework" value="tailwind">
+                    <span><b>Tailwind CSS</b><small>原子类 + JS</small></span>
+                  </label>
+                  <label class="seg-opt">
+                    <input type="radio" name="framework" value="react">
+                    <span><b>React</b><small>组件化 + 样式</small></span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label class="field-label" for="genNotes">补充核心模块，或粘贴已有 HTML / 文案 <span class="opt">可选</span></label>
+                <textarea class="input textarea" id="genNotes" name="existing_notes" rows="4" maxlength="4000" placeholder="例如：需要首屏、下载入口、角色介绍三栏；换皮模式下可粘贴现有 HTML 结构与文案…"></textarea>
+                <div class="field-foot"><span>换皮模式会保留粘贴的既有内容</span><span class="mono" id="genNotesCount">0 / 4000</span></div>
+              </div>
+
+              <label class="switch-row" for="genUseAi">
+                <span class="switch-copy">
+                  <span class="switch-title">启用 AI 深度改写 <span class="opt">DeepSeek</span></span>
+                  <span class="switch-hint">默认关闭 = 零 Token 秒出。开启后会调用 DeepSeek 润色，消耗少量 Token；未配置密钥或调用失败时自动降级为模板。</span>
+                </span>
+                <input type="checkbox" id="genUseAi" name="use_ai" class="switch-input">
+                <span class="switch-ui" aria-hidden="true"></span>
+              </label>
+
+              <button type="submit" class="btn btn-primary btn-block" id="genSubmit">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span id="genSubmitText">生成专属提示词</span>
+              </button>
+            </form>
+
+            <div class="gen-empty" id="genEmpty">
+              <span class="mono">OUTPUT</span>
+              <p>填写项目目标并点击生成，专属提示词将出现在这里。</p>
+            </div>
+
+            <div class="gen-result" id="genResult" hidden>
+              <div class="gen-result-head">
+                <span class="badge badge-engine" id="engineBadge"></span>
+                <span class="badge badge-ok" id="complianceBadge">✓ 合规校验通过</span>
+                <span class="token-note" id="tokenNote"></span>
+              </div>
+              <p class="fallback-note" id="fallbackNote" hidden></p>
+              <pre class="prompt-out" id="promptOut" tabindex="0" aria-label="生成的专属提示词"></pre>
+              <button type="button" class="btn btn-copy btn-block" id="copyPromptBtn">一键复制提示词</button>
+              <p class="gen-tip">提示词末尾已自动附加原创合规红线，可直接粘贴至任意 AI 编程工具。</p>
+            </div>
+
+            <div class="gen-error" id="genError" role="alert" hidden></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="feedbackDialog" class="modal modal-feedback" aria-labelledby="fbTitle">
+    <div class="modal-shell fb-shell">
+      <header class="fb-head">
+        <div>
+          <p class="eyebrow small"><span class="eyebrow-mark" aria-hidden="true"></span>CONTACT &amp; TAKEDOWN</p>
+          <h2 id="fbTitle">反馈与下架</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-dialog aria-label="关闭反馈弹窗">✕</button>
+      </header>
+      <p class="fb-lead">如认为某条风格、外链或文案存在侵权不当，或有功能与内容建议，请通过下方通道告诉我们。下架类反馈我们会在核实后第一时间处理。</p>
+
+      <div class="fb-success" id="fbSuccess" hidden>
+        <p class="fb-success-mark" aria-hidden="true">✓</p>
+        <h3>反馈已收到</h3>
+        <p>感谢你的来信，我们已记录这条反馈并将尽快核实处理。</p>
+        <button type="button" class="btn btn-primary" data-close-dialog>好的</button>
+      </div>
+
+      <form id="fbForm" novalidate>
+        <fieldset class="field">
+          <legend class="field-label">反馈类型</legend>
+          <div class="seg">
+            <label class="seg-opt">
+              <input type="radio" name="fbtype" value="takedown" checked>
+              <span><b>下架 / 侵权反馈</b><small>内容、外链或素材不当</small></span>
+            </label>
+            <label class="seg-opt">
+              <input type="radio" name="fbtype" value="suggestion">
+              <span><b>功能与内容建议</b><small>希望新增风格或改进体验</small></span>
+            </label>
+          </div>
+        </fieldset>
+        <div class="fb-row">
+          <div class="field">
+            <label class="field-label" for="fbStyle">关联风格 <span class="opt">可选</span></label>
+            <select class="input select" id="fbStyle" name="style_id">
+              <option value="">不指定 / 通用反馈</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="fbContact">联系方式 <span class="opt">可选</span></label>
+            <input class="input" id="fbContact" name="contact" type="text" maxlength="120" placeholder="邮箱 / 微信 / 其他" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="fbMessage">反馈内容 <span class="req">必填</span></label>
+          <textarea class="input textarea" id="fbMessage" name="message" rows="5" maxlength="2000" placeholder="请描述具体问题、涉及的风格名称或链接，以及你的诉求…"></textarea>
+          <p class="field-error" id="fbMessageError" hidden></p>
+        </div>
+        <div class="fb-error" id="fbError" role="alert" hidden></div>
+        <button type="submit" class="btn btn-primary btn-block" id="fbSubmit">
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span id="fbSubmitText">提交反馈</span>
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
