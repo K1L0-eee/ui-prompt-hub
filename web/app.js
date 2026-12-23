@@ -89,6 +89,9 @@
         ? data.error.trim() : `请求失败（HTTP ${res.status}）`;
       throw new Error(message);
     }
+    if (data === null) {
+      throw new Error('服务端返回了无效的 JSON 响应');
+    }
     return data;
   }
 
@@ -834,7 +837,10 @@
     setLoading($('#fbSubmit'), $('#fbSubmitText'), true, '正在提交…');
 
     try {
-      await api('/api/feedback', { method: 'POST', body: JSON.stringify(payload) });
+      const result = await api('/api/feedback', { method: 'POST', body: JSON.stringify(payload) });
+      if (!result || result.received !== true) {
+        throw new Error('服务端未确认接收反馈，请稍后重试。');
+      }
       form.hidden = true;
       $('#fbSuccess').hidden = false;
       toast('反馈已提交，感谢你的来信');
