@@ -1,6 +1,8 @@
 """Threaded standard-library HTTP server for UI Prompt Hub."""
 import argparse
 import json
+import os
+import tempfile
 import re
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -23,12 +25,41 @@ SCREENSHOT_MIME = {
 }
 
 
-def create_server(host, port, data_file=None, web_dir=None, feedback_file=None):
+def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, engagement_file=None):
     data_path = Path(data_file) if data_file is not None else ROOT / "data" / "styles.json"
     backlog_path = data_path.parent / "backlog_urls.json"
     web_root = (Path(web_dir) if web_dir is not None else ROOT / "web").resolve()
     feedback_path = Path(feedback_file) if feedback_file is not None else ROOT / "data" / "feedback.jsonl"
     feedback_lock = threading.Lock()
+    engagement_path = Path(engagement_file) if engagement_file is not None else ROOT / "data" / "engagement.json"
+    engagement_lock = threading.Lock()
+
+    def read_engagement():
+        try:
+            with engagement_path.open(encoding="utf-8") as stream:
+                data = json.load(stream)
+        except FileNotFoundError:
+            return {}
+        if not isinstance(data, dict) or any(
+            not isinstance(value, dict) or any(
+                type(value.get(key)) is not int or value[key] < 0 for key in ("likes", "views")
+            ) for value in data.values()
+        ):
+            raise ValueError("invalid engagement database")
+        return data
+
+    def write_engagement(data):
+        engagement_path.parent.mkdir(parents=True, exist_ok=True)
+        temp_name = None
+        try:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=engagement_path.parent,
+                                             delete=False) as stream:
+                temp_name = stream.name
+                json.dump(data, stream, ensure_ascii=False)
+            os.replace(temp_name, engagement_path)
+        finally:
+            if temp_name is not None:
+                Path(temp_name).unlink(missing_ok=True)
 
     class Handler(BaseHTTPRequestHandler):
         def json_response(self, status, value):
@@ -193,11 +224,52 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None):
                         elif isinstance(value, list):
                             values.update(x for x in value if isinstance(x, str) and x)
                     facets[name] = sorted(values)
-                return self.json_response(200, {"styles": [s for s in styles if matches(s)], "facets": facets})
+                try:
+                    with engagement_lock:
+                        engagement = read_engagement()
+                except (OSError, ValueError):
+                    return self.error_json(500, "Engagement database unavailable")
+                results = [{**s, **engagement.get(s.get("id"), {"likes": 0, "views": 0})}
+                           for s in styles if matches(s)]
+                if params.get("sort", [""])[0] == "popular":
+                    results.sort(key=lambda s: (s["likes"], s["views"]), reverse=True)
+                return self.json_response(200, {"styles": results, "facets": facets})
             return self.error_json(404, "Not found")
 
         def do_POST(self):
             path = unquote(urlsplit(self.path).path)
+            interaction = re.fullmatch(r"/api/styles/([^/]+)/(like|view)", path)
+            if interaction:
+                style_id, action = interaction.groups()
+                try:
+                    styles = self.read_styles()
+                except (OSError, ValueError):
+                    return self.error_json(500, "Style database unavailable")
+                if not any(isinstance(s, dict) and s.get("id") == style_id for s in styles):
+                    return self.error_json(404, "Style not found")
+                delta = 1
+                if action == "like":
+                    lengths = self.headers.get_all("Content-Length", [])
+                    if self.headers.get("Transfer-Encoding") or (lengths and lengths != ["0"]):
+                        try:
+                            body = self.read_body()
+                        except ValueError as exc:
+                            self.close_connection = True
+                            return self.error_json(400, str(exc))
+                        delta = body.get("delta", 1)
+                    if type(delta) is not int or delta not in (1, -1):
+                        return self.error_json(400, "Invalid delta")
+                try:
+                    with engagement_lock:
+                        engagement = read_engagement()
+                        counts = engagement.setdefault(style_id, {"likes": 0, "views": 0})
+                        field = "likes" if action == "like" else "views"
+                        counts[field] = max(0, counts[field] + delta)
+                        write_engagement(engagement)
+                        count = counts[field]
+                except (OSError, ValueError):
+                    return self.error_json(500, "Engagement database unavailable")
+                return self.json_response(200, {"id": style_id, field: count})
             if path not in ("/api/generate-prompt", "/api/feedback", "/api/ingest"):
                 return self.error_json(404, "Not found")
             try:
