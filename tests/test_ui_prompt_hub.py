@@ -86,7 +86,7 @@ class HTTPTests(unittest.TestCase):
         for name in ("index.html", "styles.css", "app.js"):
             (cls.web / name).write_text(name, encoding="utf-8")
         cls.feedback = root / "nested" / "feedback.jsonl"
-        cls.server = create_server("127.0.0.1", 0, cls.data, cls.web, cls.feedback)
+        cls.server = create_server("127.0.0.1", 0, cls.data, cls.web, cls.feedback, root / "engagement.json")
         cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
         cls.thread.start()
 
@@ -208,6 +208,72 @@ class HTTPTests(unittest.TestCase):
         self.assertEqual(self.request("POST", "/api/feedback", b"{")[0], 400)
         self.assertEqual(self.request("GET", "/unknown")[0], 404)
         self.assertEqual(self.post("/unknown", {})[0], 404)
+
+
+class EngagementTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.data = root / "styles.json"
+        styles = [dict(sample_style(), id=name) for name in ("first", "second", "third", "fourth")]
+        self.data.write_text(json.dumps({"styles": styles}), encoding="utf-8")
+        self.engagement = root / "nested" / "engagement.json"
+        self.server = create_server("127.0.0.1", 0, self.data, engagement_file=self.engagement)
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+
+    def tearDown(self):
+        self.server.shutdown()
+        self.server.server_close()
+        self.thread.join()
+        self.tmp.cleanup()
+
+    def request(self, method, path, body=None):
+        conn = http.client.HTTPConnection("127.0.0.1", self.server.server_port, timeout=5)
+        try:
+            conn.request(method, path, None if body is None else json.dumps(body))
+            response = conn.getresponse()
+            return response.status, json.loads(response.read())
+        finally:
+            conn.close()
+
+    def test_like_and_view(self):
+        like = "/api/styles/first/like"
+        self.assertEqual(self.request("POST", like), (200, {"id": "first", "likes": 1}))
+        self.assertEqual(self.request("POST", like, {}), (200, {"id": "first", "likes": 2}))
+        self.assertEqual(self.request("POST", like, {"delta": -1})[1]["likes"], 1)
+        self.assertEqual(self.request("POST", like, {"delta": -1})[1]["likes"], 0)
+        self.assertEqual(self.request("POST", like, {"delta": -1})[1]["likes"], 0)
+        for delta in (0, 2, True, 1.0, "1", None):
+            self.assertEqual(self.request("POST", like, {"delta": delta})[0], 400)
+        self.assertEqual(self.request("POST", "/api/styles/first/view"), (200, {"id": "first", "views": 1}))
+        for action in ("like", "view"):
+            self.assertEqual(self.request("POST", "/api/styles/missing/" + action),
+                             (404, {"error": "Style not found"}))
+        self.assertEqual(json.loads(self.engagement.read_text(encoding="utf-8")),
+                         {"first": {"likes": 0, "views": 1}})
+
+    def test_popular_sort_and_defaults(self):
+        self.request("POST", "/api/styles/second/view")
+        self.request("POST", "/api/styles/third/like")
+        self.request("POST", "/api/styles/fourth/like")
+        self.request("POST", "/api/styles/fourth/view")
+        styles = self.request("GET", "/api/styles?sort=popular")[1]["styles"]
+        self.assertEqual([s["id"] for s in styles], ["fourth", "third", "second", "first"])
+        self.assertEqual((styles[-1]["likes"], styles[-1]["views"]), (0, 0))
+        self.assertEqual([s["id"] for s in self.request("GET", "/api/styles?sort=latest")[1]["styles"]],
+                         ["first", "second", "third", "fourth"])
+        self.request("POST", "/api/styles/third/view")
+        styles = self.request("GET", "/api/styles?sort=popular")[1]["styles"]
+        self.assertEqual([s["id"] for s in styles[:2]], ["third", "fourth"])
+        self.assertNotIn("likes", json.loads(self.data.read_text(encoding="utf-8"))["styles"][0])
+
+    def test_concurrent_updates(self):
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            results = list(pool.map(lambda _: self.request("POST", "/api/styles/first/view"), range(20)))
+        self.assertTrue(all(status == 200 for status, _ in results))
+        self.assertEqual(json.loads(self.engagement.read_text(encoding="utf-8"))["first"]["views"], 20)
 
 
 class IngestTests(unittest.TestCase):
