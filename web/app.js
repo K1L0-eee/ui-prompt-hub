@@ -711,6 +711,7 @@
     $('#detailSpec').textContent = str(style.design_spec_prompt);
     renderReferences(style);
     resetGenerator();
+    syncStarterPreview();
 
     showDialog(dlg);
     const body = $('.detail-body', dlg);
@@ -826,6 +827,7 @@
     $('#genGoal').removeAttribute('aria-invalid');
     state.lastPrompt = '';
     resetCopyButton();
+    syncStarterPreview();
     setLoading($('#genSubmit'), $('#genSubmitText'), false, '生成专属提示词');
   }
 
@@ -1197,6 +1199,16 @@
     return `/api/styles/${encodeURIComponent(str(state.detail.id))}/starter-html?${params}`;
   }
 
+  function syncStarterPreview() {
+    const link = $('#previewStarter');
+    if (!link) return;
+    if (state.detail) {
+      link.href = starterUrl(false);
+    } else {
+      link.removeAttribute('href');
+    }
+  }
+
   async function copyStarter() {
     if (!state.detail) return;
     const button = $('#copyStarter'); button.disabled = true;
@@ -1401,7 +1413,10 @@
 
     // Generator form
     $('#genForm').addEventListener('submit', onGenerate);
-    $('#genGoal').addEventListener('input', () => clearFieldError($('#genGoal'), $('#genGoalError')));
+    $('#genGoal').addEventListener('input', () => {
+      clearFieldError($('#genGoal'), $('#genGoalError'));
+      syncStarterPreview();
+    });
     $('#genNotes').addEventListener('input', (e) => {
       const len = e.target.value.length;
       $('#genNotesCount').textContent = `${len} / 4000`;

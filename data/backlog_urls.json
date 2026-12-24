@@ -20,7 +20,8 @@
       "name": "哔哩哔哩",
       "url": "https://www.bilibili.com/",
       "group": "海外/特色直达",
-      "status": "pending"
+      "status": "published",
+      "style_id": "danmaku-video-hub"
     },
     {
       "name": "Poolsuite",
@@ -187,25 +188,29 @@
       "name": "幕布",
       "url": "https://www.mubu.com/",
       "group": "软件与在线工具",
-      "status": "pending"
+      "status": "published",
+      "style_id": "outline-mindmap-docs"
     },
     {
       "name": "我来 wolai",
       "url": "https://www.wolai.com/",
       "group": "软件与在线工具",
-      "status": "pending"
+      "status": "published",
+      "style_id": "block-wiki-workspace"
     },
     {
       "name": "滴答清单",
       "url": "https://www.dida365.com/",
       "group": "软件与在线工具",
-      "status": "pending"
+      "status": "published",
+      "style_id": "clean-task-calendar"
     },
     {
       "name": "飞书多维表格",
       "url": "https://www.feishu.cn/product/base",
       "group": "软件与在线工具",
-      "status": "pending"
+      "status": "published",
+      "style_id": "multiview-data-table"
     },
     {
       "name": "即时设计",
@@ -217,13 +222,15 @@
       "name": "MasterGo",
       "url": "https://mastergo.com/",
       "group": "软件与在线工具",
-      "status": "pending"
+      "status": "published",
+      "style_id": "collaborative-design-studio"
     },
     {
       "name": "墨刀",
       "url": "https://modao.cc/",
       "group": "软件与在线工具",
-      "status": "pending"
+      "status": "published",
+      "style_id": "rapid-prototype-suite"
     },
     {
       "name": "ProcessOn",
@@ -247,31 +254,36 @@
       "name": "标小智",
       "url": "https://www.logosc.cn/",
       "group": "软件与在线工具",
-      "status": "pending"
+      "status": "published",
+      "style_id": "smart-logo-atelier"
     },
     {
       "name": "爱给网",
       "url": "https://www.aigei.com/",
       "group": "软件与在线工具",
-      "status": "pending"
+      "status": "published",
+      "style_id": "media-asset-directory"
     },
     {
       "name": "美叶应用截屏库",
       "url": "https://meiye.art/app/library",
       "group": "设计灵感与内容社区",
-      "status": "pending"
+      "status": "published",
+      "style_id": "mobile-ui-pattern-deck"
     },
     {
       "name": "谷德设计网",
       "url": "https://www.gooood.cn/",
       "group": "设计灵感与内容社区",
-      "status": "pending"
+      "status": "published",
+      "style_id": "architecture-grid-journal"
     },
     {
       "name": "TOPYS",
       "url": "https://www.topys.cn/",
       "group": "设计灵感与内容社区",
-      "status": "pending"
+      "status": "published",
+      "style_id": "creative-culture-magazine"
     },
     {
       "name": "站酷发现",
@@ -283,7 +295,8 @@
       "name": "优设专题",
       "url": "https://www.uisdc.com/zt",
       "group": "设计灵感与内容社区",
-      "status": "pending"
+      "status": "published",
+      "style_id": "design-topic-curations"
     },
     {
       "name": "少数派",
@@ -303,7 +316,8 @@
       "name": "数字尾巴",
       "url": "https://www.dgtle.com/",
       "group": "设计灵感与内容社区",
-      "status": "pending"
+      "status": "published",
+      "style_id": "lifestyle-tech-zine"
     },
     {
       "name": "豆瓣豆列",
@@ -321,7 +335,8 @@
       "name": "TapTap",
       "url": "https://www.taptap.cn/",
       "group": "设计灵感与内容社区",
-      "status": "pending"
+      "status": "published",
+      "style_id": "indie-game-discovery"
     },
     {
       "name": "奇迹秀",
@@ -351,13 +366,15 @@
       "name": "字体天下",
       "url": "https://www.fonts.net.cn/",
       "group": "中文字体与传统文化",
-      "status": "pending"
+      "status": "published",
+      "style_id": "calligraphy-font-index"
     },
     {
       "name": "书格",
       "url": "https://www.shuge.org/",
       "group": "中文字体与传统文化",
-      "status": "pending"
+      "status": "published",
+      "style_id": "ancient-woodblock-library"
     },
     {
       "name": "苏州博物馆",
@@ -376,19 +393,22 @@
       "name": "中国国家博物馆",
       "url": "https://www.chnmuseum.cn/",
       "group": "中文字体与传统文化",
-      "status": "pending"
+      "status": "published",
+      "style_id": "national-treasure-hall"
     },
     {
       "name": "敦煌研究院",
       "url": "https://www.dha.ac.cn/",
       "group": "中文字体与传统文化",
-      "status": "pending"
+      "status": "published",
+      "style_id": "desert-academy-archive"
     },
     {
       "name": "数字敦煌·莫高窟第003窟",
       "url": "https://www.e-dunhuang.com/cave/10.0001/0001.0001.0003",
       "group": "中文字体与传统文化",
-      "status": "pending"
+      "status": "published",
+      "style_id": "immersive-grotto-panorama"
     },
     {
       "name": "腾讯 TDesign",
@@ -408,13 +428,15 @@
       "name": "Semi Design 表格组件",
       "url": "https://semi.design/zh-CN/show/table",
       "group": "开源 UI 设计体系与组件库",
-      "status": "pending"
+      "status": "published",
+      "style_id": "enterprise-table-showcase"
     },
     {
       "name": "Apache ECharts 示例库",
       "url": "https://echarts.apache.org/examples/zh/index.html",
       "group": "开源 UI 设计体系与组件库",
-      "status": "pending"
+      "status": "published",
+      "style_id": "interactive-chart-gallery"
     }
   ]
 }

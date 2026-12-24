@@ -1922,6 +1922,1810 @@
       "screenshot": "/screenshots/modern-ui-workbench.png"
     },
     {
+      "id": "danmaku-video-hub",
+      "name": "高密度彩色视频社区风",
+      "category": "编辑与媒体",
+      "vibes": [
+        "社区",
+        "视频流",
+        "年轻",
+        "高密度",
+        "活力"
+      ],
+      "color_group": "clean-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "顶部全幅氛围横幅叠合多列圆角视频封面流，辅以樱粉与晴青高亮标签，兼顾信息密度与轻松浏览感。",
+      "layout_archetype": "bento",
+      "palette": {
+        "bg": "#f7f8fa",
+        "surface": "#ffffff",
+        "text": "#18191c",
+        "muted": "#61666d",
+        "accent": "#fb7299",
+        "border": "#e3e5e7"
+      },
+      "typography": {
+        "heading": "清晰无衬线中等字重视频标题",
+        "body": "紧凑无衬线元数据与播放计数",
+        "scale": "1.14 高密度信息流层级"
+      },
+      "anti_ai_rules": [
+        "严禁做成大留白单列博客排版",
+        "严禁去掉封面底部渐变遮罩导致数据角标不可读",
+        "保持 16:9 统一封面比例与轻量圆角卡片节奏"
+      ],
+      "design_spec_prompt": "视觉基调：明亮、高密度的年轻向视频内容社区。页面底色为浅灰白 #f7f8fa，卡片为纯白 #ffffff，主文字 #18191c，辅助信息 #61666d，交互高亮采用樱粉 #fb7299 与轻量青蓝辅助色。布局骨架：顶部导航栏下方安排频道标签胶囊矩阵，主体采用左侧大轮播焦点图 + 右侧多列 16:9 视频卡片网格，封面底部叠半透明暗渐变角标显示播放量与时长。交互克制，悬停轻放大封面并高亮标题。",
+      "preview_mockup": {
+        "brand": "映流",
+        "headline": "今日热门精选",
+        "subtitle": "发现有趣的创作视频与幕后花絮",
+        "cta": "投稿作品",
+        "nav": [
+          "首页",
+          "精选",
+          "动态"
+        ],
+        "metrics": [
+          {
+            "label": "更新",
+            "value": "1.2k"
+          },
+          {
+            "label": "分区",
+            "value": "18"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "设计",
+            "title": "动态海报 3 分钟拆解",
+            "desc": "播放 4.8 万 · 08:12"
+          },
+          {
+            "tag": "技术",
+            "title": "前端动画流畅度实测",
+            "desc": "播放 2.9 万 · 12:40"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "哔哩哔哩 参考外链",
+          "url": "https://www.bilibili.com/",
+          "note": "体验高密度视频内容社区排版"
+        }
+      ],
+      "screenshot": "/screenshots/danmaku-video-hub.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "outline-mindmap-docs",
+      "name": "柔紫雾感大纲笔记风",
+      "category": "效率与 SaaS",
+      "vibes": [
+        "效率",
+        "极简",
+        "大纲",
+        "柔紫",
+        "清新"
+      ],
+      "color_group": "pastel-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "浅雾紫渐变画布上居中大字号主标题与胶囊输入框，下方托起圆角应用窗口样机，直观传递专注高效感。",
+      "layout_archetype": "glass",
+      "palette": {
+        "bg": "#f4f5fc",
+        "surface": "#ffffff",
+        "text": "#111827",
+        "muted": "#5b6478",
+        "accent": "#5b6cf9",
+        "border": "#e2e6f3"
+      },
+      "typography": {
+        "heading": "几何无衬线粗体大纲式主标题",
+        "body": "清爽可读的说明与功能清单字体",
+        "scale": "1.28 效率产品首屏层级"
+      },
+      "anti_ai_rules": [
+        "严禁叠加高饱和赛博光晕或暗黑背景",
+        "严禁使用生硬直角表单破坏柔雾圆润质感",
+        "保持首屏单一主行动点与下方清晰产品预览窗口"
+      ],
+      "design_spec_prompt": "视觉基调：清新、专注的大纲笔记效率工具风。背景使用极浅雾紫白 #f4f5fc 配合柔和径向光感，卡片与界面预览为纯白 #ffffff，文字为深炭黑 #111827 与冷灰 #5b6478，主按钮与输入光标采用靛蓝紫 #5b6cf9。布局骨架：顶部精简透明导航，首屏严格居中（超大粗体一句话价值主张 → 副标题 → 内嵌主按钮的胶囊输入框 → 平台支持小图标 → 圆角带阴影产品界面样机）。",
+      "preview_mockup": {
+        "brand": "脉络",
+        "headline": "结构化你的每一次思考",
+        "subtitle": "大纲写作与导图切换一气呵成",
+        "cta": "免费开始",
+        "nav": [
+          "功能",
+          "模板",
+          "下载"
+        ],
+        "metrics": [
+          {
+            "label": "模版",
+            "value": "60+"
+          },
+          {
+            "label": "同步",
+            "value": "全端"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "大纲",
+            "title": "周会纪要树状整理",
+            "desc": "支持一键折叠与层级拖拽"
+          },
+          {
+            "tag": "导图",
+            "title": "笔记秒转逻辑导图",
+            "desc": "汇报演示更清晰"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "幕布 参考外链",
+          "url": "https://www.mubu.com/",
+          "note": "体验雾紫极简效率工具首屏"
+        }
+      ],
+      "screenshot": "/screenshots/outline-mindmap-docs.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "block-wiki-workspace",
+      "name": "留白手绘划重点协作风",
+      "category": "效率与 SaaS",
+      "vibes": [
+        "协作",
+        "白底",
+        "人文",
+        "划重点",
+        "克制"
+      ],
+      "color_group": "clean-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "纯白大留白画布上用一笔珊瑚红手绘下划线强调核心动词，搭配简洁胶囊注册条与左右分栏文档预览。",
+      "layout_archetype": "sketch",
+      "palette": {
+        "bg": "#ffffff",
+        "surface": "#f7f7f8",
+        "text": "#1d1d1f",
+        "muted": "#6e6e73",
+        "accent": "#d9534f",
+        "border": "#e5e5e7"
+      },
+      "typography": {
+        "heading": "中性 humanist 无衬线大字标题",
+        "body": "高行距文档级舒适阅读排版",
+        "scale": "1.30 编辑感 SaaS 层级"
+      },
+      "anti_ai_rules": [
+        "严禁滥用科技蓝渐变背景稀释人文感",
+        "严禁在标题下画机械直线替代手绘划重点质感",
+        "保持克制单色主强调与大面积纯白呼吸感"
+      ],
+      "design_spec_prompt": "视觉基调：克制、带人文温度的纯白文档协作工具风。背景纯白 #ffffff，次级分区 #f7f7f8，主文字深墨 #1d1d1f，辅助文字 #6e6e73，唯一高饱和强调色为珊瑚红 #d9534f（仅用于关键词手绘下划线与主 CTA）。布局骨架：极简顶部导航，超大居中标题对单个核心词施以手绘笔触高亮与下划线，下方为胶囊形启动框，次屏采用左文右图展示移动端与桌面端实时同步文档界面。",
+      "preview_mockup": {
+        "brand": "砚台",
+        "headline": "让协作自然地发生",
+        "subtitle": "轻量块状文档与团队知识库",
+        "cta": "开始使用",
+        "nav": [
+          "产品",
+          "定价",
+          "故事"
+        ],
+        "metrics": [
+          {
+            "label": "延迟",
+            "value": "低"
+          },
+          {
+            "label": "文档",
+            "value": "无限"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "协同",
+            "title": "多人同步编辑",
+            "desc": "实时光标与评论批注"
+          },
+          {
+            "tag": "归档",
+            "title": "网状知识引用",
+            "desc": "双向链接自动沉淀"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "我来 wolai 参考外链",
+          "url": "https://www.wolai.com/",
+          "note": "体验手绘划重点留白协作官网"
+        }
+      ],
+      "screenshot": "/screenshots/block-wiki-workspace.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "clean-task-calendar",
+      "name": "晴空清单多栏应用风",
+      "category": "效率与 SaaS",
+      "vibes": [
+        "清单",
+        "清爽",
+        "蓝白",
+        "高效",
+        "有序"
+      ],
+      "color_group": "clean-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "通透淡蓝白空气感背景上突出双胶囊按钮与三栏任务清单实景界面，秩序清晰且毫无压迫感。",
+      "layout_archetype": "bento",
+      "palette": {
+        "bg": "#f4f7ff",
+        "surface": "#ffffff",
+        "text": "#1f2329",
+        "muted": "#646a73",
+        "accent": "#4772fa",
+        "border": "#dee4f2"
+      },
+      "typography": {
+        "heading": "圆润利落的现代无衬线标题",
+        "body": "清晰的日程数字与任务列表排版",
+        "scale": "1.22 轻盈工具产品层级"
+      },
+      "anti_ai_rules": [
+        "严禁塞满复杂营销弹窗和霓虹边框",
+        "严禁把辅助信息颜色做得过深抢主任务焦点",
+        "保持清爽蓝白主调与主实心 + 次描边双按钮配比"
+      ],
+      "design_spec_prompt": "视觉基调：通透、有条理的时间管理与清单应用风。页面背景采用极淡晴空蓝白 #f4f7ff，界面主体纯白 #ffffff，主文本 #1f2329，次文本 #646a73，主强调色为明朗皇家蓝 #4772fa。布局骨架：顶栏极简右置导航与描边注册键；首屏居中简洁短句标题、两行说明、一实一空双胶囊按钮，紧接大幅圆角三栏软件界面预览（左侧清单导航 + 中间任务流 + 右侧详情面板）。",
+      "preview_mockup": {
+        "brand": "清程",
+        "headline": "安排今日，专注当下",
+        "subtitle": "把待办、日历与番茄钟放进一处",
+        "cta": "开始记录",
+        "nav": [
+          "功能",
+          "下载",
+          "帮助"
+        ],
+        "metrics": [
+          {
+            "label": "完成率",
+            "value": "92%"
+          },
+          {
+            "label": "清单",
+            "value": "08"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "今日",
+            "title": "收集箱快速归类",
+            "desc": "支持自然语言识别日期"
+          },
+          {
+            "tag": "复盘",
+            "title": "周视图时间轴",
+            "desc": "一眼看清日程空档"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "滴答清单 参考外链",
+          "url": "https://www.dida365.com/",
+          "note": "体验晴空蓝白任务管理首屏"
+        }
+      ],
+      "screenshot": "/screenshots/clean-task-calendar.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "multiview-data-table",
+      "name": "企业级多维视图工作台风",
+      "category": "效率与 SaaS",
+      "vibes": [
+        "企业",
+        "表格",
+        "专业",
+        "明亮",
+        "模块化"
+      ],
+      "color_group": "clean-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "纯白画布辅以极浅步骤导航胶囊与六列线性图标栏，将复杂业务系统拆解成清晰直观的模块入口。",
+      "layout_archetype": "swiss",
+      "palette": {
+        "bg": "#ffffff",
+        "surface": "#f5f7fc",
+        "text": "#1f2329",
+        "muted": "#646a73",
+        "accent": "#3370ff",
+        "border": "#e5e8ef"
+      },
+      "typography": {
+        "heading": "端正沉稳的企业级无衬线标题",
+        "body": "高可读性表格字段与说明文案",
+        "scale": "1.20 严谨产品官网层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用暗黑霓虹或花哨斜切卡片",
+        "严禁图标栏混用实心与线性多种风格",
+        "保持对齐精准的横向步骤条与底部分栏图标矩阵"
+      ],
+      "design_spec_prompt": "视觉基调：专业、可靠的企业级多维表格与业务系统官网。底色纯白 #ffffff，浅灰蓝区块 #f5f7fc，文本 #1f2329 / #646a73，主色为标准企业蓝 #3370ff。布局骨架：顶部主导航下方嵌入一条圆角水平步骤指引栏，首屏居中主标题与双按钮（蓝实心主 CTA + 白描边试用 CTA），中部铺开六等分线性图标切换条并辅以底部蓝线激活指示，下方衔接大尺寸应用视图预览卡片。",
+      "preview_mockup": {
+        "brand": "格表",
+        "headline": "灵活搭建业务数据视图",
+        "subtitle": "表格、看板与仪表盘实时联动",
+        "cta": "预约演示",
+        "nav": [
+          "案例",
+          "能力",
+          "定价"
+        ],
+        "metrics": [
+          {
+            "label": "视图",
+            "value": "06"
+          },
+          {
+            "label": "模板",
+            "value": "120+"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "数据",
+            "title": "多表关联自动汇总",
+            "desc": "减少手工重复录入"
+          },
+          {
+            "tag": "分析",
+            "title": "一键生成看板图表",
+            "desc": "业务进度实时可视"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "飞书多维表格 参考外链",
+          "url": "https://www.feishu.cn/product/base",
+          "note": "体验企业级多维视图官网结构"
+        }
+      ],
+      "screenshot": "/screenshots/multiview-data-table.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "collaborative-design-studio",
+      "name": "电蓝渐变协同画布首屏风",
+      "category": "创意与艺术",
+      "vibes": [
+        "渐变",
+        "设计工具",
+        "张力",
+        "现代",
+        "协同"
+      ],
+      "color_group": "neon-dark",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "高辨识度电光紫蓝到天青对角渐变首屏，纯白反显大标题与白底主按钮下托起深色专业编辑器界面。",
+      "layout_archetype": "glass",
+      "palette": {
+        "bg": "#4d63ff",
+        "surface": "#ffffff",
+        "text": "#ffffff",
+        "muted": "#dce5ff",
+        "accent": "#2f9dff",
+        "border": "#738cff"
+      },
+      "typography": {
+        "heading": "锐利饱满的纯白无衬线展示标题",
+        "body": "清透浅冰蓝辅助副标题",
+        "scale": "1.34 强冲击力 SaaS 首屏"
+      },
+      "anti_ai_rules": [
+        "严禁叠加杂乱背景噪点影响白字对比度",
+        "严禁使用灰色按钮削弱渐变首屏的焦点",
+        "保持中央纯白 CTA、半透明胶囊切换器与大幅画布预览层次"
+      ],
+      "design_spec_prompt": "视觉基调：充满创造力的现代协同界面设计平台。首屏采用高饱和电紫蓝 #4d63ff 至晴空天蓝 #2f9dff 的平滑对角渐变，全局文字纯白 #ffffff 与浅蓝灰 #dce5ff，强调按钮采用纯白底 #ffffff 深蓝字形成强对比。布局骨架：透明顶栏 + 居中超大口号 + 白色主按钮 + 三枚半透明描边模式切换胶囊（原型/界面/研发）+ 下方探出首屏的完整编辑画布预览窗。",
+      "preview_mockup": {
+        "brand": "构界",
+        "headline": "协同构建下一代界面",
+        "subtitle": "从草图原型到可用代码的实时画布",
+        "cta": "立即进入",
+        "nav": [
+          "产品",
+          "社区",
+          "资源"
+        ],
+        "metrics": [
+          {
+            "label": "组件",
+            "value": "3.2k"
+          },
+          {
+            "label": "团队",
+            "value": "多人"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "画布",
+            "title": "矢量编辑与自动布局",
+            "desc": "毫秒级响应复杂稿件"
+          },
+          {
+            "tag": "交付",
+            "title": "标注与代码同步生成",
+            "desc": "减少产研沟通误差"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "MasterGo 参考外链",
+          "url": "https://mastergo.com/",
+          "note": "体验电蓝渐变协同设计工具首屏"
+        }
+      ],
+      "screenshot": "/screenshots/collaborative-design-studio.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "rapid-prototype-suite",
+      "name": "白底彩字多人协作原型风",
+      "category": "效率与 SaaS",
+      "vibes": [
+        "白底",
+        "彩字",
+        "协作",
+        "轻快",
+        "原型"
+      ],
+      "color_group": "clean-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "干净纯白背景搭配蓝紫粉渐变主标题、漂浮的多人协作光标气泡与线框原型贴纸，营造活泼高效的产研氛围。",
+      "layout_archetype": "bento",
+      "palette": {
+        "bg": "#ffffff",
+        "surface": "#f6f7fb",
+        "text": "#18181b",
+        "muted": "#666b7a",
+        "accent": "#5b3dff",
+        "border": "#e6e8f0"
+      },
+      "typography": {
+        "heading": "紧凑有力且局部渐变着色的中文大标题",
+        "body": "轻量清晰的无衬线功能描述",
+        "scale": "1.30 现代产品首屏层级"
+      },
+      "anti_ai_rules": [
+        "严禁整页都铺满高饱和渐变色块",
+        "严禁忽略光标与线框卡片的透气间距",
+        "仅在第一行核心词与主按钮使用彩渐变，其余保持纯白与深灰"
+      ],
+      "design_spec_prompt": "视觉基调：轻快灵动的产研原型协作工具风。背景纯白 #ffffff 配淡彩雾晕，卡片表面 #f6f7fb，主标题深墨 #18181b 并在关键短语上使用电蓝到亮紫 #5b3dff 渐变着色，辅助说明 #666b7a。布局骨架：顶栏极简，首屏两侧点缀带成员昵称的协作光标标签，中央为双行大标题、四枚带小图标的功能白胶囊、双主次按钮，底部环绕透视线框稿、文档与代码卡片拼贴。",
+      "preview_mockup": {
+        "brand": "原尺",
+        "headline": "快速原型与团队共创",
+        "subtitle": "白板推演、交互评审与标注交付一站完成",
+        "cta": "进入工作区",
+        "nav": [
+          "协作",
+          "素材",
+          "定价"
+        ],
+        "metrics": [
+          {
+            "label": "模版",
+            "value": "800+"
+          },
+          {
+            "label": "评论",
+            "value": "实时"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "白板",
+            "title": "自由画布梳理流程",
+            "desc": "多人光标同屏讨论"
+          },
+          {
+            "tag": "原型",
+            "title": "可点击高保真演示",
+            "desc": "链接即开即审"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "墨刀 参考外链",
+          "url": "https://modao.cc/",
+          "note": "体验白底彩字多人协作原型首页"
+        }
+      ],
+      "screenshot": "/screenshots/rapid-prototype-suite.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "smart-logo-atelier",
+      "name": "暖白品牌套件错落卡片风",
+      "category": "品牌与电商",
+      "vibes": [
+        "品牌",
+        "暖白",
+        "错落",
+        "精致",
+        "现代"
+      ],
+      "color_group": "clean-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "左对齐极简宣言与钴蓝大胶囊按钮，右侧在暖杏光晕上错落排布标志、色板、字体与封面卡片拼贴。",
+      "layout_archetype": "editorial",
+      "palette": {
+        "bg": "#fcfaf6",
+        "surface": "#ffffff",
+        "text": "#111827",
+        "muted": "#5f6672",
+        "accent": "#2563eb",
+        "border": "#ebe6dc"
+      },
+      "typography": {
+        "heading": "粗黑利落的非对称品牌展示标题",
+        "body": "温和内敛的说明文字与色卡标注",
+        "scale": "1.34 品牌工作室首屏层级"
+      },
+      "anti_ai_rules": [
+        "严禁将右侧卡片机械排成死板的 2x2 表格",
+        "严禁使用冷冰冰的纯灰背景破坏暖白精致感",
+        "保持左重右轻的黄金分割与轻微旋转卡片叠层"
+      ],
+      "design_spec_prompt": "视觉基调：精致、有设计工作室气质的品牌识别生成站。背景暖米白 #fcfaf6 右侧带柔和暖杏光晕，卡片纯白 #ffffff 配极浅投影，标题深墨 #111827，副文案 #5f6672，主按钮为醒目钴蓝 #2563eb。布局骨架：左右非对称双栏首屏——左侧放版本微标签、两行超大粗体标题、精炼简介与圆角箭头按钮；右侧用 4 张轻度错落倾斜的圆角白卡展示主标志、四色圆角块色卡、字体 Aa 样本与社交封面。",
+      "preview_mockup": {
+        "brand": "印刻",
+        "headline": "从一枚标识到完整形象",
+        "subtitle": "同步生成配色、字体与品牌应用指南",
+        "cta": "开始设计",
+        "nav": [
+          "标志",
+          "品牌",
+          "工具"
+        ],
+        "metrics": [
+          {
+            "label": "方案",
+            "value": "24"
+          },
+          {
+            "label": "套件",
+            "value": "全套"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "配色",
+            "title": "主辅四色自动搭配",
+            "desc": "输出可用 HEX 与规范"
+          },
+          {
+            "tag": "字体",
+            "title": "标题正文黄金组合",
+            "desc": "兼顾屏幕与印刷场景"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "标小智 参考外链",
+          "url": "https://www.logosc.cn/",
+          "note": "体验暖白非对称品牌套件展示"
+        }
+      ],
+      "screenshot": "/screenshots/smart-logo-atelier.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "media-asset-directory",
+      "name": "蓝白模块化素材门户风",
+      "category": "效率与 SaaS",
+      "vibes": [
+        "素材库",
+        "工具",
+        "门户",
+        "清晰",
+        "实用"
+      ],
+      "color_group": "clean-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "顶部搜索栏配合三栏中枢焦点网格，下方按工具与品类分块陈列轻量蓝白卡片，信息检索效率极高。",
+      "layout_archetype": "bento",
+      "palette": {
+        "bg": "#f5f7fa",
+        "surface": "#ffffff",
+        "text": "#1f2937",
+        "muted": "#6b7280",
+        "accent": "#0088ff",
+        "border": "#e5e9f0"
+      },
+      "typography": {
+        "heading": "端正易扫视的工具栏目标题",
+        "body": "紧凑清晰的入口标签与计数文字",
+        "scale": "1.14 实用型资源门户层级"
+      },
+      "anti_ai_rules": [
+        "严禁做成大字报式低密度宣传页",
+        "严禁混入超过两种高饱和主色干扰检索",
+        "保持整齐的 24px 栏距与浅冰蓝功能入口高亮"
+      ],
+      "design_spec_prompt": "视觉基调：高效、清晰的创意素材与在线工具导航门户。底色浅灰蓝 #f5f7fa，模块容器纯白 #ffffff，主文本 #1f2937，说明 #6b7280，核心交互蓝 #0088ff 配极浅蓝底图标徽章。布局骨架：顶部横贯品类导航与宽幅框选搜索条；首屏采用左-中-右三栏便当格（两侧为版权分类/上传/开放入口，中央为焦点轮播与四枚快捷按钮），下方按功能组横向切分三组卡片区块。",
+      "preview_mockup": {
+        "brand": "材仓",
+        "headline": "一站式创意素材检索",
+        "subtitle": "音频、矢量、贴图与常用在线小工具",
+        "cta": "搜索素材",
+        "nav": [
+          "音频",
+          "图形",
+          "工具"
+        ],
+        "metrics": [
+          {
+            "label": "条目",
+            "value": "12k+"
+          },
+          {
+            "label": "日更",
+            "value": "300+"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "声音",
+            "title": "无版权配乐与音效",
+            "desc": "按情绪与时长快速筛选"
+          },
+          {
+            "tag": "平面",
+            "title": "可编辑矢量图标包",
+            "desc": "下载即用无水印"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "爱给网 参考外链",
+          "url": "https://www.aigei.com/",
+          "note": "体验蓝白模块化素材门户布局"
+        }
+      ],
+      "screenshot": "/screenshots/media-asset-directory.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "mobile-ui-pattern-deck",
+      "name": "曜黑画廊移动截屏陈列风",
+      "category": "极简与作品集",
+      "vibes": [
+        "暗黑",
+        "画廊",
+        "移动端",
+        "对比",
+        "专业"
+      ],
+      "color_group": "neon-dark",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "纯黑画廊外框搭配左侧深色应用目录与右侧三列高对比白色手机界面卡，让 UI 细节在暗场中一览无余。",
+      "layout_archetype": "obsidian",
+      "palette": {
+        "bg": "#0b0b0d",
+        "surface": "#16161a",
+        "text": "#f5f5f7",
+        "muted": "#8e8e93",
+        "accent": "#1677ff",
+        "border": "#26262b"
+      },
+      "typography": {
+        "heading": "极简高对比无衬线页面标题",
+        "body": "紧凑利落的应用列表与版本标识",
+        "scale": "1.16 专业画廊索引层级"
+      },
+      "anti_ai_rules": [
+        "严禁给暗色外壳加多余发光边框抢界面焦点",
+        "严禁让列表项拥挤无呼吸感",
+        "利用纯黑背景衬托亮色截屏卡本身，保持视觉绝对聚焦"
+      ],
+      "design_spec_prompt": "视觉基调：专业设计师向的暗黑移动界面参考画廊。全局底色曜石黑 #0b0b0d，侧边与顶栏深炭 #16161a，主文字纯白 #f5f5f7，次要标签 #8e8e93，选中态高亮电蓝 #1677ff。布局骨架：顶部精简导航与胶囊搜索框；下方左侧固定宽度应用索引列表（图标 + 名称 + 一行简介），右侧为多列圆角手机界面截图瀑布矩阵，底部悬浮磨砂切换条方便快速筛选版本。",
+      "preview_mockup": {
+        "brand": "屏集",
+        "headline": "移动界面灵感索引",
+        "subtitle": "按产品与页面类型检索真实交互流程",
+        "cta": "浏览全部",
+        "nav": [
+          "应用",
+          "网页",
+          "榜单"
+        ],
+        "metrics": [
+          {
+            "label": "应用",
+            "value": "240+"
+          },
+          {
+            "label": "页面",
+            "value": "18k"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "导航",
+            "title": "首页与底部栏模式",
+            "desc": "对比不同信息架构密度"
+          },
+          {
+            "tag": "表单",
+            "title": "登录与空状态设计",
+            "desc": "提炼清晰反馈文案"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "美叶应用截屏库 参考外链",
+          "url": "https://meiye.art/app/library",
+          "note": "体验暗黑画廊截屏索引布局"
+        }
+      ],
+      "screenshot": "/screenshots/mobile-ui-pattern-deck.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "architecture-grid-journal",
+      "name": "瑞士建筑期刊分栏网风",
+      "category": "编辑与媒体",
+      "vibes": [
+        "建筑",
+        "网格",
+        "理性",
+        "期刊",
+        "高密度"
+      ],
+      "color_group": "clean-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "纯白底配极细灰线划分主图栏、深蓝数据条与右侧编号榜单，兼具建筑杂志的庄重感与门户索引效率。",
+      "layout_archetype": "swiss",
+      "palette": {
+        "bg": "#ffffff",
+        "surface": "#f4f6f8",
+        "text": "#1a1a1a",
+        "muted": "#666666",
+        "accent": "#005c94",
+        "border": "#d9dfe5"
+      },
+      "typography": {
+        "heading": "端庄清晰的期刊黑体与等宽编号",
+        "body": "高密度但不凌乱的项目标题列表",
+        "scale": "1.18 瑞士建筑期刊层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用大圆角卡片或柔光弥散阴影",
+        "严禁在摄影作品上叠加花哨彩色渐变标签",
+        "保持绝对直角边界、1px 细线网格与深海蓝数据块反差"
+      ],
+      "design_spec_prompt": "视觉基调：理性、克制的建筑与空间设计期刊门户。纯白背景 #ffffff，浅灰分隔 #f4f6f8，正文深炭 #1a1a1a，辅助 #666666，唯一主色为沉稳深海蓝 #005c94（用于专题数据条与索引编号）。布局骨架：顶栏严格水平对齐；主体为 7:3 非对称双栏——左侧大尺寸摄影轮播 + 蓝底核心数据横幅 + 四列最新列表 + 大幅双列实景图；右侧为编号排行热榜与缩略图文专辑列表，全程直角无阴影。",
+      "preview_mockup": {
+        "brand": "筑览",
+        "headline": "当代空间与结构志",
+        "subtitle": "收录优秀建筑摄影与设计评论",
+        "cta": "查看专辑",
+        "nav": [
+          "专辑",
+          "分类",
+          "专栏"
+        ],
+        "metrics": [
+          {
+            "label": "项目",
+            "value": "3.4k"
+          },
+          {
+            "label": "城市",
+            "value": "42"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "01",
+            "title": "木构庭院与采光改造",
+            "desc": "杭州 · 2026 室内专辑"
+          },
+          {
+            "tag": "02",
+            "title": "清水混凝土社区展厅",
+            "desc": "上海 · 公共建筑观察"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "谷德设计网 参考外链",
+          "url": "https://www.gooood.cn/",
+          "note": "体验瑞士网格建筑期刊布局"
+        }
+      ],
+      "screenshot": "/screenshots/architecture-grid-journal.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "creative-culture-magazine",
+      "name": "明黄撞纯黑创意杂志风",
+      "category": "编辑与媒体",
+      "vibes": [
+        "杂志",
+        "明黄",
+        "撞色",
+        "编辑感",
+        "先锋"
+      ],
+      "color_group": "warm-editorial",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "黑白极简报头下以大面积明黄撞纯黑图形作为视觉锚点，搭配横贯黑带通知栏与多列人文摄影画报。",
+      "layout_archetype": "brutal",
+      "palette": {
+        "bg": "#ffffff",
+        "surface": "#f5f5f5",
+        "text": "#111111",
+        "muted": "#555555",
+        "accent": "#ffd600",
+        "border": "#111111"
+      },
+      "typography": {
+        "heading": "几何粗黑刊头与编辑精选无衬线",
+        "body": "精炼有力的人文短评与图注",
+        "scale": "1.26 创意媒体杂志层级"
+      },
+      "anti_ai_rules": [
+        "严禁把明黄改成廉价淡奶油色失去冲击力",
+        "严禁在卡片上堆砌柔和模糊阴影",
+        "保持直角画报网格、纯黑细带横条与明黄几何图形强反差"
+      ],
+      "design_spec_prompt": "视觉基调：大胆、充满编辑趣味的创意文化杂志风。全局底色纯白 #ffffff，辅以浅灰 #f5f5f5，主文字与框架线为纯黑 #111111，视觉焦点色使用极具张力的明黄 #ffd600。布局骨架：居中粗体刊头配细线导航；首屏采用左大图右双叠图画报结构，中部嵌入纯黑横幅公告带，下方铺开四列直角图文精选卡片；引导浮层采用纯黑剪影图形配明黄底色形成强记忆点。",
+      "preview_mockup": {
+        "brand": "奇想",
+        "headline": "编辑精选与灵感现场",
+        "subtitle": "探索设计、广告与城市文化的百种表达",
+        "cta": "开始阅读",
+        "nav": [
+          "发现",
+          "专栏",
+          "现场"
+        ],
+        "metrics": [
+          {
+            "label": "专题",
+            "value": "108"
+          },
+          {
+            "label": "对谈",
+            "value": "64"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "刊物",
+            "title": "独立出版物年度观察",
+            "desc": "纸面触感与排版实验"
+          },
+          {
+            "tag": "现场",
+            "title": "创意大会幕后纪实",
+            "desc": "12 位创作者的对谈实录"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "TOPYS 参考外链",
+          "url": "https://www.topys.cn/",
+          "note": "体验明黄撞纯黑创意文化杂志感"
+        }
+      ],
+      "screenshot": "/screenshots/creative-culture-magazine.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "design-topic-curations",
+      "name": "橙标灰底专题合集矩阵风",
+      "category": "编辑与媒体",
+      "vibes": [
+        "专题",
+        "活力橙",
+        "卡片",
+        "教程",
+        "清晰"
+      ],
+      "color_group": "clean-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "浅灰画布上悬浮高亮橙色品牌标识与彩色方块导航条，四列专题卡用橙色描边按钮收束视线，易读好逛。",
+      "layout_archetype": "bento",
+      "palette": {
+        "bg": "#f5f6f8",
+        "surface": "#ffffff",
+        "text": "#222222",
+        "muted": "#666c75",
+        "accent": "#ff5c00",
+        "border": "#e6e8ec"
+      },
+      "typography": {
+        "heading": "饱满醒目的粗体专题大标题",
+        "body": "精炼的两行摘要与更新时间标签",
+        "scale": "1.22 知识合集目录层级"
+      },
+      "anti_ai_rules": [
+        "严禁在卡片上叠满超过 3 种颜色标签",
+        "严禁让卡片按钮都做成高饱和实心橙色块",
+        "保持浅灰底、纯白卡、小面积橙标与橙色细线描边按钮的轻快平衡"
+      ],
+      "design_spec_prompt": "视觉基调：明快、有学习亲和力的设计专题合集目录。底色浅冷灰 #f5f6f8，卡片纯白 #ffffff，文字 #222222 / #666c75，主品牌色为亮活力橙 #ff5c00。布局骨架：顶部白底导航左上置橙色方块标；首屏居中深灰横幅展示大字专题口号与计数角标；紧接一行 6 张彩色图标小卡用于快速分类；主体铺开四列圆角专题卡片（封面图 + 标题 + 摘要块 + 底部时间与橙色描边按钮）。",
+      "preview_mockup": {
+        "brand": "辑录",
+        "headline": "干货专题系统整理",
+        "subtitle": "从入门路线到实战指南一次看全",
+        "cta": "查看专题",
+        "nav": [
+          "专题",
+          "教程",
+          "导航"
+        ],
+        "metrics": [
+          {
+            "label": "专题",
+            "value": "90"
+          },
+          {
+            "label": "文章",
+            "value": "1.8k"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "指南",
+            "title": "版式与网格入门",
+            "desc": "收录 24 篇精选实战文章"
+          },
+          {
+            "tag": "进阶",
+            "title": "组件库规范拆解",
+            "desc": "收录 19 篇体系化长文"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "优设专题 参考外链",
+          "url": "https://www.uisdc.com/zt",
+          "note": "体验橙标灰底专题合集矩阵"
+        }
+      ],
+      "screenshot": "/screenshots/design-topic-curations.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "lifestyle-tech-zine",
+      "name": "暗顶亮底数码画报便当风",
+      "category": "编辑与媒体",
+      "vibes": [
+        "数码",
+        "画报",
+        "摄影",
+        "对比",
+        "生活感"
+      ],
+      "color_group": "clean-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "沉稳深炭导航条衬托宽幅生活摄影轮播，下方以浅灰底色承接大小错落的圆角图文金句与专题九宫格。",
+      "layout_archetype": "bento",
+      "palette": {
+        "bg": "#f2f3f5",
+        "surface": "#ffffff",
+        "text": "#18191c",
+        "muted": "#666b73",
+        "accent": "#2d2f34",
+        "border": "#e1e3e8"
+      },
+      "typography": {
+        "heading": "克制端正的画报黑体与日历数字",
+        "body": "温和内敛的数码图文标题",
+        "scale": "1.20 摄影媒体层级"
+      },
+      "anti_ai_rules": [
+        "严禁给摄影封面加上厚重彩色边框或荧光水印",
+        "严禁破坏顶部深暗导航与下方明亮浅灰内容的强对比",
+        "保持大圆角画报便当格的比例和谐与底部渐变遮罩可读性"
+      ],
+      "design_spec_prompt": "视觉基调：有生活质感的数码与好物摄影画报社区。顶部通栏采用深炭灰 #18191c 配白色简洁导航，内容主体底色为浅中性灰 #f2f3f5，卡片纯白 #ffffff，文字 #18191c / #666b73。布局骨架：顶栏下方为宽幅横向摄影轮播（可露出右侧下一张边缘形成流动感），下层采用非对称便当格组合：左侧大幅日期金句图卡 + 中间 2x2 话题方图 + 右侧视频图文专题卡。",
+      "preview_mockup": {
+        "brand": "器物",
+        "headline": "记录光影与日常器物",
+        "subtitle": "数码体验、桌面美学与慢生活摄影",
+        "cta": "阅读全文",
+        "nav": [
+          "首页",
+          "文章",
+          "视频"
+        ],
+        "metrics": [
+          {
+            "label": "专栏",
+            "value": "36"
+          },
+          {
+            "label": "画报",
+            "value": "540"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "体验",
+            "title": "随身相机的黄昏扫街",
+            "desc": "直出色彩与握持手感实拍"
+          },
+          {
+            "tag": "桌面",
+            "title": "小尺寸工作台整理术",
+            "desc": "兼顾收纳与柔和照明"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "数字尾巴 参考外链",
+          "url": "https://www.dgtle.com/",
+          "note": "体验暗顶亮底数码摄影画报布局"
+        }
+      ],
+      "screenshot": "/screenshots/lifestyle-tech-zine.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "indie-game-discovery",
+      "name": "青白极简游戏发现商店风",
+      "category": "游戏与科幻",
+      "vibes": [
+        "游戏",
+        "清爽",
+        "青绿",
+        "评分",
+        "圆角"
+      ],
+      "color_group": "clean-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "纯白底极窄图标侧栏配高饱满青绿色评分徽章与圆角大封面，跳脱传统暗黑游戏站，明亮轻快又耐看。",
+      "layout_archetype": "bento",
+      "palette": {
+        "bg": "#ffffff",
+        "surface": "#f5f7f8",
+        "text": "#181a1b",
+        "muted": "#6c757d",
+        "accent": "#00c4b3",
+        "border": "#e7ecee"
+      },
+      "typography": {
+        "heading": "粗实圆润的现代展示字体与醒目数字评分",
+        "body": "紧凑直观的类型标签与榜单说明",
+        "scale": "1.22 清爽商店发现层级"
+      },
+      "anti_ai_rules": [
+        "严禁默认套用黑底霓虹紫的陈旧游戏站套路",
+        "严禁堆砌闪烁广告横幅压过封面美术",
+        "保持大圆角 16px+ 卡片、极窄图标栏与青绿色唯一高亮点缀"
+      ],
+      "design_spec_prompt": "视觉基调：明亮、友好、以内容封面为主角的游戏发现商店。背景纯白 #ffffff，次级胶囊底 #f5f7f8，主文字深墨 #181a1b，副文案 #6c757d，标志性强调色为清爽青绿 #00c4b3（用于下载按钮、标签高亮与评分数字）。布局骨架：极窄左侧固定图标导览栏；顶部居中胶囊搜索框与右侧轻描边下载键；首屏三张大幅圆角焦点横卡配轮播控制；中部横滑品类胶囊；下方三列游戏卡片附带大号醒目青绿评分。",
+      "preview_mockup": {
+        "brand": "游匣",
+        "headline": "发现值得玩的好作品",
+        "subtitle": "独立精品、新作榜单与真实玩家口碑",
+        "cta": "查看榜单",
+        "nav": [
+          "推荐",
+          "榜单",
+          "新作"
+        ],
+        "metrics": [
+          {
+            "label": "口碑",
+            "value": "9.1"
+          },
+          {
+            "label": "新作",
+            "value": "48"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "策略",
+            "title": "海岛工坊模拟",
+            "desc": "轻松经营 · 评分 9.2"
+          },
+          {
+            "tag": "解谜",
+            "title": "纸面机关手记",
+            "desc": "手绘美术 · 评分 8.9"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "TapTap 参考外链",
+          "url": "https://www.taptap.cn/",
+          "note": "体验明亮青白游戏发现商店排版"
+        }
+      ],
+      "screenshot": "/screenshots/indie-game-discovery.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "calligraphy-font-index",
+      "name": "亮黄顶栏字体索引目录风",
+      "category": "创意与艺术",
+      "vibes": [
+        "字体",
+        "亮黄",
+        "目录",
+        "明快",
+        "索引"
+      ],
+      "color_group": "clean-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "极具识别度的明黄通栏导航配白底密排字体分类索引墙，检索维度直白丰富，适合字库与资源目录站。",
+      "layout_archetype": "brutal",
+      "palette": {
+        "bg": "#ffffff",
+        "surface": "#f8f8f8",
+        "text": "#111111",
+        "muted": "#595959",
+        "accent": "#ffd600",
+        "border": "#e6e6e6"
+      },
+      "typography": {
+        "heading": "对比强烈的黑色无衬线分类标题与字形样张",
+        "body": "高密度但对齐整齐的字体标签链接",
+        "scale": "1.18 资源目录层级"
+      },
+      "anti_ai_rules": [
+        "严禁在黄底导航上使用浅色低对比度文字",
+        "严禁将字形分类索引藏进多层折叠菜单",
+        "保持明黄顶栏 + 纯白检索区 + 纯黑主按钮的利落三色关系"
+      ],
+      "design_spec_prompt": "视觉基调：醒目、直白的字体索引与字形检索目录。顶栏全幅铺开明黄 #ffd600，主文字与登录胶囊为纯黑 #111111，内容底色纯白 #ffffff，筛选面板极浅灰 #f8f8f8。布局骨架：黄底顶栏内嵌纯白胶囊搜索条与简洁主分类；下方五列圆角特色专题横卡；紧接宽幅按「字型 / 字库」双维度展开的纯文字索引标签矩阵；底部铺开大字形样本卡片墙。",
+      "preview_mockup": {
+        "brand": "字肆",
+        "headline": "千款中英字形索引",
+        "subtitle": "按字型气质与授权范围快速筛选样张",
+        "cta": "搜索字体",
+        "nav": [
+          "中文",
+          "英文",
+          "商用"
+        ],
+        "metrics": [
+          {
+            "label": "字库",
+            "value": "100+"
+          },
+          {
+            "label": "字形",
+            "value": "10k+"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "衬线",
+            "title": "明朝体标题样张",
+            "desc": "典雅书卷气质 · 含字重"
+          },
+          {
+            "tag": "黑体",
+            "title": "几何无衬线正文",
+            "desc": "屏幕清晰度优先"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "字体天下 参考外链",
+          "url": "https://www.fonts.net.cn/",
+          "note": "体验亮黄顶栏字库索引布局"
+        }
+      ],
+      "screenshot": "/screenshots/calligraphy-font-index.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "ancient-woodblock-library",
+      "name": "古画宣纸双线历书典藏风",
+      "category": "创意与艺术",
+      "vibes": [
+        "古籍",
+        "山水",
+        "宣纸",
+        "朱砂",
+        "东方"
+      ],
+      "color_group": "warm-editorial",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "全幅古典水墨山水画卷为底，中央悬浮白色双线回纹历书框与朱砂红搜索按钮，东方典籍韵味浑然天成。",
+      "layout_archetype": "ink",
+      "palette": {
+        "bg": "#6e634e",
+        "surface": "#f7f3eb",
+        "text": "#2c241b",
+        "muted": "#6f6457",
+        "accent": "#d91b1f",
+        "border": "#e3dac8"
+      },
+      "typography": {
+        "heading": "典雅宋明衬线体配竖排干支细节",
+        "body": "清秀克制的古籍说明与篆印符号",
+        "scale": "1.30 东方典籍展陈层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用现代荧光渐变或科技圆点网格",
+        "严禁用粗黑圆角按钮破坏双线边框的古典秩序",
+        "保持低饱和赭石山水底色、素白细线框与朱砂印章红点睛"
+      ],
+      "design_spec_prompt": "视觉基调：古朴沉静的东方古籍数字图书馆。首屏以低饱和度赭石青灰 #6e634e 水墨山水画卷满铺作为氛围背景，搭配素白细线与回纹角饰构成的古典历书框；次屏转为温润宣纸米白 #f7f3eb，正文深墨 #2c241b，朱砂红 #d91b1f 仅用于导航激活线、印章标志与搜索按钮。布局骨架：半透明极简顶栏（右置圆形篆印）→ 居中双线三栏今日历书卡 → 胶囊形纯白搜索条配朱砂红按钮 → 下方三栏典藏特色说明。",
+      "preview_mockup": {
+        "brand": "芸阁",
+        "headline": "古籍善本与历日典藏",
+        "subtitle": "在素纸与墨痕间检索百年刊本",
+        "cta": "检索典藏",
+        "nav": [
+          "书目",
+          "专题",
+          "图版"
+        ],
+        "metrics": [
+          {
+            "label": "刊本",
+            "value": "3.8k"
+          },
+          {
+            "label": "清晰度",
+            "value": "高清"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "善本",
+            "title": "宋元刻本版式图录",
+            "desc": "保留原书行格与纸纹"
+          },
+          {
+            "tag": "历法",
+            "title": "岁时节气宜忌辑要",
+            "desc": "每日一则古籍小札"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "书格 参考外链",
+          "url": "https://www.shuge.org/",
+          "note": "体验古画宣纸双线历书典藏气质"
+        }
+      ],
+      "screenshot": "/screenshots/ancient-woodblock-library.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "national-treasure-hall",
+      "name": "殿堂暗影文物展陈风",
+      "category": "创意与艺术",
+      "vibes": [
+        "博物馆",
+        "暗调",
+        "庄重",
+        "文物",
+        "电影感"
+      ],
+      "color_group": "neon-dark",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "通透悬浮白字顶栏叠加全屏巨幅展厅文物实拍，极简左右切换与衬线双语标题营造肃穆的殿堂沉浸感。",
+      "layout_archetype": "museum-dark",
+      "palette": {
+        "bg": "#1f2421",
+        "surface": "#2b312d",
+        "text": "#f5f4f0",
+        "muted": "#b8b4ab",
+        "accent": "#c9a26b",
+        "border": "#3c423e"
+      },
+      "typography": {
+        "heading": "端庄大气的中文宋体配英文衬线副标",
+        "body": "极简克制的顶栏导航与展签文字",
+        "scale": "1.38 博物馆殿堂展示层级"
+      },
+      "anti_ai_rules": [
+        "严禁叠加高饱和电商促销按钮或角标",
+        "严禁用花哨卡片遮挡文物主体摄影画面",
+        "保持全出血沉浸光影、居中微徽标与素净白字层级"
+      ],
+      "design_spec_prompt": "视觉基调：庄重典雅、电影级光影的国家级博物馆官网。背景底色深青墨 #1f2421，辅助容器 #2b312d，文字素白 #f5f4f0 与暖灰 #b8b4ab，细微强调色取古铜金 #c9a26b。布局骨架：全屏 100vh 展厅文物摄影为绝对主角；顶部悬浮透明导航（左 4 项、右 5 项、正中精巧建筑线条馆徽）；左下角排布大号中英文衬线展题，底部居中极简白色圆形翻页箭头与圆点指示器。",
+      "preview_mockup": {
+        "brand": "博藏",
+        "headline": "器物与礼乐文明",
+        "subtitle": "跨越千年的青铜与陶瓷光影展厅",
+        "cta": "进入展览",
+        "nav": [
+          "藏品",
+          "展览",
+          "研究"
+        ],
+        "metrics": [
+          {
+            "label": "展厅",
+            "value": "16"
+          },
+          {
+            "label": "藏品",
+            "value": "14k"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "常设",
+            "title": "青铜铸造艺术展",
+            "desc": "高清多角度器物细节"
+          },
+          {
+            "tag": "特展",
+            "title": "古瓷釉色谱系",
+            "desc": "探寻窑变与器型演变"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "中国国家博物馆 参考外链",
+          "url": "https://www.chnmuseum.cn/",
+          "note": "体验殿堂暗影博物馆首屏沉浸感"
+        }
+      ],
+      "screenshot": "/screenshots/national-treasure-hall.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "immersive-grotto-panorama",
+      "name": "玄黑朱红石窟档案展页风",
+      "category": "编辑与媒体",
+      "vibes": [
+        "石窟",
+        "档案",
+        "朱红",
+        "学术",
+        "典雅"
+      ],
+      "color_group": "warm-editorial",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "玄黑壁画横幅与朱砂红面包屑定调，下方纯白双栏排布大幅文物图版与结构化元数据索引矩阵。",
+      "layout_archetype": "museum-dark",
+      "palette": {
+        "bg": "#ffffff",
+        "surface": "#f7f5f2",
+        "text": "#231f1e",
+        "muted": "#6e6562",
+        "accent": "#b81c22",
+        "border": "#e5dedb"
+      },
+      "typography": {
+        "heading": "端稳厚重的红黑混色档案标题",
+        "body": "规整舒适的两栏学术说明与字段表",
+        "scale": "1.24 文化遗产档案层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用圆滚滚的卡通胶囊或高饱和蓝紫渐变",
+        "严禁打乱左侧图版主展示 + 右侧元数据导航的清晰学术比例",
+        "保持玄黑顶幅、纯白正文底与朱砂红 #b81c22 唯一强调色"
+      ],
+      "design_spec_prompt": "视觉基调：严谨、深邃的文化遗产数字档案详情页。顶部铺设玄黑暗褐壁画横幅，辅以朱砂红 #b81c22 面包屑导航带；主体内容回到纯白 #ffffff 底与微暖纸色 #f7f5f2，正文炭黑 #231f1e，辅助元数据 #6e6562。布局骨架：顶幅右置直角菜单（激活项红底）→ 通栏红底路径条 → 主体 7:3 双栏（左栏标题 + 大幅文物高清图版 + 竖向解读；右栏结构化字段键值对 + 红色方格部位快捷导航）。",
+      "preview_mockup": {
+        "brand": "石室",
+        "headline": "壁画与彩塑数字档案",
+        "subtitle": "按时代、形制与壁面索引高清图录",
+        "cta": "查看图版",
+        "nav": [
+          "洞窟",
+          "检索",
+          "专题"
+        ],
+        "metrics": [
+          {
+            "label": "编号",
+            "value": "003"
+          },
+          {
+            "label": "壁面",
+            "value": "04"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "东壁",
+            "title": "线描构图局部放大",
+            "desc": "查看颜料层与笔触"
+          },
+          {
+            "tag": "藻井",
+            "title": "穹顶纹样对称解析",
+            "desc": "附时代与尺寸记录"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "数字敦煌·莫高窟第003窟 参考外链",
+          "url": "https://www.e-dunhuang.com/cave/10.0001/0001.0001.0003",
+          "note": "体验玄黑朱红石窟档案详情页"
+        }
+      ],
+      "screenshot": "/screenshots/immersive-grotto-panorama.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "desert-academy-archive",
+      "name": "赤陶石板院系门户风",
+      "category": "编辑与媒体",
+      "vibes": [
+        "人文",
+        "学术",
+        "赤陶",
+        "沉稳",
+        "机构"
+      ],
+      "color_group": "warm-editorial",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "深石板灰透明导航叠加全幅纪实横幅，底部左侧嵌斜杠编号缩略图切换，右侧配赤陶红翻页方阵。",
+      "layout_archetype": "editorial",
+      "palette": {
+        "bg": "#f6f3ee",
+        "surface": "#ffffff",
+        "text": "#2c2b29",
+        "muted": "#6e6a63",
+        "accent": "#b83c24",
+        "border": "#dfd9cf"
+      },
+      "typography": {
+        "heading": "端正严谨的学术机构衬线与等宽斜杠编号",
+        "body": "稳重清晰的多级栏目导航文字",
+        "scale": "1.22 学术文化机构层级"
+      },
+      "anti_ai_rules": [
+        "严禁做成浮夸的互联网营销落地页",
+        "严禁替换赤陶红与暖灰米白的文化质感配色",
+        "保持直角底部缩略图导览栏与 /01 /02 序号秩序"
+      ],
+      "design_spec_prompt": "视觉基调：沉稳、具有学术厚重感的文化研究机构官网。背景暖石白 #f6f3ee，顶栏半透明深石板灰 #2c353b，正文深灰 #2c2b29，主强调色取大漠赤陶红 #b83c24。布局骨架：顶栏水平居中排布多栏学术导航；首屏大幅纪实横幅占满主体，底部左下切入白底缩略图切换栏（附 /01 /02 /03 细体序号，激活项带赤陶红细框），紧接一块赤陶红方形左右翻页控制块，全程锐利直角。",
+      "preview_mockup": {
+        "brand": "石院",
+        "headline": "文献保护与学术研究",
+        "subtitle": "陈列展览、遗产监测与公共讲座",
+        "cta": "查看动态",
+        "nav": [
+          "概况",
+          "学术",
+          "展览"
+        ],
+        "metrics": [
+          {
+            "label": "典籍",
+            "value": "520"
+          },
+          {
+            "label": "讲座",
+            "value": "38"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "/01",
+            "title": "年度保护学术论坛",
+            "desc": "跨学科壁画修复案例分享"
+          },
+          {
+            "tag": "/02",
+            "title": "冬季数字化展映",
+            "desc": "线上线下同步开放预约"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "敦煌研究院 参考外链",
+          "url": "https://www.dha.ac.cn/",
+          "note": "体验赤陶石板文化机构门户"
+        }
+      ],
+      "screenshot": "/screenshots/desert-academy-archive.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "enterprise-table-showcase",
+      "name": "严谨钴蓝文档组件库风",
+      "category": "效率与 SaaS",
+      "vibes": [
+        "文档",
+        "组件库",
+        "理性",
+        "工程",
+        "清爽"
+      ],
+      "color_group": "clean-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "纯白技术文档标准三段结构：左侧分类树、中间清晰大标题与浅蓝提示块，配等宽语法高亮代码块。",
+      "layout_archetype": "swiss",
+      "palette": {
+        "bg": "#ffffff",
+        "surface": "#f7f8fa",
+        "text": "#1c1f23",
+        "muted": "#5c6470",
+        "accent": "#0064fa",
+        "border": "#e6e8eb"
+      },
+      "typography": {
+        "heading": "清晰锐利的粗黑文档标题与章节标",
+        "body": "高可读性接口说明与等宽代码字体",
+        "scale": "1.20 开发者文档层级"
+      },
+      "anti_ai_rules": [
+        "严禁添加花哨装饰插画分散开发者注意力",
+        "严禁将提示框做得过于刺眼压过代码区",
+        "保持左侧固定树状导航、下划线选项卡与清爽蓝灰代码底色"
+      ],
+      "design_spec_prompt": "视觉基调：克制、高效的现代开源组件库与 API 文档站。全局纯白 #ffffff，代码块与辅助区 #f7f8fa，文字深炭 #1c1f23 与冷灰 #5c6470，交互高亮为纯净钴蓝 #0064fa（用于主按钮、激活下划线与注意事项左标）。布局骨架：顶部主导航含主题切换与快捷键搜索框；左侧固定宽度折叠菜单树；主内容区自上而下排布分类标签 → 粗体组件名 → 简短描述 → 选项卡 → 浅蓝底注意事项提示条 → 等宽代码演示块。",
+      "preview_mockup": {
+        "brand": "组件志",
+        "headline": "表格数据展示规范",
+        "subtitle": "清晰呈现排序、筛选与分页交互模式",
+        "cta": "查看 API",
+        "nav": [
+          "组件",
+          "主题",
+          "模板"
+        ],
+        "metrics": [
+          {
+            "label": "属性",
+            "value": "42"
+          },
+          {
+            "label": "示例",
+            "value": "16"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "说明",
+            "title": "保持行高与对齐一致性",
+            "desc": "数字右对齐便于纵向对比"
+          },
+          {
+            "tag": "代码",
+            "title": "开箱即用配置片段",
+            "desc": "一键复制快速接入"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "Semi Design 表格组件 参考外链",
+          "url": "https://semi.design/zh-CN/show/table",
+          "note": "体验严谨钴蓝技术文档布局"
+        }
+      ],
+      "screenshot": "/screenshots/enterprise-table-showcase.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "interactive-chart-gallery",
+      "name": "数据可视化示例图鉴风",
+      "category": "效率与 SaaS",
+      "vibes": [
+        "图表",
+        "数据",
+        "冷静",
+        "图鉴",
+        "工具"
+      ],
+      "color_group": "clean-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "浅灰白底上左侧排布图表类型索引，右侧以四列纯白缩略图网格密集陈列折线、面积与关系图示例，简洁专业。",
+      "layout_archetype": "swiss",
+      "palette": {
+        "bg": "#f8f9fc",
+        "surface": "#ffffff",
+        "text": "#2c3442",
+        "muted": "#6e7787",
+        "accent": "#c23531",
+        "border": "#e5e8f0"
+      },
+      "typography": {
+        "heading": "轻量理性的图鉴分类标题与英文副标",
+        "body": "紧凑工整的图表名称与左侧目录项",
+        "scale": "1.16 数据工具图鉴层级"
+      },
+      "anti_ai_rules": [
+        "严禁给图表卡片加上厚重暗影或花哨背景",
+        "严禁在白色缩略图周围堆砌多余说明文字",
+        "保持浅灰白底衬托纯白图表缩略图与绯红激活线点缀"
+      ],
+      "design_spec_prompt": "视觉基调：冷静、直观的开源数据可视化示例图鉴。主画布极浅灰白 #f8f9fc，图表缩略图卡纯白 #ffffff 配极细描边 #e5e8f0，文字深蓝灰 #2c3442 与 #6e7787，品牌激活色取稳重绯红 #c23531。布局骨架：顶部白底导航（当前栏带绯红下划线）；下方左侧固定图表分类清单（图标 + 名称），右侧顶部置分区标题与深色模式胶囊开关，主体铺开规整的四列缩略图卡片墙（上图下双语短标）。",
+      "preview_mockup": {
+        "brand": "图谱",
+        "headline": "可视化图表示例库",
+        "subtitle": "浏览折线、面积与多维分布参考模板",
+        "cta": "切换暗色",
+        "nav": [
+          "示例",
+          "文档",
+          "下载"
+        ],
+        "metrics": [
+          {
+            "label": "图型",
+            "value": "24"
+          },
+          {
+            "label": "示例",
+            "value": "300+"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "折线",
+            "title": "基础与平滑趋势图",
+            "desc": "适合时间序列对比"
+          },
+          {
+            "tag": "面积",
+            "title": "渐变堆叠构成图",
+            "desc": "清晰展示占比变化"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "Apache ECharts 示例库 参考外链",
+          "url": "https://echarts.apache.org/examples/zh/index.html",
+          "note": "体验四列数据可视化图鉴布局"
+        }
+      ],
+      "screenshot": "/screenshots/interactive-chart-gallery.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
       "id": "tactical-hud",
       "name": "工业战术机能风",
       "category": "游戏与娱乐",
