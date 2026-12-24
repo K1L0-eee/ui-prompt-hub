@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>采风 · VibeDeck — AI 设计预览工作台</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='28' rx='4' fill='%230d0c22'/%3E%3Crect x='18' y='2' width='12' height='12' rx='4' fill='%23ea4c89'/%3E%3Crect x='19' y='18' width='10' height='11' rx='3' fill='%23ffffff' stroke='%230d0c22' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f8f7f9;--ink:#0d0c22;--muted:#777582;--line:#e7e7e9;--pink:#ea4c89;--soft:#fff0f6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.52}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 3.2%;gap:16px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.brand-svg{width:30px;height:30px;flex:none}.brand strong{font-size:18px;letter-spacing:-.5px}.brand span{color:#a3a0aa;margin-left:8px;font-size:12px;font-weight:500}.back-link{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:30px;padding:8px 14px;font-size:12px;font-weight:650;text-decoration:none;white-space:nowrap;transition:border-color .2s,color .2s}.back-link:hover{border-color:#eea0bf;color:#d5427b}.wrap{max-width:1660px;margin:auto;padding:28px 3.2% 44px}.intro{display:flex;align-items:end;justify-content:space-between;margin:0 0 22px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--pink);margin-bottom:8px}.intro h1{font-size:25px;letter-spacing:-1px;margin:0 0 7px}.intro p{color:var(--muted);margin:0;font-size:13px}.intro-note{font-size:11px;color:#aaa7b0}.layout{display:grid;grid-template-columns:minmax(330px,36fr) minmax(0,64fr);gap:20px;align-items:start}.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 25px rgba(27,20,40,.035)}.form-card{padding:24px}.section-title{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:750;margin-bottom:20px}.section-title .number{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--soft);color:var(--pink);font-size:11px}.field{margin-bottom:19px}.label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.label-row label,.field>label,.field-label{display:block;font-size:12px;font-weight:700}.hint{color:#aaa7b0;font-size:11px;font-weight:400}select,input[type=text],textarea{width:100%;border:1px solid #e5e4e8;border-radius:10px;background:#fff;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}select,input[type=text]{height:43px;padding:0 12px}textarea{resize:vertical;min-height:116px;line-height:1.7;padding:11px 12px}select:focus,input:focus,textarea:focus{border-color:#ed86ae;box-shadow:0 0 0 3px #fceaf1}textarea::placeholder,input::placeholder{color:#b9b6c0}.style-info{background:#faf9fb;border:1px solid #f0eff2;border-radius:11px;padding:12px;margin-top:10px}.palette{display:flex;gap:6px;margin-bottom:9px}.swatch{height:24px;flex:1;border-radius:6px;border:1px solid rgba(0,0,0,.07);padding:0}.style-summary{color:#85818e;font-size:11px;line-height:1.6;margin:0}.segmented{display:flex;background:#f5f4f6;padding:4px;border-radius:10px;gap:3px;margin-bottom:18px}.segment{flex:1;padding:10px 4px;background:transparent;border:0;border-radius:7px;color:#85818e;font-size:11px;font-weight:700}.segment.active{background:white;color:var(--ink);box-shadow:0 2px 7px #1c152012}.examples{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.chip{border:1px solid #eeedf0;background:#fff;color:#777380;border-radius:20px;padding:6px 9px;font-size:10px}.chip:hover,.tool-btn:hover{border-color:#eea0bf;color:#d5427b}.copy-prompt{border:0;background:var(--soft);color:#d83f79;border-radius:7px;padding:6px 9px;font-size:11px;font-weight:700}.check{display:flex;align-items:flex-start;gap:8px;font-size:11px;color:#686572;margin:10px 0 0;line-height:1.5}.check input{accent-color:var(--pink);margin:1px 0}.engine{display:flex;gap:8px}.engine label{flex:1;position:relative}.engine input{position:absolute;opacity:0}.engine span{display:block;border:1px solid var(--line);border-radius:9px;text-align:center;padding:11px 5px;color:#777380;font-size:11px;font-weight:700}.engine input:checked+span{border-color:#ec75a3;background:#fff4f8;color:#d73e79}.primary{width:100%;border:0;background:var(--pink);color:white;border-radius:10px;padding:14px;font-weight:750;box-shadow:0 5px 14px #ea4c892f}.primary:hover:not(:disabled){background:#d93f7a}.quota{display:flex;align-items:center;justify-content:space-between;margin-top:14px;color:#918e98;font-size:11px}.quota b{color:#4d4955}.link{border:0;background:none;color:#a39faa;font-size:11px;text-decoration:underline}.preview-card{overflow:hidden}.preview-top{padding:19px 20px 0}.preview-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.preview-heading .section-title{margin:0}.live{font-size:10px;color:#a09ca7;letter-spacing:.7px}.live:before{content:"";display:inline-block;background:#66c59b;width:6px;height:6px;border-radius:50%;margin-right:6px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:14px}.view-switch{display:flex;background:#f5f4f6;border-radius:8px;padding:3px}.view-switch button{border:0;background:none;color:#96929d;padding:7px 10px;font-size:11px;border-radius:6px}.view-switch button.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0000000d;font-weight:700}.actions{display:flex;flex-wrap:wrap;gap:5px}.tool-btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 9px;color:#686571;font-size:11px;white-space:nowrap}.metadata{border-top:1px solid #f1f0f2;padding:9px 0;color:#a19da8;font-size:10px}.canvas{position:relative;background:#f1f0f3;border-top:1px solid var(--line);min-height:480px;height:56vh;max-height:700px;padding:20px;overflow:auto}.frame-shell{height:100%;max-width:100%;margin:auto;background:white;border-radius:8px;overflow:hidden;box-shadow:0 4px 20px #21162c0d;transition:width .25s}.frame-shell iframe{display:block;width:100%;height:100%;border:0}.empty{position:absolute;inset:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border-radius:8px;text-align:center;padding:24px}.empty-art{width:112px;height:82px;border:1px solid #eeeaf0;border-radius:11px;position:relative;background:#fcfafc;margin-bottom:23px;box-shadow:0 12px 25px #2a15230a}.empty-art:before{content:"";position:absolute;left:11px;right:11px;top:12px;height:8px;border-radius:4px;background:#f2eaf0}.empty-art:after{content:"✦";position:absolute;left:34px;top:28px;width:43px;height:35px;border-radius:8px;background:#fcecf3;color:#ea4c89;font-size:22px;line-height:35px}.empty h2{font-size:16px;margin:0 0 9px}.empty p{font-size:12px;color:#aaa5b0;line-height:1.8;margin:0}.loading{position:absolute;inset:0;background:#ffffffdc;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:3;text-align:center}.spinner{width:32px;height:32px;border:3px solid #f8d5e3;border-top-color:var(--pink);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:16px}@keyframes spin{to{transform:rotate(360deg)}}.loading strong{font-size:14px}.loading p{font-size:12px;color:#9993a0}.v2{padding:21px 20px 23px;border-top:1px solid var(--line)}.v2-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.v2-head h3{font-size:13px;margin:0}.pro{font-size:9px;background:#fff0f6;color:#df4b83;border-radius:5px;padding:4px 6px;margin-left:5px;vertical-align:1px}.toggle-wrap{display:flex;align-items:center;gap:8px;font-size:11px;color:#7e7986}.toggle{appearance:none;width:32px;height:18px;border-radius:20px;background:#dedce2;position:relative;cursor:pointer;transition:.2s;margin:0}.toggle:checked{background:var(--pink)}.toggle:after{content:"";position:absolute;width:14px;height:14px;top:2px;left:2px;background:white;border-radius:50%;transition:.2s;box-shadow:0 1px 3px #0002}.toggle:checked:after{transform:translateX(14px)}.versions{display:flex;align-items:center;gap:7px;margin:15px 0;flex-wrap:wrap}.versions-label{color:#aaa6b0;font-size:10px;margin-right:3px}.version{border:1px solid #eceaf0;background:#fff;border-radius:20px;padding:6px 11px;color:#88838e;font-size:10px}.version.active{background:#fff0f6;color:#df4b83;border-color:#f5c6d9;font-weight:700}.lock{background:#fbf9fb;border:1px solid #f0edf1;color:#99929e;border-radius:8px;padding:10px 12px;font-size:11px;margin-bottom:10px}.refine{display:flex;gap:8px}.refine input{flex:1;min-width:0;height:40px}.refine button{width:auto;white-space:nowrap;padding:0 17px;box-shadow:none}.modal{position:fixed;inset:0;z-index:10;background:#0d0c22d9;padding:22px;display:flex;flex-direction:column}.modal-head{color:white;display:flex;align-items:center;justify-content:space-between;padding:0 3px 14px;font-weight:700}.modal-head button{background:#ffffff20;color:#fff;border:0;border-radius:8px;padding:8px 12px}.modal iframe{border:0;width:100%;flex:1;background:white;border-radius:10px}.toast{position:fixed;right:24px;bottom:24px;z-index:20;background:#24212d;color:white;border-radius:10px;padding:12px 16px;box-shadow:0 8px 25px #0002;font-size:12px;max-width:min(380px,90vw)}[hidden]{display:none!important}@media(max-width:1050px){.layout{grid-template-columns:minmax(300px,38fr) minmax(0,62fr)}.actions{width:100%}}@media(max-width:760px){.topbar{padding:0 18px}.brand span{display:none}.wrap{padding:24px 14px}.intro-note{display:none}.layout{display:block}.form-card{margin-bottom:16px}.canvas{height:460px;min-height:0}.preview-top,.v2{padding-left:15px;padding-right:15px}.toolbar{align-items:flex-start}.modal{padding:10px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="采风 · VibeDeck 首页">
+    <svg class="brand-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <rect x="2" y="2" width="13" height="28" rx="4" fill="#0d0c22"></rect>
+      <rect x="18" y="2" width="12" height="12" rx="4" fill="#ea4c89"></rect>
+      <rect x="19" y="18" width="10" height="11" rx="3" fill="#ffffff" stroke="#0d0c22" stroke-width="2"></rect>
+    </svg>
+    <div><strong>采风 · VibeDeck</strong><span>AI 设计工作台</span></div>
+  </a>
+  <a class="back-link" href="/">← 返回风格画廊</a>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><div class="eyebrow">AI DESIGN STUDIO</div><h1>让灵感，即刻成形。</h1><p>选一种风格，说出你的想法或粘贴已有框架，生成可交互的单文件 HTML 预览。</p></div>
+    <div class="intro-note">IDEA TO INTERFACE ✳</div>
+  </div>
+  <div class="layout">
+    <section class="card form-card">
+      <div class="section-title"><span class="number">01</span> 描绘你的想法</div>
+      <div class="field">
+        <div class="label-row"><label for="styleSelect">选择设计风格</label><span class="hint">风格决定页面的视觉语言</span></div>
+        <select id="styleSelect"><option value="">正在加载风格…</option></select>
+        <div class="style-info"><div class="palette" id="palette"></div><p class="style-summary" id="styleSummary">正在读取风格信息…</p></div>
+      </div>
+      <div class="field-label" style="margin-bottom:9px">选择创作方式</div>
+      <div class="segmented" role="tablist">
+        <button class="segment active" id="describeTab" role="tab" aria-selected="true" type="button">从零构思 · 口述需求</button>
+        <button class="segment" id="reskinTab" role="tab" aria-selected="false" type="button">已有页面 · 粘贴框架换皮</button>
+      </div>
+      <div id="describePanel">
+        <div class="field"><div class="label-row"><label for="projectGoal">项目名称 / 一句话定位</label></div><input id="projectGoal" type="text" placeholder="例如：一间有温度的精品咖啡店"></div>
+        <div class="field">
+          <div class="label-row"><label for="describeInput">口述页面内容需求</label></div>
+          <textarea id="describeInput" placeholder="描述你的产品、受众和希望呈现的内容…"></textarea>
+          <div class="examples">
+            <button class="chip" type="button" data-example="coffee">独立手冲咖啡品牌官网</button>
+            <button class="chip" type="button" data-example="quant">AI 量化策略工具落地页</button>
+            <button class="chip" type="button" data-example="game">独立游戏世界观介绍站</button>
+          </div>
+        </div>
+      </div>
+      <div id="reskinPanel" hidden>
+        <div class="field">
+          <div class="label-row"><label for="reskinInput">粘贴 HTML / 文本框架</label><button class="copy-prompt" id="copyPrompt" type="button">复制提取指令 ↗</button></div>
+          <textarea id="reskinInput" placeholder="粘贴现有页面的结构、文案或 HTML…"></textarea>
+          <label class="check"><input type="checkbox" id="preserveCopy" checked>严格保留原始文案与板块，只重构视觉风格</label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="label-row"><span class="field-label">生成引擎</span><span class="hint">选择你的创作伙伴</span></div>
+        <div class="engine">
+          <label><input type="radio" name="provider" value="deepseek" checked><span>DeepSeek-Chat · 推荐</span></label>
+          <label><input type="radio" name="provider" value="minimax"><span>MiniMax-M4</span></label>
+        </div>
+      </div>
+      <button class="primary" id="generate" type="button">生成我的 HTML 预览　↗</button>
+      <div class="quota"><span id="quotaText"></span><button class="link" id="resetQuota" type="button">重置次数</button></div>
+    </section>
+    <section class="card preview-card">
+      <div class="preview-top">
+        <div class="preview-heading"><div class="section-title"><span class="number">02</span> 设计预览</div><span class="live">LIVE PREVIEW</span></div>
+        <div class="toolbar">
+          <div class="view-switch" aria-label="预览视口">
+            <button class="active" type="button" data-width="100%">桌面端</button>
+            <button type="button" data-width="768px">平板</button>
+            <button type="button" data-width="390px">手机</button>
+          </div>
+          <div class="actions">
+            <button class="tool-btn" id="fullscreen" type="button">全屏预览</button>
+            <button class="tool-btn" id="copyHtml" type="button">复制 HTML</button>
+            <button class="tool-btn" id="downloadHtml" type="button">下载 HTML</button>
+            <button class="tool-btn" id="downloadDesign" type="button">下载 DESIGN.md</button>
+          </div>
+        </div>
+        <div class="metadata" id="metadata" hidden></div>
+      </div>
+      <div class="canvas">
+        <div class="frame-shell" id="frameShell"><iframe id="previewFrame" sandbox="allow-scripts" title="AI 生成网页预览"></iframe></div>
+        <div class="empty" id="empty"><div class="empty-art"></div><h2>你的灵感，即将在这里展开</h2><p>在左侧选择风格并描述你的想法<br>生成后即可在沙箱中实时预览</p></div>
+        <div class="loading" id="loading" hidden><div class="spinner"></div><strong>正在为你构建设计</strong><p id="loadingText"></p></div>
+      </div>
+      <div class="v2">
+        <div class="v2-head"><h3>多轮对话精修 · V2 会员预览 <span class="pro">PRO</span></h3><label class="toggle-wrap">模拟会员身份 <input class="toggle" id="member" type="checkbox"></label></div>
+        <div class="versions" id="versions"><span class="versions-label">版本历史</span><span class="hint">生成后将在这里记录版本</span></div>
+        <div class="lock" id="lock">✧　升级会员解锁无限次对话精修与版本回滚</div>
+        <div class="refine"><input type="text" id="refineInput" placeholder="把首屏标题放大，豆单改成三列" disabled><button class="primary" id="refineButton" type="button" disabled>继续修改 ↗</button></div>
+      </div>
+    </section>
+  </div>
+</main>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="全屏预览"><div class="modal-head"><span>全屏预览</span><button id="closeModal" type="button">关闭 ✕</button></div><iframe id="modalFrame" sandbox="allow-scripts" title="全屏 AI 生成网页预览"></iframe></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const state = { styles: [], mode: 'describe', versions: [], current: -1, busy: false };
+const examples = {
+  coffee: ['山屿咖啡｜让每一次手冲成为日常的慢时刻', '为独立手冲咖啡品牌设计官网。介绍品牌故事与产地理念，展示三款当季豆单、风味描述和冲煮建议，加入门店地址、营业时间及订阅入口。整体氛围温暖、安静且有生活感。'],
+  quant: ['SignalLab｜让量化策略研究更直观的 AI 工具', '设计一款面向量化研究者的 AI 策略工具落地页。包含清晰的首屏价值主张、策略构建与回测功能、数据分析示例、产品优势、常见问题和申请体验入口。专业可信，同时易于理解。'],
+  game: ['雾海回声｜一场关于记忆与群岛的独立游戏', '设计独立游戏世界观介绍站。讲述被迷雾包围的群岛、失落文明与旅人故事，展示主要角色、探索玩法、游戏特色和开发日志，最后加入愿望单与社区入口。氛围神秘而富有诗意。']
+};
+const extraction = '请把我当前页面的 HTML 结构与核心文案提取成精简的纯结构 HTML（保留文字、板块层级和交互意图，去掉多余 CSS 和图片 Base64），控制在 4000 字以内。';
+let toastTimer, progressTimer;
+function toast(message) {
+  $('toast').textContent = message;
+  $('toast').hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').hidden = true, 3000);
+}
+async function copy(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('已复制到剪贴板');
+  } catch (e) {
+    toast('复制失败，请检查浏览器剪贴板权限');
+  }
+}
+function currentStyle() {
+  return state.styles.find(s => s.id === $('styleSelect').value);
+}
+function showStyle() {
+  const s = currentStyle();
+  $('palette').replaceChildren();
+  $('styleSummary').textContent = s && s.summary ? s.summary : '暂无风格信息';
+  if (!s) return;
+  const p = s.palette || {};
+  ['bg', 'surface', 'text', 'muted', 'accent', 'border'].forEach(key => {
+    const color = String(p[key] || '#e7e7e9');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'swatch';
+    b.style.backgroundColor = color;
+    b.title = key + ' · ' + color + '（点击复制）';
+    b.setAttribute('aria-label', '复制 ' + key + ' 色值 ' + color);
+    b.addEventListener('click', () => copy(color));
+    $('palette').appendChild(b);
+  });
+}
+async function loadStyles() {
+  try {
+    const response = await fetch('/api/styles');
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || '风格加载失败');
+    if (!Array.isArray(data.styles) || !data.styles.length) throw new Error('暂无可用风格');
+    state.styles = data.styles;
+    $('styleSelect').replaceChildren();
+    state.styles.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s.id;
+      opt.textContent = s.name + (s.category ? ' · ' + s.category : '');
+      $('styleSelect').appendChild(opt);
+    });
+    const urlStyle = new URLSearchParams(window.location.search).get('style');
+    const preferred = [urlStyle, 'zen-beverage-minimal', 'obsidian-sidebar-popover'].find(id => id && state.styles.some(s => s.id === id));
+    if (preferred) $('styleSelect').value = preferred;
+    showStyle();
+  } catch (e) {
+    $('styleSelect').replaceChildren();
+    const o = document.createElement('option');
+    o.value = '';
+    o.textContent = '风格加载失败';
+    $('styleSelect').appendChild(o);
+    $('styleSummary').textContent = '请确认本地服务已启动，然后刷新页面。';
+    toast('风格加载失败：' + e.message);
+  }
+}
+function setMode(mode) {
+  state.mode = mode;
+  ['describe', 'reskin'].forEach(m => {
+    const active = m === mode;
+    $(m + 'Tab').classList.toggle('active', active);
+    $(m + 'Tab').setAttribute('aria-selected', String(active));
+    $(m + 'Panel').hidden = !active;
+  });
+}
+function day() {
+  const d = new Date();
+  return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+}
+const quotaKey = 'vibedeck-studio-quota';
+function count() {
+  try {
+    const q = JSON.parse(localStorage.getItem(quotaKey) || 'null');
+    return q && q.day === day() ? Math.max(0, Number(q.count) || 0) : 0;
+  } catch (e) {
+    return 0;
+  }
+}
+function saveCount(n) {
+  try { localStorage.setItem(quotaKey, JSON.stringify({ day: day(), count: n })); }
+  catch (e) { toast('无法保存体验次数，请检查浏览器存储权限'); }
+}
+function quota() {
+  $('quotaText').textContent = '今日免费剩余 ' + Math.max(0, 2 - count()) + '/2 次';
+}
+function setBusy(b) {
+  state.busy = b;
+  $('generate').disabled = b;
+  $('generate').textContent = b ? '正在生成，请稍候…' : '生成我的 HTML 预览　↗';
+  $('refineButton').disabled = b || !$('member').checked || state.current < 0;
+  $('loading').hidden = !b;
+  clearInterval(progressTimer);
+  if (b) {
+    let i = 0;
+    const steps = ['注入风格令牌与禁令', '编排原创页面骨架', '渲染沙箱实时预览…'];
+    $('loadingText').textContent = steps[0];
+    progressTimer = setInterval(() => {
+      $('loadingText').textContent = steps[(++i) % steps.length];
+    }, 2200);
+  }
+}
+function renderVersions() {
+  const box = $('versions');
+  box.replaceChildren();
+  const label = document.createElement('span');
+  label.className = 'versions-label';
+  label.textContent = '版本历史';
+  box.appendChild(label);
+  state.versions.forEach((v, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'version' + (i === state.current ? ' active' : '');
+    b.textContent = 'V' + (i + 1);
+    b.addEventListener('click', () => selectVersion(i));
+    box.appendChild(b);
+  });
+  if (!state.versions.length) {
+    const hint = document.createElement('span');
+    hint.className = 'hint';
+    hint.textContent = '生成后将在这里记录版本';
+    box.appendChild(hint);
+  }
+}
+function selectVersion(i) {
+  state.current = i;
+  const v = state.versions[i];
+  $('previewFrame').srcdoc = v.html;
+  $('empty').hidden = true;
+  $('metadata').hidden = false;
+  $('metadata').textContent = v.provider + ' · 耗时 ' + v.duration + 's · V' + (i + 1);
+  if (!$('modal').hidden) $('modalFrame').srcdoc = v.html;
+  renderVersions();
+  $('refineButton').disabled = state.busy || !$('member').checked;
+}
+async function generate(refine) {
+  if (state.busy) return;
+  const style = currentStyle();
+  if (!style) { toast('请先选择可用的设计风格'); return; }
+  const goal = $('projectGoal').value.trim();
+  const input = (state.mode === 'describe' ? $('describeInput') : $('reskinInput')).value.trim();
+  const instruction = $('refineInput').value.trim();
+  if (refine && state.current < 0) { toast('请先生成一个预览版本'); return; }
+  if (refine && !instruction) { toast('请先输入希望修改的内容'); return; }
+  if (!refine && !input && !goal) { toast('请先填写项目定位或页面需求'); return; }
+  if (!refine && state.mode === 'reskin' && !input) { toast('请先粘贴已有页面内容'); return; }
+  if (!refine && count() >= 2) { toast('今日免费次数已用完，可点击重置次数继续体验'); return; }
+  const body = {
+    style_id: style.id,
+    mode: state.mode,
+    project_goal: goal,
+    user_input: input,
+    preserve_copy: $('preserveCopy').checked,
+    provider: document.querySelector('input[name="provider"]:checked').value,
+    previous_html: refine ? state.versions[state.current].html : '',
+    refine_instruction: refine ? instruction : ''
+  };
+  setBusy(true);
+  try {
+    const response = await fetch('/api/studio/generate-html', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const data = await response.json();
+    if (!response.ok || data.error) throw new Error(data.error || '生成失败');
+    if (typeof data.html !== 'string' || !data.html.trim()) throw new Error('服务未返回有效 HTML');
+    if (!refine) { state.versions = []; saveCount(count() + 1); quota(); }
+    const label = data.provider === 'minimax' ? 'MiniMax-M4' : data.provider === 'deepseek' ? 'DeepSeek-Chat' : (data.model || data.provider || '生成引擎');
+    const duration = Number(data.duration_sec);
+    state.versions.push({ html: data.html, provider: label, duration: Number.isFinite(duration) ? duration.toFixed(1) : '--' });
+    selectVersion(state.versions.length - 1);
+    if (refine) $('refineInput').value = '';
+    toast('预览生成完成 · V' + state.versions.length);
+  } catch (e) {
+    toast('生成失败：' + e.message);
+  } finally {
+    setBusy(false);
+  }
+}
+function download(name, content, type) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast('已开始下载 ' + name);
+}
+function valueText(v) {
+  if (v == null) return '未提供';
+  if (typeof v === 'string') return v;
+  if (Array.isArray(v)) return v.map(x => '- ' + valueText(x)).join('\n');
+  if (typeof v === 'object') return Object.entries(v).map(([k, val]) => '- **' + k + '**：' + valueText(val)).join('\n');
+  return String(v);
+}
+$('styleSelect').addEventListener('change', showStyle);
+$('describeTab').addEventListener('click', () => setMode('describe'));
+$('reskinTab').addEventListener('click', () => setMode('reskin'));
+document.querySelectorAll('[data-example]').forEach(b => b.addEventListener('click', () => {
+  const ex = examples[b.dataset.example];
+  $('projectGoal').value = ex[0];
+  $('describeInput').value = ex[1];
+  toast('已填入示例需求');
+}));
+$('copyPrompt').addEventListener('click', () => copy(extraction));
+$('generate').addEventListener('click', () => generate(false));
+$('resetQuota').addEventListener('click', () => { saveCount(0); quota(); toast('体验次数已重置'); });
+$('member').addEventListener('change', () => {
+  $('lock').hidden = $('member').checked;
+  $('refineInput').disabled = !$('member').checked;
+  $('refineButton').disabled = !$('member').checked || state.current < 0 || state.busy;
+});
+$('refineButton').addEventListener('click', () => generate(true));
+document.querySelectorAll('[data-width]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-width]').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  $('frameShell').style.width = b.dataset.width;
+}));
+function html() { return state.current < 0 ? '' : state.versions[state.current].html; }
+$('fullscreen').addEventListener('click', () => {
+  if (!html()) { toast('请先生成 HTML 预览'); return; }
+  $('modalFrame').srcdoc = html();
+  $('modal').hidden = false;
+  $('closeModal').focus();
+});
+function closeModal() { $('modal').hidden = true; $('modalFrame').srcdoc = ''; $('fullscreen').focus(); }
+$('closeModal').addEventListener('click', closeModal);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden) closeModal(); });
+$('copyHtml').addEventListener('click', () => html() ? copy(html()) : toast('请先生成 HTML 预览'));
+$('downloadHtml').addEventListener('click', () => html() ? download('vibedeck-preview.html', html(), 'text/html;charset=utf-8') : toast('请先生成 HTML 预览'));
+$('downloadDesign').addEventListener('click', () => {
+  const s = currentStyle();
+  if (!s) { toast('请先选择可用的设计风格'); return; }
+  const md = '# DESIGN.md\n\n## 项目目标\n\n' + ($('projectGoal').value.trim() || '按用户提供的页面需求创作') +
+    '\n\n## 设计风格\n\n- 名称：' + (s.name || '') + '\n- 分类：' + (s.category || '') + '\n- 简介：' + (s.summary || '') +
+    '\n\n## 色彩令牌\n\n' + valueText(s.palette) +
+    '\n\n## 字体与排版\n\n' + valueText(s.typography) +
+    '\n\n## 反 AI 味禁令\n\n' + valueText(s.anti_ai_rules) +
+    '\n\n## 设计规范提示\n\n' + valueText(s.design_spec_prompt) +
+    '\n\n## 项目内容需求\n\n' + ((state.mode === 'describe' ? $('describeInput') : $('reskinInput')).value.trim() || '未填写') + '\n';
+  const safeId = String(s.id || 'style').replace(/[^a-zA-Z0-9_-]/g, '') || 'style';
+  download('design-' + safeId + '.md', md, 'text/markdown;charset=utf-8');
+});
+quota();
+loadStyles();
+})();
+</script>
+</body>
+</html>

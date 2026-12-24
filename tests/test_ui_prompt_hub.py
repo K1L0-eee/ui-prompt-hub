@@ -338,6 +338,81 @@ class IngestTests(unittest.TestCase):
                 thread.join()
 
 
+class StudioTests(unittest.TestCase):
+    def test_studio_page_and_generate_endpoint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            data = tmp_path / "styles.json"
+            web = tmp_path / "web"
+            web.mkdir()
+            (web / "studio.html").write_text("<!doctype html><html><body>Studio</body></html>", encoding="utf-8")
+            style = {
+                "id": "demo-studio",
+                "name": "Demo Studio Style",
+                "category": "example",
+                "vibes": ["minimal"],
+                "color_group": "ink",
+                "frameworks": ["html"],
+                "summary": "Clean test style",
+                "layout_archetype": "swiss",
+                "palette": {"bg": "#f8f7f9", "surface": "#ffffff", "text": "#111111", "muted": "#666666", "accent": "#ea4c89", "border": "#e7e7e9"},
+                "typography": {"heading": "Sans", "body": "Sans", "scale": "1.2"},
+                "anti_ai_rules": ["No neon"],
+                "design_spec_prompt": "Clean swiss layout",
+                "preview_mockup": {"brand": "Demo"},
+                "references": [],
+            }
+            data.write_text(json.dumps({"version": 1, "styles": [style]}, ensure_ascii=False), encoding="utf-8")
+            server = create_server("127.0.0.1", 0, data, web)
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                conn = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=3)
+                conn.request("GET", "/studio")
+                res = conn.getresponse()
+                body = res.read().decode("utf-8")
+                conn.close()
+                self.assertEqual(res.status, 200)
+                self.assertIn("Studio", body)
+
+                def post_studio(payload):
+                    c = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=3)
+                    c.request("POST", "/api/studio/generate-html", json.dumps(payload), {"Content-Type": "application/json"})
+                    r = c.getresponse()
+                    out = r.status, json.loads(r.read())
+                    c.close()
+                    return out
+
+                # 404 unknown style
+                st, _ = post_studio({"style_id": "missing", "project_goal": "Demo"})
+                self.assertEqual(st, 404)
+
+                # 400 empty input
+                st, _ = post_studio({"style_id": style["id"]})
+                self.assertEqual(st, 400)
+
+                # 400 banned term
+                st, err = post_studio({"style_id": style["id"], "project_goal": "1:1复刻网站"})
+                self.assertEqual(st, 400)
+                self.assertIn("banned term", err["error"])
+
+                # 400 invalid provider
+                st, _ = post_studio({"style_id": style["id"], "project_goal": "Coffee", "provider": "unknown"})
+                self.assertEqual(st, 400)
+
+                # 200 mocked generation
+                mocked = {"html": "<!doctype html><html><body>OK</body></html>", "provider": "deepseek", "model": "deepseek-chat", "duration_sec": 1.2, "usage": {}}
+                with patch("server.generate_studio_html", return_value=mocked):
+                    st, out = post_studio({"style_id": style["id"], "project_goal": "Coffee shop", "provider": "deepseek"})
+                self.assertEqual(st, 200)
+                self.assertEqual(out["provider"], "deepseek")
+                self.assertIn("OK", out["html"])
+            finally:
+                server.shutdown()
+                server.server_close()
+                thread.join()
+
+
 if __name__ == "__main__":
     unittest.main()
 

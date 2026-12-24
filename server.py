@@ -5,6 +5,8 @@ import os
 import tempfile
 import re
 import threading
+import time
+from collections import defaultdict, deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
@@ -13,6 +15,7 @@ from compliance.validator import load_guardrails
 from prompt_engine import generate_prompt
 from ingest_site import ingest_url
 from starter_html import render_starter_html
+from studio_engine import generate_studio_html
 
 ROOT = Path(__file__).resolve().parent
 MAX_BODY = 1024 * 1024
@@ -33,6 +36,9 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, 
     feedback_lock = threading.Lock()
     engagement_path = Path(engagement_file) if engagement_file is not None else ROOT / "data" / "engagement.json"
     engagement_lock = threading.Lock()
+    studio_rate_lock = threading.Lock()
+    studio_hits = defaultdict(deque)
+    STUDIO_LIMIT_PER_HOUR = 20
 
     def read_engagement():
         try:
@@ -104,6 +110,7 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, 
             parts = urlsplit(self.path)
             path = unquote(parts.path)
             static = {"/": ("index.html", "text/html"),
+                      "/studio": ("studio.html", "text/html"),
                       "/styles.css": ("styles.css", "text/css"),
                       "/app.js": ("app.js", "text/javascript")}
             if path in static:
@@ -270,13 +277,55 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, 
                 except (OSError, ValueError):
                     return self.error_json(500, "Engagement database unavailable")
                 return self.json_response(200, {"id": style_id, field: count})
-            if path not in ("/api/generate-prompt", "/api/feedback", "/api/ingest"):
+            if path not in ("/api/generate-prompt", "/api/feedback", "/api/ingest", "/api/studio/generate-html"):
                 return self.error_json(404, "Not found")
             try:
                 body = self.read_body()
             except ValueError as exc:
                 self.close_connection = True
                 return self.error_json(400, str(exc))
+            if path == "/api/studio/generate-html":
+                client_ip = self.client_address[0] if self.client_address else "unknown"
+                now = time.monotonic()
+                with studio_rate_lock:
+                    bucket = studio_hits[client_ip]
+                    while bucket and now - bucket[0] > 3600:
+                        bucket.popleft()
+                    if len(bucket) >= STUDIO_LIMIT_PER_HOUR:
+                        return self.error_json(429, "Rate limit exceeded (max 20 studio generations per hour)")
+                    bucket.append(now)
+                style_id = body.get("style_id")
+                if not isinstance(style_id, str) or not style_id:
+                    return self.error_json(400, "style_id is required")
+                try:
+                    styles = self.read_styles()
+                except (OSError, ValueError):
+                    return self.error_json(500, "Style database unavailable")
+                style = next((s for s in styles if isinstance(s, dict) and s.get("id") == style_id), None)
+                if style is None:
+                    return self.error_json(404, "Style not found")
+                project_goal = str(body.get("project_goal") or "").strip()
+                user_input = str(body.get("user_input") or "").strip()
+                previous_html = str(body.get("previous_html") or "").strip()
+                refine_instruction = str(body.get("refine_instruction") or "").strip()
+                if not (previous_html and refine_instruction) and not project_goal and not user_input:
+                    return self.error_json(400, "请先填写项目定位或口述/粘贴页面内容")
+                try:
+                    result = generate_studio_html(
+                        style=style,
+                        mode=str(body.get("mode") or "describe").strip(),
+                        project_goal=project_goal,
+                        user_input=user_input,
+                        preserve_copy=bool(body.get("preserve_copy", True)),
+                        provider=str(body.get("provider") or "deepseek").strip(),
+                        previous_html=previous_html,
+                        refine_instruction=refine_instruction,
+                    )
+                except ValueError as exc:
+                    return self.error_json(400, str(exc))
+                except RuntimeError as exc:
+                    return self.error_json(502, str(exc))
+                return self.json_response(200, result)
             if path == "/api/ingest":
                 try:
                     style, existed = ingest_url(body.get("url"), data_path, body.get("use_ai", False))

@@ -759,6 +759,8 @@
     $('#detailArch').textContent = `${arch[0]} · ${arch[1]}`;
     $('#detailFw').textContent = formatFrameworks(style.frameworks);
     $('#detailTitle').textContent = str(style.name) || '未命名风格';
+    const studioBtn = $('#openStudioBtn');
+    if (studioBtn) studioBtn.href = `/studio?style=${encodeURIComponent(str(style.id))}`;
     syncFavoriteButton($('#detailFavorite'), style);
 
     const shotBlock = $('#detailShotBlock');
@@ -1203,6 +1205,9 @@
         label.textContent = data.policy_name.trim();
         label.title = data.policy_name.trim();
       }
+      if (data && typeof data.mandatory_prompt_footer === 'string') {
+        state.complianceFooter = data.mandatory_prompt_footer.trim();
+      }
     } catch (err) {
       disclaimer.textContent = '合规声明暂时无法加载，请确认服务正常运行后刷新页面。';
     }
@@ -1276,6 +1281,98 @@
     });
     if (state.compare.length === 1) columns.append(el('div', 'compare-placeholder', '再选择一套风格，即可并排比较'));
     showDialog($('#compareDialog'));
+  }
+
+  function buildCssVariables(style) {
+    const p = (style && style.palette) || {};
+    const lines = [`:root {`, `  /* ${str(style.name) || str(style.id)} */`];
+    PALETTE_KEYS.forEach((key) => {
+      lines.push(`  --color-${key}: ${safeHex(p[key], PALETTE_FALLBACK[key])};`);
+    });
+    lines.push(`}`);
+    return lines.join('\n');
+  }
+
+  function buildTailwindConfig(style) {
+    const p = (style && style.palette) || {};
+    const typo = (style && style.typography) || {};
+    return [
+      `// ${str(style.name) || str(style.id)} — tailwind.config.js theme.extend`,
+      `theme: {`,
+      `  extend: {`,
+      `    colors: {`,
+      `      bg: '${safeHex(p.bg, PALETTE_FALLBACK.bg)}',`,
+      `      surface: '${safeHex(p.surface, PALETTE_FALLBACK.surface)}',`,
+      `      text: '${safeHex(p.text, PALETTE_FALLBACK.text)}',`,
+      `      muted: '${safeHex(p.muted, PALETTE_FALLBACK.muted)}',`,
+      `      accent: '${safeHex(p.accent, PALETTE_FALLBACK.accent)}',`,
+      `      border: '${safeHex(p.border, PALETTE_FALLBACK.border)}',`,
+      `    },`,
+      `    fontFamily: {`,
+      `      display: ['system-ui', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'], // ${str(typo.heading) || '标题字体'}`,
+      `      body: ['system-ui', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'], // ${str(typo.body) || '正文字体'}`,
+      `    },`,
+      `  },`,
+      `}`,
+    ].join('\n');
+  }
+
+  function buildDesignMarkdown(style, goal) {
+    const p = (style && style.palette) || {};
+    const typo = (style && style.typography) || {};
+    const rules = safeArray(style && style.anti_ai_rules).filter((r) => str(r).trim());
+    const table = PALETTE_KEYS.map((key) => {
+      const hex = safeHex(p[key], PALETTE_FALLBACK[key]);
+      return `| \`--color-${key}\` | ${PALETTE_LABELS[key]} | \`${hex}\` |`;
+    }).join('\n');
+    const footer = state.complianceFooter || '仅借鉴通用设计语言与排版层级，所有文案、图标与图形必须围绕用户自身业务原创生成。';
+    return [
+      `# DESIGN.md — ${str(style.name) || str(style.id)}`,
+      ``,
+      `> 项目目标：${str(goal).trim() || str(style.summary) || '按当前风格构建原创界面'}`,
+      ``,
+      `## 1. 色彩令牌（Design Tokens）`,
+      ``,
+      `| CSS 变量 | 语义角色 | 色值 |`,
+      `| :--- | :--- | :--- |`,
+      table,
+      ``,
+      `\`\`\`css`,
+      buildCssVariables(style),
+      `\`\`\``,
+      ``,
+      `## 2. 排版层级（Typography）`,
+      ``,
+      `- **标题字体**：${str(typo.heading) || '—'}`,
+      `- **正文字体**：${str(typo.body) || '—'}`,
+      `- **层级比例**：${str(typo.scale) || '—'}`,
+      ``,
+      `## 3. 版式与动效规范（Layout & Motion）`,
+      ``,
+      str(style.design_spec_prompt) || str(style.summary) || '—',
+      ``,
+      `## 4. 反 AI 味禁令（Anti-Slop Rules）`,
+      ``,
+      ...(rules.length ? rules.map((r) => `- ${str(r)}`) : ['- 保持克制，避免套用通用模板化视觉。']),
+      ``,
+      `## 5. 原创合规红线`,
+      ``,
+      footer,
+      ``,
+    ].join('\n');
+  }
+
+  function downloadTextFile(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast(`已下载 ${filename}`);
   }
 
   function starterUrl(download) {
@@ -1373,6 +1470,7 @@
     $$('#viewMenu [data-view]').forEach((button) => button.addEventListener('click', () => setView(button.dataset.view)));
     $$('#exploreMenu [data-explore]').forEach((button) => button.addEventListener('click', () => {
       const action = button.dataset.explore; closeMenus();
+      if (action === 'studio') { window.location.assign('/studio'); return; }
       if (action === 'all') { clearAllFilters(); setView('popular'); }
       if (action === 'shots') setView('shots');
       if (action === 'color') { state.drawerOpen = true; syncFilterUI(); $('#filterColor').scrollIntoView({block:'nearest'}); }
@@ -1481,6 +1579,28 @@
     $('#startCompare').addEventListener('click', openCompare);
     $('#downloadStarter').addEventListener('click', () => { if (state.detail) window.location.assign(starterUrl(true)); });
     $('#copyStarter').addEventListener('click', copyStarter);
+    $('#copyCssVars').addEventListener('click', async () => {
+      if (!state.detail) return;
+      const ok = await copyText(buildCssVariables(state.detail));
+      toast(ok ? 'CSS 变量已复制' : '复制失败，请手动复制');
+    });
+    $('#copyTailwindCfg').addEventListener('click', async () => {
+      if (!state.detail) return;
+      const ok = await copyText(buildTailwindConfig(state.detail));
+      toast(ok ? 'Tailwind 配置已复制' : '复制失败，请手动复制');
+    });
+    $('#copyDesignMd').addEventListener('click', async () => {
+      if (!state.detail) return;
+      const md = buildDesignMarkdown(state.detail, $('#genGoal').value.trim());
+      const ok = await copyText(md);
+      toast(ok ? 'DESIGN.md 已复制到剪贴板' : '复制失败，请手动复制');
+    });
+    $('#downloadDesignMd').addEventListener('click', () => {
+      if (!state.detail) return;
+      const md = buildDesignMarkdown(state.detail, $('#genGoal').value.trim());
+      const safeId = str(state.detail.id).replace(/[^a-zA-Z0-9_-]/g, '') || 'style';
+      downloadTextFile(`design-${safeId}.md`, md, 'text/markdown;charset=utf-8');
+    });
     $('#openFeedbackFooter').addEventListener('click', openFeedback);
 
     // Dialogs: backdrop click + explicit close buttons

@@ -2015,3 +2015,73 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .sb-popover, .sb-pop-row, .sb-dot { animation: none; }
 }
+
+/* Studio navigation link & Feature 2 token export buttons */
+.header-inner {
+  grid-template-columns: auto minmax(160px, 440px) auto auto 1fr;
+  grid-template-areas: "brand search explore studio actions";
+}
+.studio-nav-link {
+  grid-area: studio;
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #fff0f6;
+  color: #c62f6c;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.studio-nav-link:hover {
+  background: #ea4c89;
+  color: #ffffff;
+}
+#openStudioBtn {
+  margin-left: auto;
+  flex: none;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.spec-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.spec-title-row .spec-title {
+  margin: 0;
+}
+.spec-title-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.btn-chip {
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.btn-chip:hover {
+  border-color: #eea0bf;
+  color: #c62f6c;
+  background: #fff5f9;
+}
+@media (max-width: 900px) {
+  .header-inner {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "brand studio actions" "search search search";
+  }
+  .header-inner > .menu-wrap { display: none; }
+}

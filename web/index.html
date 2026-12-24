@@ -36,7 +36,8 @@
         <button type="button" id="clearSearch" class="search-clear" aria-label="清空搜索" hidden>✕</button>
       </div>
 
-      <div class="menu-wrap"><button type="button" class="nav-menu-button" id="exploreToggle" aria-expanded="false">探索发现 ▾</button><div class="dropdown" id="exploreMenu" hidden><button type="button" data-explore="all">全部风格</button><button type="button" data-explore="shots">官网实拍</button><button type="button" data-explore="color">按主色挑选</button><button type="button" data-explore="backlog">待发布储备库</button><button type="button" data-explore="ingest">收录新网站</button></div></div>
+      <div class="menu-wrap"><button type="button" class="nav-menu-button" id="exploreToggle" aria-expanded="false">探索发现 ▾</button><div class="dropdown" id="exploreMenu" hidden><button type="button" data-explore="studio">AI 设计工作台</button><button type="button" data-explore="all">全部风格</button><button type="button" data-explore="shots">官网实拍</button><button type="button" data-explore="color">按主色挑选</button><button type="button" data-explore="backlog">待发布储备库</button><button type="button" data-explore="ingest">收录新网站</button></div></div>
+      <a class="nav-menu-button studio-nav-link" href="/studio">AI 工作台</a>
       <div class="header-actions">
         <button class="btn btn-outline btn-pill" type="button" id="openBacklog" hidden>储备库</button>
         <button class="btn btn-primary btn-pill" type="button" id="openIngest">
@@ -131,7 +132,7 @@
             <span id="detailArch"></span><span aria-hidden="true">·</span>
             <span id="detailFw"></span>
           </p>
-          <div class="detail-title-row"><h2 id="detailTitle"></h2><button type="button" class="favorite-btn detail-favorite" id="detailFavorite" aria-label="收藏风格" aria-pressed="false">♡</button></div>
+          <div class="detail-title-row"><h2 id="detailTitle"></h2><a class="btn btn-primary btn-pill btn-sm" id="openStudioBtn" href="/studio">在 AI 工作台生成网页 ↗</a><button type="button" class="favorite-btn detail-favorite" id="detailFavorite" aria-label="收藏风格" aria-pressed="false">♡</button></div>
         </div>
         <button class="icon-btn" type="button" data-close-dialog aria-label="关闭详情弹窗">✕</button>
       </header>
@@ -155,7 +156,13 @@
           <p class="detail-summary" id="detailSummary"></p>
 
           <section class="spec-block">
-            <h3 class="spec-title"><span>调色板</span><span class="mono">PALETTE · 点击色卡复制 HEX</span></h3>
+            <div class="spec-title-row">
+              <h3 class="spec-title"><span>调色板</span><span class="mono">PALETTE · 点击色卡复制 HEX</span></h3>
+              <div class="spec-title-actions">
+                <button type="button" class="btn-chip" id="copyCssVars">复制 CSS 变量</button>
+                <button type="button" class="btn-chip" id="copyTailwindCfg">复制 Tailwind 配置</button>
+              </div>
+            </div>
             <div class="pal-grid" id="detailPalette"></div>
           </section>
 
@@ -248,7 +255,7 @@
                 <span id="genSubmitText">生成专属提示词</span>
               </button>
             </form>
-            <div class="starter-actions"><a class="btn btn-outline" id="previewStarter" target="_blank" rel="noopener noreferrer">新窗口实时预览 ↗</a><button type="button" class="btn btn-outline" id="downloadStarter">下载 HTML 骨架</button><button type="button" class="btn btn-outline" id="copyStarter">复制 HTML 骨架</button></div>
+            <div class="starter-actions"><a class="btn btn-outline" id="previewStarter" target="_blank" rel="noopener noreferrer">新窗口实时预览 ↗</a><button type="button" class="btn btn-outline" id="downloadStarter">下载 HTML 骨架</button><button type="button" class="btn btn-outline" id="copyStarter">复制 HTML 骨架</button><button type="button" class="btn btn-outline" id="downloadDesignMd">下载 DESIGN.md</button><button type="button" class="btn btn-outline" id="copyDesignMd">复制 DESIGN.md</button></div>
 
             <div class="gen-empty" id="genEmpty">
               <span class="mono">OUTPUT</span>
