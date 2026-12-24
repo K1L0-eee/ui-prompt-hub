@@ -36,20 +36,24 @@
         <button type="button" id="clearSearch" class="search-clear" aria-label="清空搜索" hidden>✕</button>
       </div>
 
+      <div class="menu-wrap"><button type="button" class="nav-menu-button" id="exploreToggle" aria-expanded="false">探索发现 ▾</button><div class="dropdown" id="exploreMenu" hidden><button type="button" data-explore="all">全部风格</button><button type="button" data-explore="shots">官网实拍</button><button type="button" data-explore="color">按主色挑选</button><button type="button" data-explore="backlog">待发布储备库</button><button type="button" data-explore="ingest">收录新网站</button></div></div>
       <div class="header-actions">
-        <button class="btn btn-outline btn-pill" type="button" id="openBacklog">储备库</button>
+        <button class="btn btn-outline btn-pill" type="button" id="openBacklog" hidden>储备库</button>
         <button class="btn btn-primary btn-pill" type="button" id="openIngest">
-          <span class="btn-plus" aria-hidden="true">+</span>收录网站
+          <span class="btn-plus" aria-hidden="true">+</span>收录
         </button>
+        <button type="button" class="login-link" id="loginButton">登录</button><button type="button" class="btn btn-primary btn-pill" id="registerButton">注册</button>
+        <div class="menu-wrap" id="profileWrap" hidden><button type="button" class="profile-avatar" id="profileToggle" aria-label="个人菜单" aria-expanded="false"></button><div class="dropdown profile-menu" id="profileMenu" hidden><div class="profile-heading"><strong id="profileName"></strong><span id="profileRole"></span></div><button type="button" id="profileFavorites"></button><button type="button" id="profileLikes"></button><button type="button" id="profileBacklog">储备库</button><button type="button" id="logoutButton">退出登录</button></div></div>
       </div>
     </div>
   </header>
 
   <div class="subnav">
     <div class="wrap subnav-inner">
+      <div class="menu-wrap view-wrap"><button type="button" class="view-toggle" id="viewToggle" aria-expanded="false"><span id="viewLabel">热门精选</span> ▾</button><div class="dropdown" id="viewMenu" hidden><button type="button" data-view="popular">热门精选</button><button type="button" data-view="latest">最新收录</button><button type="button" data-view="favorites">我的关注 · 收藏</button><button type="button" data-view="shots">官网实拍</button></div></div>
       <nav class="cat-tabs" id="categoryTabs" aria-label="风格分类"></nav>
-      <button type="button" class="favorite-filter" id="shotFilter" aria-pressed="false">仅看实拍</button>
-      <button type="button" class="favorite-filter" id="favoriteFilter" aria-pressed="false">仅看收藏 (0)</button>
+
+
       <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filterDrawer">
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M3 5h14M5.5 10h9M8 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
@@ -117,6 +121,7 @@
     </div>
   </footer>
 
+  <dialog id="authDialog" class="modal auth-dialog" aria-labelledby="authTitle"><div class="modal-shell auth-shell"><header class="modal-head"><div><p class="eyebrow">YOUR CREATOR PROFILE</p><h2 id="authTitle">本地创作者名片 / 登录</h2></div><button class="icon-btn" type="button" data-close-dialog aria-label="关闭">✕</button></header><p class="modal-lead">创建你的创作者名片，收藏喜欢的灵感。</p><form id="authForm"><div class="field"><label class="field-label" for="authName">昵称</label><input class="input" id="authName" maxlength="30" required placeholder="怎么称呼你？"></div><div class="field"><label class="field-label" for="authRole">你的身份</label><select class="input" id="authRole"><option>前端开发</option><option>独立开发者</option><option>UI 设计师</option><option>产品经理</option></select></div><button class="btn btn-primary btn-block" type="submit">保存并进入</button></form></div></dialog>
   <dialog id="detailDialog" class="modal modal-detail" aria-labelledby="detailTitle">
     <div class="modal-shell detail-shell">
       <header class="detail-head">

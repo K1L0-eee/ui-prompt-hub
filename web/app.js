@@ -45,6 +45,10 @@
 
   const FAV_KEY = 'ui_prompt_hub_favs_v1';
   try { const saved = JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); state.favorites = new Set(safeArray(saved).map(strValue => String(strValue))); } catch (err) { state.favorites = new Set(); }
+  const USER_KEY = 'vibedeck_user_v1', LIKES_KEY = 'vibedeck_likes_v1';
+  try { state.user = JSON.parse(localStorage.getItem(USER_KEY) || 'null'); } catch (_) { state.user = null; }
+  try { state.likes = new Set(safeArray(JSON.parse(localStorage.getItem(LIKES_KEY) || '[]')).map(String)); } catch (_) { state.likes = new Set(); }
+  state.view = 'popular';
   state.favoritesOnly = false;
   state.shotOnly = false;
   state.compare = [];
@@ -266,15 +270,7 @@
 
   function syncFilterUI() {
     const searchInput = $('#searchInput');
-    const shotFilter = $('#shotFilter');
-    if (shotFilter) {
-      shotFilter.setAttribute('aria-pressed', String(state.shotOnly));
-      shotFilter.classList.toggle('is-active', state.shotOnly);
-    }
-    const favFilter = $('#favoriteFilter');
-    favFilter.textContent = `仅看收藏 (${state.favorites.size})`;
-    favFilter.setAttribute('aria-pressed', String(state.favoritesOnly));
-    favFilter.classList.toggle('is-active', state.favoritesOnly);
+    syncProfile();
     $('#clearFilters').hidden = !hasActiveFilters();
     $('#clearSearch').hidden = !searchInput.value;
 
@@ -418,7 +414,7 @@
   }
 
   function clearAllFilters() {
-    state.q = ''; state.category = ''; state.vibe = ''; state.framework = ''; state.color = ''; state.favoritesOnly = false;
+    state.q = ''; state.category = ''; state.vibe = ''; state.framework = ''; state.color = ''; state.favoritesOnly = false; state.shotOnly = false; state.view = 'popular'; $('#viewLabel').textContent = '热门精选';
     $('#searchInput').value = '';
     applyFilters();
   }
@@ -467,8 +463,9 @@
     if (state.vibe) params.set('vibe', state.vibe);
     if (state.framework) params.set('framework', state.framework);
     if (state.color) params.set('color', state.color);
+    params.set('sort', state.view === 'latest' ? 'latest' : 'popular');
     const qs = params.toString();
-    const isInitial = !qs && !state.catalog.length;
+    const isInitial = !state.catalog.length && !state.q && !state.category && !state.vibe && !state.framework && !state.color;
 
     if (isInitial) {
       renderSkeletons();
@@ -535,6 +532,7 @@
     const box = $('#stateBox');
     grid.replaceChildren();
     let styles = state.favoritesOnly ? state.styles.filter((style) => state.favorites.has(str(style.id))) : state.styles;
+    if (state.view === 'likes') styles = styles.filter((style) => state.likes.has(str(style.id)));
     if (state.shotOnly) {
       styles = styles.filter((style) => Boolean(safeScreenshotUrl(style)));
     }
@@ -637,7 +635,7 @@
     dots.setAttribute('role', 'img');
     const palette = style.palette || {};
     const names = [];
-    ['bg', 'surface', 'text', 'accent'].forEach((key) => {
+    ['bg', 'surface', 'accent'].forEach((key) => {
       const hex = safeHex(palette[key], PALETTE_FALLBACK[key]);
       const dot = el('span', 'pal-dot');
       dot.style.background = hex;
@@ -646,7 +644,14 @@
     });
     dots.setAttribute('aria-label', `配色：${names.join('，')}`);
     left.append(dots, el('span', 'card-name', str(style.name) || '未命名风格'));
-    const right = el('span', 'card-cat', str(style.category) || archOf(style.layout_archetype)[0]);
+    if (shotUrl) left.append(el('span', 'shot-badge', '实拍'));
+    const right = el('span', 'card-stats');
+    const like = el('button', 'like-button', `♥ ${Number(style.likes) || 0}`);
+    like.type = 'button'; like.classList.toggle('is-active', state.likes.has(str(style.id)));
+    like.setAttribute('aria-pressed', String(state.likes.has(str(style.id))));
+    like.setAttribute('aria-label', `${state.likes.has(str(style.id)) ? '取消点赞' : '点赞'} ${str(style.name)}`);
+    like.addEventListener('click', (event) => { event.stopPropagation(); toggleLike(style, like); });
+    right.append(like, el('span', 'view-count', `◉ ${Number(style.views) || 0}`));
     info.append(left, right);
 
     card.append(preview, info);
@@ -661,6 +666,7 @@
   function openDetail(style, opts = {}) {
     if (!style) return;
     state.detail = style;
+    recordView(style);
     const dlg = $('#detailDialog');
 
     $('#detailCat').textContent = str(style.category);
@@ -1243,6 +1249,61 @@
     });
   }
 
+
+  function syncProfile() {
+    const user = state.user && typeof state.user.name === 'string' && state.user.name.trim() ? state.user : null;
+    $('#loginButton').hidden = Boolean(user); $('#registerButton').hidden = Boolean(user); $('#profileWrap').hidden = !user;
+    if (!user) return;
+    $('#profileName').textContent = user.name; $('#profileRole').textContent = str(user.role);
+    $('#profileToggle').textContent = Array.from(user.name.trim())[0].toUpperCase();
+    $('#profileFavorites').textContent = `我的收藏 (${state.favorites.size})`;
+    $('#profileLikes').textContent = `我的点赞 (${state.likes.size})`;
+  }
+  function setView(view) {
+    state.view = view; state.favoritesOnly = view === 'favorites'; state.shotOnly = view === 'shots';
+    $('#viewLabel').textContent = ({popular:'热门精选', latest:'最新收录', favorites:'我的关注 · 收藏', shots:'官网实拍'})[view];
+    closeMenus(); applyFilters();
+  }
+  function closeMenus() {
+    [['exploreMenu','exploreToggle'],['viewMenu','viewToggle'],['profileMenu','profileToggle']].forEach(([menu, button]) => { $(`#${menu}`).hidden = true; $(`#${button}`).setAttribute('aria-expanded', 'false'); });
+  }
+  function bindCommunity() {
+    [['exploreToggle','exploreMenu'],['viewToggle','viewMenu'],['profileToggle','profileMenu']].forEach(([button, menu]) => {
+      $(`#${button}`).addEventListener('click', (e) => { e.stopPropagation(); const opening = $(`#${menu}`).hidden; closeMenus(); $(`#${menu}`).hidden = !opening; $(`#${button}`).setAttribute('aria-expanded', String(opening)); });
+    });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.menu-wrap')) closeMenus(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenus(); });
+    $$('#viewMenu [data-view]').forEach((button) => button.addEventListener('click', () => setView(button.dataset.view)));
+    $$('#exploreMenu [data-explore]').forEach((button) => button.addEventListener('click', () => {
+      const action = button.dataset.explore; closeMenus();
+      if (action === 'all') { clearAllFilters(); setView('popular'); }
+      if (action === 'shots') setView('shots');
+      if (action === 'color') { state.drawerOpen = true; syncFilterUI(); $('#filterColor').scrollIntoView({block:'nearest'}); }
+      if (action === 'backlog') openBacklog(); if (action === 'ingest') openIngest();
+    }));
+    const auth = () => { $('#authName').value = state.user ? str(state.user.name) : ''; showDialog($('#authDialog')); setTimeout(() => $('#authName').focus(), 40); };
+    $('#loginButton').addEventListener('click', auth); $('#registerButton').addEventListener('click', auth);
+    $('#authForm').addEventListener('submit', (e) => { e.preventDefault(); const name = $('#authName').value.trim(); if (!name) { $('#authName').focus(); return; } state.user = {name, role: $('#authRole').value}; try { localStorage.setItem(USER_KEY, JSON.stringify(state.user)); } catch (_) { toast('名片无法保存到本地'); } syncProfile(); closeDialog($('#authDialog')); });
+    $('#profileFavorites').addEventListener('click', () => setView('favorites'));
+    $('#profileLikes').addEventListener('click', () => { closeMenus(); state.favoritesOnly = false; state.shotOnly = false; state.view = 'likes'; $('#viewLabel').textContent = '我的点赞'; renderGrid(); });
+    $('#profileBacklog').addEventListener('click', () => { closeMenus(); openBacklog(); });
+    $('#logoutButton').addEventListener('click', () => { state.user = null; try { localStorage.removeItem(USER_KEY); } catch (_) {} closeMenus(); syncProfile(); });
+  }
+  async function toggleLike(style, button) {
+    const id = str(style.id), liked = state.likes.has(id), delta = liked ? -1 : 1;
+    button.disabled = true;
+    try {
+      const result = await api(`/api/styles/${encodeURIComponent(id)}/like`, {method:'POST', body:JSON.stringify({delta})});
+      if (liked) state.likes.delete(id); else state.likes.add(id);
+      style.likes = Number.isFinite(Number(result && result.likes)) ? Number(result.likes) : Math.max(0, (Number(style.likes) || 0) + delta);
+      try { localStorage.setItem(LIKES_KEY, JSON.stringify([...state.likes])); } catch (_) { toast('点赞无法保存到本地'); }
+      syncProfile(); renderGrid();
+    } catch (_) { toast('点赞失败，请稍后重试'); button.disabled = false; }
+  }
+  async function recordView(style) {
+    try { const result = await api(`/api/styles/${encodeURIComponent(str(style.id))}/view`, {method:'POST'}); style.views = Number.isFinite(Number(result && result.views)) ? Number(result.views) : (Number(style.views) || 0) + 1; renderGrid(); } catch (_) { /* Views are intentionally silent. */ }
+  }
+
   /* ----------------------------------------------------------------- Events */
   function bindEvents() {
     const searchInput = $('#searchInput');
@@ -1304,11 +1365,12 @@
 
     $('#openIngest').addEventListener('click', () => openIngest());
     $('#openBacklog').addEventListener('click', openBacklog);
+    /* legacy filters are replaced by the view menu. */
     const shotBtn = $('#shotFilter');
     if (shotBtn) {
       shotBtn.addEventListener('click', () => { state.shotOnly = !state.shotOnly; syncFilterUI(); renderGrid(); });
     }
-    $('#favoriteFilter').addEventListener('click', () => { state.favoritesOnly = !state.favoritesOnly; syncFilterUI(); renderGrid(); });
+    bindCommunity();
     document.addEventListener('keydown', (e) => {
       if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
