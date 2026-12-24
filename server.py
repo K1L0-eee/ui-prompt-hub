@@ -125,6 +125,17 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None):
                 published = sum(isinstance(item, dict) and item.get("status") == "published" for item in items)
                 pending = sum(isinstance(item, dict) and item.get("status") == "pending" for item in items)
                 return self.json_response(200, {"items": items, "counts": {"total": len(items), "published": published, "pending": pending}})
+            if path == "/api/health":
+                try:
+                    styles = self.read_styles()
+                except (OSError, ValueError):
+                    return self.error_json(500, "Style database unavailable")
+                shots_count = sum(1 for s in styles if isinstance(s, dict) and s.get("screenshot"))
+                return self.json_response(200, {
+                    "status": "ok",
+                    "styles_count": len(styles),
+                    "screenshots_count": shots_count,
+                })
             if path == "/api/compliance":
                 policy = load_guardrails()
                 return self.json_response(200, {k: policy[k] for k in

@@ -46,6 +46,7 @@
   const FAV_KEY = 'ui_prompt_hub_favs_v1';
   try { const saved = JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); state.favorites = new Set(safeArray(saved).map(strValue => String(strValue))); } catch (err) { state.favorites = new Set(); }
   state.favoritesOnly = false;
+  state.shotOnly = false;
   state.compare = [];
   state.backlog = [];
   state.backlogFilter = 'pending';
@@ -265,6 +266,11 @@
 
   function syncFilterUI() {
     const searchInput = $('#searchInput');
+    const shotFilter = $('#shotFilter');
+    if (shotFilter) {
+      shotFilter.setAttribute('aria-pressed', String(state.shotOnly));
+      shotFilter.classList.toggle('is-active', state.shotOnly);
+    }
     const favFilter = $('#favoriteFilter');
     favFilter.textContent = `仅看收藏 (${state.favorites.size})`;
     favFilter.setAttribute('aria-pressed', String(state.favoritesOnly));
@@ -528,7 +534,10 @@
     const grid = $('#styleGrid');
     const box = $('#stateBox');
     grid.replaceChildren();
-    const styles = state.favoritesOnly ? state.styles.filter((style) => state.favorites.has(str(style.id))) : state.styles;
+    let styles = state.favoritesOnly ? state.styles.filter((style) => state.favorites.has(str(style.id))) : state.styles;
+    if (state.shotOnly) {
+      styles = styles.filter((style) => Boolean(safeScreenshotUrl(style)));
+    }
 
     if (!styles.length) {
       grid.hidden = true;
@@ -1295,7 +1304,19 @@
 
     $('#openIngest').addEventListener('click', () => openIngest());
     $('#openBacklog').addEventListener('click', openBacklog);
+    const shotBtn = $('#shotFilter');
+    if (shotBtn) {
+      shotBtn.addEventListener('click', () => { state.shotOnly = !state.shotOnly; syncFilterUI(); renderGrid(); });
+    }
     $('#favoriteFilter').addEventListener('click', () => { state.favoritesOnly = !state.favoritesOnly; syncFilterUI(); renderGrid(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+      if ($('dialog[open]')) return;
+      e.preventDefault();
+      $('#searchInput').focus();
+    });
     $('#detailFavorite').addEventListener('click', () => toggleFavorite(state.detail));
     $('#clearCompare').addEventListener('click', () => { state.compare = []; syncCompare(); renderGrid(); });
     $('#startCompare').addEventListener('click', openCompare);

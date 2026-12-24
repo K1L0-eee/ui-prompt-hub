@@ -138,6 +138,14 @@ class HTTPTests(unittest.TestCase):
         self.assertEqual(self.request("GET", "/api/styles/demo")[0], 200)
         self.assertEqual(self.request("GET", "/api/styles/missing")[0], 404)
 
+    def test_health(self):
+        status, data, _ = self.request("GET", "/api/health")
+        self.assertEqual(status, 200)
+        body = json.loads(data.decode("utf-8"))
+        self.assertEqual(body["status"], "ok")
+        self.assertEqual(body["styles_count"], 1)
+        self.assertEqual(body["screenshots_count"], 0)
+
     def test_backlog(self):
         path = self.data.parent / "backlog_urls.json"
         try:
