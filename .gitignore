@@ -5,3 +5,4 @@ __pycache__/
 *.pyo
 .pytest_cache/
 data/feedback.jsonl
+data/engagement.json
