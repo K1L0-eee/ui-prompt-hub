@@ -14,6 +14,7 @@
     sketch: ['手绘简笔', 'SKETCH'], 'retro-os': ['复古桌面', 'RETRO OS'],
     'poster-dark': ['暗黑海报', 'POSTER'], handheld: ['潮玩掌机', 'HANDHELD'],
     'museum-dark': ['数字展馆', 'MUSEUM'],
+    'sidebar-dark': ['暗黑悬浮侧栏', 'SIDEBAR'],
   };
   const COLOR_LABELS = {
     'yellow-dark': '警戒黄', obsidian: '黑曜石', 'warm-paper': '暖纸', 'acid-green': '酸性绿',
@@ -203,6 +204,90 @@
     root.dataset.arch = arch;
     root.setAttribute('aria-hidden', 'true');
     PALETTE_KEYS.forEach((key) => root.style.setProperty(`--p-${key}`, safeHex(palette[key], PALETTE_FALLBACK[key])));
+
+    if (arch === 'sidebar-dark') {
+      const wrap = el('div', 'sb-stage');
+
+      // Left expanded dark sidebar
+      const left = el('div', 'sb-panel sb-expanded');
+      const brand = el('div', 'sb-brand');
+      const logo = el('span', 'sb-logo');
+      logo.append(el('i'));
+      brand.append(logo, el('span', 'sb-brand-name', str(mock.brand) || '协同台'));
+      const switcher = el('div', 'sb-switcher');
+      switcher.append(el('span', '', str(mock.cta) || '任务管理'), el('span', 'sb-caret', '⇅'));
+
+      const navList = el('div', 'sb-nav');
+      const navItems = safeArray(mock.nav).length ? safeArray(mock.nav).slice(0, 3) : ['概览', '消息', '日程'];
+      const navIcons = ['▦', '◉', '▤'];
+      navItems.forEach((label, idx) => {
+        const row = el('div', 'sb-nav-row');
+        row.append(el('span', 'sb-ico', navIcons[idx] || '•'), el('span', 'sb-label', str(label)));
+        if (idx === 1) row.append(el('span', 'sb-badge', '99+'));
+        navList.append(row);
+      });
+
+      const group = el('div', 'sb-group');
+      const groupHead = el('div', 'sb-group-head');
+      groupHead.append(el('span', '', '任务分组'), el('span', 'sb-caret', '⌃'));
+      const tree = el('div', 'sb-tree');
+      const statusRows = [
+        { cls: 'is-cyan', shape: '●', label: '进行中', count: '' },
+        { cls: 'is-violet', shape: '▲', label: '已暂停', count: '' },
+        { cls: 'is-red is-active', shape: '■', label: '缺陷修复', count: '12' },
+        { cls: 'is-lime', shape: '★', label: '已完成', count: '' },
+      ];
+      statusRows.forEach((item) => {
+        const r = el('div', `sb-tree-row${item.cls.includes('is-active') ? ' is-active' : ''}`);
+        r.append(el('span', `sb-status ${item.cls}`, item.shape), el('span', 'sb-label', item.label));
+        if (item.count) r.append(el('span', 'sb-badge', item.count));
+        tree.append(r);
+      });
+      group.append(groupHead, tree);
+      left.append(brand, switcher, navList, el('div', 'sb-divider'), group);
+
+      // Right collapsed icon rail + animated floating project popover
+      const right = el('div', 'sb-right');
+      const rail = el('div', 'sb-panel sb-rail');
+      const railLogo = el('span', 'sb-logo sb-logo-sm');
+      railLogo.append(el('i'));
+      rail.append(railLogo, el('div', 'sb-rail-switch', '⇅'));
+      [
+        { icon: '▦', dot: '' },
+        { icon: '◉', dot: 'is-violet' },
+        { icon: '▤', dot: '' },
+        { icon: '☰', dot: '' },
+        { icon: '◫', dot: 'is-cyan', active: true },
+        { icon: '⚙', dot: '' },
+      ].forEach((b) => {
+        const btn = el('div', `sb-rail-btn${b.active ? ' is-active' : ''}`, b.icon);
+        if (b.dot) btn.append(el('span', `sb-dot ${b.dot}`));
+        rail.append(btn);
+      });
+
+      const pop = el('div', 'sb-popover');
+      const projects = [
+        { color: '#7c6af7', glyph: '◆', name: '云链工作台', sub: '协作 · 界面规范' },
+        { color: '#f25c54', glyph: '◈', name: '研发套件', sub: '工程 · 组件体系' },
+        { color: '#2cc5f6', glyph: '◎', name: '空间构筑', sub: '建筑 · 网页构建' },
+        { color: '#ec5fa7', glyph: '▟', name: '增长实验室', sub: '咨询 · 视觉插画' },
+      ];
+      projects.forEach((p, idx) => {
+        const row = el('div', `sb-pop-row sb-pop-row-${idx + 1}`);
+        const grip = el('span', 'sb-grip', '⋮⋮');
+        const ava = el('span', 'sb-avatar', p.glyph);
+        ava.style.background = p.color;
+        const meta = el('span', 'sb-pop-meta');
+        meta.append(el('span', 'sb-pop-name', p.name), el('span', 'sb-pop-sub', p.sub));
+        row.append(grip, ava, meta);
+        pop.append(row);
+      });
+
+      right.append(rail, pop);
+      wrap.append(left, right);
+      root.append(wrap);
+      return root;
+    }
 
     const brandText = str(mock.brand);
 

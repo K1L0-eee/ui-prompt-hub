@@ -2,6 +2,88 @@
   "version": 1,
   "styles": [
     {
+      "id": "obsidian-sidebar-popover",
+      "name": "暗黑双态侧栏与悬浮菜单风",
+      "category": "效率与 SaaS",
+      "vibes": [
+        "暗黑",
+        "侧边栏",
+        "悬浮菜单",
+        "极简",
+        "任务管理"
+      ],
+      "color_group": "obsidian",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "石板灰画布衬托近纯黑圆角侧栏与悬浮项目切换卡，不靠霓虹发光，仅用微型高饱和状态点与彩色圆徽章完成层级导航。",
+      "layout_archetype": "sidebar-dark",
+      "palette": {
+        "bg": "#4b5059",
+        "surface": "#111215",
+        "text": "#f3f4f6",
+        "muted": "#7c828d",
+        "accent": "#2cc5f6",
+        "border": "#23262d"
+      },
+      "typography": {
+        "heading": "现代几何无衬线粗体品牌名与分组标题",
+        "body": "中等字重浅灰白菜单项与等宽统计角标",
+        "scale": "1.18 克制暗黑 SaaS 导航层级"
+      },
+      "anti_ai_rules": [
+        "严禁添加霓虹外发光、紫蓝赛博渐变或高饱和描边边框",
+        "严禁在暗黑底板上铺设大面积亮色卡片破坏专注度",
+        "保持近纯黑 #111215 面板、1px 深灰细边与微型彩色状态符号的极简克制"
+      ],
+      "design_spec_prompt": "视觉基调：克制高级的暗黑 SaaS 任务管理导航系统。外层展示画布为冷石板灰 #4b5059，主侧栏与悬浮菜单面板为极深炭黑 #111215，配 1px 低调描边 #23262d 与流畅中大圆角（14–18px），全程拒绝霓虹发光；文字使用浅白 #f3f4f6 与冷灰 #7c828d，视觉焦点仅由小尺寸高饱和状态几何点（青蓝圆点进行中、淡紫三角已暂停、绯红方块缺陷、黄绿星标已完成）及圆形项目徽章承担。布局骨架：支持双态切换——展开态侧栏含六边形立体徽标、顶部工作区切换框、主导航列表（含 99+ 计数）、分割线与带竖向树状连接线的可折叠任务分组；收起态窄图标栏在图标右上点缀微型未读圆点，悬停目录图标时右侧平滑浮出项目切换卡（含六点拖拽手柄、彩色圆形头像、项目名与单行副标）。动效克制：悬浮菜单带轻微上下呼吸/滑入过渡，悬停条目切换深灰填充与细微右移反馈，并尊重 prefers-reduced-motion。",
+      "preview_mockup": {
+        "brand": "协同台",
+        "headline": "暗黑双态侧栏与悬浮切换",
+        "subtitle": "克制的炭黑导航层级与动态项目面板",
+        "cta": "任务管理",
+        "nav": [
+          "概览",
+          "消息",
+          "日程"
+        ],
+        "metrics": [
+          {
+            "label": "待修复",
+            "value": "12"
+          },
+          {
+            "label": "未读",
+            "value": "99+"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "进行中",
+            "title": "云链工作台",
+            "desc": "协作 · 界面规范"
+          },
+          {
+            "tag": "构建中",
+            "title": "空间构筑",
+            "desc": "建筑 · 网页构建"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "Dribbble Dark Dashboard UI 参考外链",
+          "url": "https://dribbble.com/shots/27447553-Dark-Dashboard-UI",
+          "note": "原作品为 2048×1536 静态设计稿（无原生视频）；本站样板已原创补全悬浮与高亮切换动画"
+        }
+      ],
+      "screenshot": "/screenshots/obsidian-sidebar-popover.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
       "id": "retro-summer-os",
       "name": "复古夏日桌面窗口风",
       "category": "创意与艺术",

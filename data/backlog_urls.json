@@ -437,6 +437,13 @@
       "group": "开源 UI 设计体系与组件库",
       "status": "published",
       "style_id": "interactive-chart-gallery"
+    },
+    {
+      "name": "Dark Dashboard UI (Dribbble)",
+      "url": "https://dribbble.com/shots/27447553-Dark-Dashboard-UI",
+      "group": "海外/特色直达",
+      "status": "published",
+      "style_id": "obsidian-sidebar-popover"
     }
   ]
 }

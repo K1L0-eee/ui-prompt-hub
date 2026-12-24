@@ -20,6 +20,7 @@ ARCHETYPES = {
     "ink": "body {font-family: Georgia, serif} .card {border-width: 0 0 1px; border-radius: 0}",
     "editorial": "h1 {font-family: Georgia, serif; letter-spacing: -.04em} .card {border-radius: 0; border-width: 1px 0 0}",
     "tactical": "body {font-family: monospace} .card {border-radius: 0; border-left: 4px solid var(--accent)}",
+    "sidebar-dark": ".card, .hero {border: 1px solid var(--border); border-radius: 16px; transition: transform .22s ease, border-color .22s ease} .card:hover {transform: translateY(-2px); border-color: var(--accent)}",
 }
 DEFAULTS = {"bg": "#f5f5f5", "surface": "#ffffff", "text": "#171717",
             "muted": "#666666", "accent": "#325cd8", "border": "#cccccc"}
