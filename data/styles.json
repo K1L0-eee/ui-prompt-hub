@@ -2,6 +2,171 @@
   "version": 1,
   "styles": [
     {
+      "id": "cloud-bento-saas",
+      "name": "云雾蓝白衬线混排 SaaS 看板风",
+      "category": "效率与 SaaS",
+      "vibes": [
+        "SaaS",
+        "云雾蓝",
+        "混排",
+        "看板",
+        "极简"
+      ],
+      "color_group": "clean-light",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "通透云雾蓝白渐变画布配无衬线粗体与斜体衬线混排标题，下方嵌入纯白圆角多列看板与环形进度 Bento 组件。",
+      "layout_archetype": "cloud-bento",
+      "palette": {
+        "bg": "#f4f7fb",
+        "surface": "#ffffff",
+        "text": "#111827",
+        "muted": "#64748b",
+        "accent": "#2563eb",
+        "border": "#e5e9f0"
+      },
+      "typography": {
+        "heading": "现代几何无衬线粗体 + 衬线斜体关键词混排",
+        "body": "清爽可读的冷灰说明文案与看板标签",
+        "scale": "1.30 通透效率 SaaS 首屏层级"
+      },
+      "anti_ai_rules": [
+        "严禁改成暗黑背景或叠加霓虹紫蓝光晕",
+        "严禁全站只用单一黑体，核心标题必须做无衬线 + 衬线斜体混排",
+        "保持 1px 极细冷灰描边、大圆角 Bento 卡片与柔和弥散阴影"
+      ],
+      "design_spec_prompt": "视觉基调：通透轻盈的亮色 AI SaaS 与 Bento 看板风。画布底色为云雾蓝白渐变 #f4f7fb → #ffffff，卡片纯白 #ffffff 配 1px 冷灰细边 #e5e9f0 与柔和弥散阴影；主标题深炭黑 #111827，辅助文字冷灰 #64748b，主按钮采用高饱和钴蓝 #2563eb。布局骨架：顶部悬浮胶囊导航（左品牌、中文字链、右黑色登录胶囊）；居中首屏徽章 + 无衬线粗体与衬线斜体混排双行主标题 + 蓝色圆角主 CTA；下方嵌入多列亮色任务看板与环形进度微组件 Bento 网格。动效克制：卡片悬停轻上浮 2px，进度环平滑呼吸。",
+      "preview_mockup": {
+        "brand": "轻序",
+        "headline": "轻盈协作，掌控每一天",
+        "subtitle": "云雾蓝白极简任务管理与 Bento 看板",
+        "cta": "免费开始体验",
+        "nav": [
+          "首页",
+          "功能",
+          "定价",
+          "帮助"
+        ],
+        "metrics": [
+          {
+            "label": "目标进度",
+            "value": "68%"
+          },
+          {
+            "label": "活跃看板",
+            "value": "12"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "产品",
+            "title": "整理首页结构",
+            "desc": "待办 · 优先级高"
+          },
+          {
+            "tag": "研发",
+            "title": "联调状态看板",
+            "desc": "进行中 · 2 人协作"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "Dribbble Taskly SaaS 参考外链",
+          "url": "https://dribbble.com/shots/28003916-Taskly-Modern-Task-Management-Productivity-SaaS-Landing-Page",
+          "note": "体验通透云雾蓝白衬线混排 SaaS 看板设计语言"
+        }
+      ],
+      "screenshot": "/screenshots/cloud-bento-saas.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "swiss-fashion-editorial",
+      "name": "瑞士粗野主义先锋画册风",
+      "category": "创意与艺术",
+      "vibes": [
+        "瑞士网格",
+        "杂志",
+        "先锋",
+        "粗野主义",
+        "撞色"
+      ],
+      "color_group": "warm-editorial",
+      "frameworks": [
+        "html",
+        "tailwind",
+        "react"
+      ],
+      "summary": "暖象牙白、橄榄卡其、千禧柔粉与深炭黑四色碰撞，1px 发丝黑线严格切割版面，搭配紧凑负字距粗体与印刷符号。",
+      "layout_archetype": "swiss-editorial",
+      "palette": {
+        "bg": "#faf7eb",
+        "surface": "#a39e70",
+        "text": "#232321",
+        "muted": "#6d6b5e",
+        "accent": "#f5c7d0",
+        "border": "#232321"
+      },
+      "typography": {
+        "heading": "极紧凑负字距黑体并交替柔粉/浅灰/深黑节奏",
+        "body": "微缩全大写等宽索引注释与印刷级符号",
+        "scale": "1.38 先锋艺术画册层级"
+      },
+      "anti_ai_rules": [
+        "严禁使用圆角 SaaS 卡片或柔和投影模糊网格结构",
+        "严禁把千禧柔粉 #f5c7d0 替换成高饱和荧光粉",
+        "保持 1px 深炭黑发丝分割线、负字距紧凑排版与印刷符号（® / [INDEX]）"
+      ],
+      "design_spec_prompt": "视觉基调：瑞士粗野主义网格与先锋时尚画册编排。主画布采用暖象牙纸白 #faf7eb 与橄榄卡其 #a39e70 拼接，局部展馆切换为深炭黑 #232321 块面，强调色使用低饱和千禧柔粉 #f5c7d0，全程以 1px 深黑发丝线 #232321 严格切分版面。排版特点：大标题采用极紧凑负字距黑体并交替使用柔粉/浅灰/深黑强化节奏，穿插极小全大写等宽注释、® 旋转徽章与圆形 + 号按钮。无侧栏通栏架构，克制直角，悬停按钮微旋转与轻微位移动效。",
+      "preview_mockup": {
+        "brand": "®素集",
+        "headline": "观念、廓形与日常表达",
+        "subtitle": "瑞士网格独立视觉季刊与展览空间",
+        "cta": "浏览本期",
+        "nav": [
+          "刊物",
+          "展讯",
+          "联系"
+        ],
+        "metrics": [
+          {
+            "label": "期号",
+            "value": "04"
+          },
+          {
+            "label": "年份",
+            "value": "2026"
+          }
+        ],
+        "cards": [
+          {
+            "tag": "INDEX",
+            "title": "专注是唯一穿越周期的风格",
+            "desc": "ISSUE 2026"
+          },
+          {
+            "tag": "SPACE",
+            "title": "当代空间特展",
+            "desc": "12.17 — 01.24"
+          }
+        ]
+      },
+      "references": [
+        {
+          "title": "Dribbble Culture of Society 参考外链",
+          "url": "https://dribbble.com/shots/28005365-Culture-of-Society-Fashion-Beyond-Convention",
+          "note": "体验瑞士粗野主义网格与先锋画册视觉语言"
+        }
+      ],
+      "screenshot": "/screenshots/swiss-fashion-editorial.png",
+      "likes": 0,
+      "views": 0
+    },
+    {
       "id": "obsidian-sidebar-popover",
       "name": "暗黑双态侧栏与悬浮菜单风",
       "category": "效率与 SaaS",

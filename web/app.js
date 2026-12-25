@@ -15,6 +15,8 @@
     'poster-dark': ['暗黑海报', 'POSTER'], handheld: ['潮玩掌机', 'HANDHELD'],
     'museum-dark': ['数字展馆', 'MUSEUM'],
     'sidebar-dark': ['暗黑悬浮侧栏', 'SIDEBAR'],
+    'cloud-bento': ['云雾看板', 'BENTO'],
+    'swiss-editorial': ['瑞士画册', 'SWISS ED'],
   };
   const COLOR_LABELS = {
     'yellow-dark': '警戒黄', obsidian: '黑曜石', 'warm-paper': '暖纸', 'acid-green': '酸性绿',
@@ -286,6 +288,104 @@
       right.append(rail, pop);
       wrap.append(left, right);
       root.append(wrap);
+      return root;
+    }
+
+    if (arch === 'cloud-bento') {
+      const stage = el('div', 'cb-stage');
+      const navBar = el('div', 'cb-nav');
+      const brandEl = el('div', 'cb-brand');
+      brandEl.append(el('i'), el('span', '', str(mock.brand) || '轻序'));
+      const links = el('div', 'cb-links');
+      (safeArray(mock.nav).length ? safeArray(mock.nav).slice(0, 4) : ['首页', '功能', '定价', '帮助'])
+        .forEach((t) => links.append(el('span', '', str(t))));
+      navBar.append(brandEl, links, el('span', 'cb-login', '登录'));
+
+      const heroBox = el('div', 'cb-hero');
+      heroBox.append(el('span', 'cb-tag', '✦ 智能日程编排'));
+      const h1 = el('h3', 'cb-h1');
+      h1.append('轻盈协作，', el('em', '', '掌控每一天'));
+      heroBox.append(h1, el('span', 'cb-cta', str(mock.cta) || '免费开始体验'));
+
+      const bento = el('div', 'cb-bento');
+      const board = el('div', 'cb-board');
+      [
+        { title: '待办', count: '2', items: [{ cls: 'blue', tag: '产品', text: '整理首页结构' }, { cls: 'pink', tag: '设计', text: '输出图标规范' }] },
+        { title: '进行中', count: '1', items: [{ cls: 'blue', tag: '研发', text: '联调状态看板' }] },
+        { title: '已完成', count: '1', items: [{ cls: 'mint', tag: '发布', text: '完成体验验收' }] },
+      ].forEach((c) => {
+        const col = el('div', 'cb-col');
+        const ch = el('div', 'cb-col-h');
+        ch.append(el('span', '', c.title), el('span', '', c.count));
+        col.append(ch);
+        c.items.forEach((it) => {
+          const card = el('div', 'cb-task');
+          card.append(el('span', `cb-chip ${it.cls}`, it.tag), el('div', '', it.text));
+          col.append(card);
+        });
+        board.append(col);
+      });
+
+      const metric = el('div', 'cb-metric');
+      const ringWrap = el('div', 'cb-ring-wrap');
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('class', 'cb-ring');
+      svg.setAttribute('viewBox', '0 0 100 100');
+      const cBg = document.createElementNS(svgNS, 'circle');
+      cBg.setAttribute('class', 'cb-bg'); cBg.setAttribute('cx', '50'); cBg.setAttribute('cy', '50'); cBg.setAttribute('r', '42');
+      const cFg = document.createElementNS(svgNS, 'circle');
+      cFg.setAttribute('class', 'cb-fg'); cFg.setAttribute('cx', '50'); cFg.setAttribute('cy', '50'); cFg.setAttribute('r', '42');
+      svg.append(cBg, cFg);
+      ringWrap.append(svg, el('span', 'cb-ring-num', '68%'));
+      metric.append(ringWrap, el('span', 'cb-metric-lbl', '本周目标进度'));
+
+      bento.append(board, metric);
+      stage.append(navBar, heroBox, bento);
+      root.append(stage);
+      return root;
+    }
+
+    if (arch === 'swiss-editorial') {
+      const stage = el('div', 'sw-stage');
+      const topBar = el('div', 'sw-top');
+      const c1 = el('div', 'sw-cell'); c1.append(el('span', 'sw-logo', str(mock.brand) || '®素集'));
+      const c2 = el('div', 'sw-cell sw-note', 'CURATED IDEAS & VISUAL OBJECTS · 01');
+      const c3 = el('div', 'sw-cell sw-menu', '≡');
+      topBar.append(c1, c2, c3);
+
+      const mid = el('div', 'sw-mid');
+      const left = el('div', 'sw-left');
+      left.append(el('span', 'sw-poster-mark', '26'));
+      const floatCard = el('div', 'sw-float-card');
+      floatCard.append(el('p', '', '打破常规比例，用网格与纸感呈现独立视觉季刊。'), el('span', 'sw-pill-btn', '浏览本期 →'));
+      const bigLeft = el('h3', 'sw-big-left');
+      bigLeft.append('观念、', el('span', '', '廓形'), document.createElement('br'), '与日常表达');
+      left.append(floatCard, bigLeft);
+
+      const right = el('div', 'sw-right');
+      const manifesto = el('div', 'sw-manifesto');
+      const metaRow = el('div', 'sw-meta-row');
+      metaRow.append(el('span', '', '[INDEX / 04]'), el('span', 'sw-reg', '®'));
+      const mBody = el('div');
+      const h2 = el('h4', 'sw-h2');
+      h2.append(el('span', 'pk', '专注'), document.createElement('br'), '是唯一穿越', document.createElement('br'), el('span', 'muted', '周期的风格'));
+      const rowPlus = el('div', 'sw-row-plus');
+      rowPlus.append(el('span', 'sw-note', 'ISSUE 2026'), el('span', 'sw-plus', '+'));
+      mBody.append(h2, rowPlus);
+      manifesto.append(metaRow, mBody);
+
+      const darkBand = el('div', 'sw-dark-band');
+      const dLeft = el('div');
+      dLeft.append(el('div', 'sw-dark-title', '当代空间特展'), el('div', 'sw-dark-sub', '12.17 — 01.24 · 10:00–20:00'));
+      darkBand.append(dLeft, el('span', 'sw-dark-cta', '预约观展 →'));
+      right.append(manifesto, darkBand);
+
+      mid.append(left, right);
+      const foot = el('div', 'sw-foot');
+      foot.append(el('span', '', '©2026 素集视觉出版'), el('span', '', 'SWISS GRID EDITION'));
+      stage.append(topBar, mid, foot);
+      root.append(stage);
       return root;
     }
 

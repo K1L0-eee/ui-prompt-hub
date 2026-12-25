@@ -444,6 +444,20 @@
       "group": "海外/特色直达",
       "status": "published",
       "style_id": "obsidian-sidebar-popover"
+    },
+    {
+      "name": "云雾蓝白衬线混排 SaaS 看板风",
+      "url": "https://dribbble.com/shots/28003916-Taskly-Modern-Task-Management-Productivity-SaaS-Landing-Page",
+      "group": "海外/特色直达",
+      "status": "published",
+      "style_id": "cloud-bento-saas"
+    },
+    {
+      "name": "瑞士粗野主义先锋画册风",
+      "url": "https://dribbble.com/shots/28005365-Culture-of-Society-Fashion-Beyond-Convention",
+      "group": "海外/特色直达",
+      "status": "published",
+      "style_id": "swiss-fashion-editorial"
     }
   ]
 }

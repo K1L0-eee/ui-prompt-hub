@@ -21,6 +21,8 @@ ARCHETYPES = {
     "editorial": "h1 {font-family: Georgia, serif; letter-spacing: -.04em} .card {border-radius: 0; border-width: 1px 0 0}",
     "tactical": "body {font-family: monospace} .card {border-radius: 0; border-left: 4px solid var(--accent)}",
     "sidebar-dark": ".card, .hero {border: 1px solid var(--border); border-radius: 16px; transition: transform .22s ease, border-color .22s ease} .card:hover {transform: translateY(-2px); border-color: var(--accent)}",
+    "cloud-bento": "body {background: radial-gradient(circle at 50% 0, #dceaff, var(--bg) 45%, #fff)} .card, .hero {border-radius: 20px; border: 1px solid var(--border); box-shadow: 0 8px 24px #0f172a0d} h1 {font-family: Georgia, serif; font-style: italic}",
+    "swiss-editorial": ".cards {gap: 0} .card, .hero {border-radius: 0; border: 1px solid var(--border)} h1 {letter-spacing: -.05em; font-weight: 900}",
 }
 DEFAULTS = {"bg": "#f5f5f5", "surface": "#ffffff", "text": "#171717",
             "muted": "#666666", "accent": "#325cd8", "border": "#cccccc"}
