@@ -65,6 +65,39 @@ def _extract_html(raw: str) -> str:
     return text
 
 
+def validate_generated_html(html: str, stop_reason: str | None = None) -> list[str]:
+    """Validate completeness and visible content of AI-generated single-file HTML."""
+    errors: list[str] = []
+    if stop_reason == "max_tokens":
+        errors.append("output truncated (stop_reason=max_tokens)")
+
+    lower = (html or "").lower()
+    if "<html" not in lower and "<!doctype html" not in lower:
+        errors.append("missing <html> or <!DOCTYPE html>")
+    if "</body>" not in lower:
+        errors.append("missing </body>")
+    if "</html>" not in lower:
+        errors.append("missing </html>")
+
+    if len(re.findall(r"<style\b", lower)) > len(re.findall(r"</style>", lower)):
+        errors.append("unclosed <style>")
+    if len(re.findall(r"<svg\b", lower)) > len(re.findall(r"</svg>", lower)):
+        errors.append("unclosed <svg>")
+
+    stripped = re.sub(
+        r"<(style|script|svg)\b[^>]*>.*?</\1>",
+        " ",
+        html or "",
+        flags=re.DOTALL | re.IGNORECASE,
+    )
+    visible = re.sub(r"<[^>]+>", " ", stripped)
+    visible = re.sub(r"\s+", "", visible)
+    if len(visible) < 30:
+        errors.append(f"visible body text too short ({len(visible)} chars)")
+
+    return errors
+
+
 def _check_banned_terms(texts: list[str], policy: dict[str, Any]) -> None:
     banned = [t for t in policy.get("banned_brand_terms", []) if isinstance(t, str) and t.strip()]
     joined = "\n".join(t for t in texts if isinstance(t, str))
@@ -98,6 +131,8 @@ def _build_prompts(
         "4. 必须包含真实可用的轻量前端交互（如按钮反馈、Tab/筛选切换、平滑滚动或弹窗演示）。\n"
         "5. 做好桌面端、平板和手机端（390px）的响应式适配。\n"
         "6. 使用自然、有品味的原创中文文案。\n"
+        "7. 篇幅控制：内联 SVG 保持极简（每个不超过 25 行），总代码精炼在 4000–5500 字符内，确保完整闭合 </body></html> 且绝不触发 max_tokens 截断。\n"
+        "8. 沙箱安全：预览环境运行在 sandbox=\"allow-scripts\"（无 allow-same-origin）中，严禁直接调用 localStorage 或 sessionStorage。\n"
         f"{footer}"
     )
 
@@ -231,9 +266,9 @@ def generate_studio_html(
     ]
     combined = "\n".join(text_parts).strip()
     html_code = _extract_html(combined)
-    lower = html_code.lower()
-    if "<html" not in lower and "<!doctype html" not in lower:
-        raise RuntimeError(f"{provider_key} 返回内容不是有效 HTML（长度 {len(combined)} 字符）。")
+    validation_errors = validate_generated_html(html_code, stop_reason=data.get("stop_reason"))
+    if validation_errors:
+        raise RuntimeError(f"{provider_key} 生成的 HTML 未通过质量校验: {'; '.join(validation_errors)}")
 
     return {
         "html": html_code,
