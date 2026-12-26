@@ -170,7 +170,18 @@
   }
 
   function toast(message) {
-    const region = $('#toastRegion');
+    const openDialog = $('dialog[open]');
+    let region = $('#toastRegion');
+    if (openDialog) {
+      let dlgRegion = $('.dialog-toast-region', openDialog);
+      if (!dlgRegion) {
+        dlgRegion = el('div', 'toast-region dialog-toast-region');
+        dlgRegion.setAttribute('aria-live', 'polite');
+        dlgRegion.setAttribute('aria-atomic', 'true');
+        openDialog.append(dlgRegion);
+      }
+      region = dlgRegion;
+    }
     while (region.children.length >= 3) region.firstElementChild.remove();
     const node = el('div', 'toast', message);
     region.appendChild(node);
@@ -758,6 +769,14 @@
     return raw;
   }
 
+  function safeDemoUrl(style) {
+    const raw = style && typeof style.custom_demo === 'string' ? style.custom_demo.trim() : '';
+    if (!raw || !/^\/demos\/[a-zA-Z0-9_-]+\.html$/.test(raw) || raw.includes('..')) {
+      return '';
+    }
+    return raw;
+  }
+
   function buildCard(style, index) {
     const card = el('article', 'style-card');
     card.style.setProperty('--i', String(Math.min(index, 8)));
@@ -866,7 +885,6 @@
     const shotBlock = $('#detailShotBlock');
     const shotImg = $('#detailShotImg');
     const visitBtn = $('#detailVisitBtn');
-    const previewLabel = $('#detailPreviewLabel');
     const shotUrl = safeScreenshotUrl(style);
     const refUrl = firstRefUrl(style);
     if (shotBlock && shotImg && shotUrl) {
@@ -882,15 +900,11 @@
         }
       }
       shotBlock.hidden = false;
-      if (previewLabel) previewLabel.textContent = '同风格类似设计 UI 样板（原创实时渲染）';
     } else if (shotBlock) {
       shotBlock.hidden = true;
       if (shotImg) shotImg.removeAttribute('src');
-      if (previewLabel) previewLabel.textContent = '原创实时渲染 UI 样板';
     }
 
-    const preview = $('#detailPreview');
-    preview.replaceChildren(renderPreview(style));
     $('#detailSummary').textContent = str(style.summary);
     renderPalette(style);
     renderTypography(style);
@@ -1005,7 +1019,7 @@
     const form = $('#genForm');
     if (form) form.reset();
     clearFieldError($('#genGoal'), $('#genGoalError'));
-    $('#genNotesCount').textContent = '0 / 4000';
+    $('#genNotesCount').textContent = '0 / 50000';
     $('#genEmpty').hidden = false;
     $('#genResult').hidden = true;
     $('#genError').hidden = true;
@@ -1724,7 +1738,100 @@
     });
     $('#genNotes').addEventListener('input', (e) => {
       const len = e.target.value.length;
-      $('#genNotesCount').textContent = `${len} / 4000`;
+      $('#genNotesCount').textContent = `${len} / 50000`;
+    });
+    const scrubSemantic = (raw) => String(raw || '')
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+      .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, '<!-- svg -->')
+      .replace(/data:image\/[^"'\s)]+/gi, 'data:image/omitted')
+      .replace(/<!--(?!\s*svg\s*-->)[\s\S]*?-->/g, '')
+      .replace(/\s+style="[^"]*"/gi, '')
+      .replace(/\s+style='[^']*'/gi, '')
+      .replace(/[ \t]{2,}/g, ' ')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+    $('#genNotes').addEventListener('paste', (e) => {
+      const pasted = e.clipboardData ? e.clipboardData.getData('text') : '';
+      if (pasted && pasted.length > 12000 && /<(style|script|svg|html|body|div)\b/i.test(pasted)) {
+        e.preventDefault();
+        const cleaned = scrubSemantic(pasted);
+        const saved = Math.max(0, Math.round((1 - cleaned.length / pasted.length) * 100));
+        $('#genNotes').value = cleaned;
+        $('#genNotesCount').textContent = `${cleaned.length} / 50000`;
+        const reskinRadio = $('input[name="mode"][value="reskin"]', $('#genForm'));
+        if (reskinRadio) reskinRadio.checked = true;
+        toast(`检测到大型 HTML 粘贴，已自动语义洗稿：${pasted.length} → ${cleaned.length} 字符（节省 ${saved}%）`);
+      }
+    });
+    const loadGenHtmlFile = (file) => {
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) {
+        toast('文件超过 2 MB，请先清理图片 base64 后重试');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        let text = typeof reader.result === 'string' ? reader.result : '';
+        if (text.length > 50000) {
+          text = text.replace(/data:image\/[^"'\s)]+/gi, 'data:image/omitted').replace(/<!--[\s\S]*?-->/g, '');
+          if (text.length > 50000) text = text.slice(0, 50000);
+        }
+        $('#genNotes').value = text;
+        $('#genNotesCount').textContent = `${text.length} / 50000`;
+        if (/\.(html?|jsx|tsx)$/i.test(file.name)) {
+          const reskinRadio = $('input[name="mode"][value="reskin"]', $('#genForm'));
+          if (reskinRadio) reskinRadio.checked = true;
+        }
+        toast(`已载入 ${file.name}（${text.length} 字符）`);
+      };
+      reader.onerror = () => toast('文件读取失败，请重试');
+      reader.readAsText(file, 'utf-8');
+    };
+    const uploadGenBtn = $('#uploadGenHtml');
+    const genFileInput = $('#genHtmlFile');
+    if (uploadGenBtn && genFileInput) {
+      uploadGenBtn.addEventListener('click', () => genFileInput.click());
+      genFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        loadGenHtmlFile(file);
+        e.target.value = '';
+      });
+    }
+    const scrubGenBtn = $('#scrubGenHtml');
+    if (scrubGenBtn) {
+      scrubGenBtn.addEventListener('click', () => {
+        const raw = $('#genNotes').value;
+        if (!raw.trim()) { toast('请先粘贴或上传 HTML 内容'); return; }
+        const before = raw.length;
+        const cleaned = raw
+          .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
+          .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+          .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, '<!-- svg -->')
+          .replace(/data:image\/[^"'\s)]+/gi, 'data:image/omitted')
+          .replace(/<!--(?!\s*svg\s*-->)[\s\S]*?-->/g, '')
+          .replace(/\s+style="[^"]*"/gi, '')
+          .replace(/\s+style='[^']*'/gi, '')
+          .replace(/[ \t]{2,}/g, ' ')
+          .replace(/\n{3,}/g, '\n\n')
+          .trim();
+        const after = cleaned.length;
+        const saved = before > 0 ? Math.max(0, Math.round((1 - after / before) * 100)) : 0;
+        $('#genNotes').value = cleaned;
+        $('#genNotesCount').textContent = `${after} / 50000`;
+        toast(`已洗稿：${before} → ${after} 字符（精简 ${saved}%）`);
+      });
+    }
+    $('#genNotes').addEventListener('dragover', (e) => {
+      e.preventDefault();
+      $('#genNotes').classList.add('is-dragover');
+    });
+    $('#genNotes').addEventListener('dragleave', () => $('#genNotes').classList.remove('is-dragover'));
+    $('#genNotes').addEventListener('drop', (e) => {
+      e.preventDefault();
+      $('#genNotes').classList.remove('is-dragover');
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) loadGenHtmlFile(file);
     });
     $('#copyPromptBtn').addEventListener('click', onCopyPrompt);
 

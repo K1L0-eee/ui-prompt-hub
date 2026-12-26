@@ -20,6 +20,7 @@ from studio_engine import generate_studio_html
 ROOT = Path(__file__).resolve().parent
 MAX_BODY = 1024 * 1024
 SCREENSHOT_RE = re.compile(r"^[a-zA-Z0-9._-]+\.(png|jpg|jpeg|webp)$")
+DEMO_RE = re.compile(r"^[a-zA-Z0-9_-]+\.html$")
 SCREENSHOT_MIME = {
     ".png": "image/png",
     ".jpg": "image/jpeg",
@@ -145,6 +146,30 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, 
                 self.send_header("Content-Type", mime)
                 self.send_header("Content-Length", str(len(data)))
                 self.send_header("Cache-Control", "no-cache")
+                self.end_headers()
+                self.wfile.write(data)
+                return
+            if path.startswith("/demos/"):
+                filename = path[len("/demos/"):]
+                if not DEMO_RE.match(filename) or ".." in filename:
+                    return self.error_json(404, "Not found")
+                demos_root = (web_root / "demos").resolve()
+                file = (demos_root / filename).resolve()
+                if not file.is_relative_to(demos_root) or not file.is_file():
+                    return self.error_json(404, "Not found")
+                try:
+                    data = file.read_bytes()
+                except OSError:
+                    return self.error_json(404, "Not found")
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(data)))
+                self.send_header("Cache-Control", "no-cache")
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.send_header(
+                    "Content-Security-Policy",
+                    "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:;",
+                )
                 self.end_headers()
                 self.wfile.write(data)
                 return

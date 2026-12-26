@@ -6,7 +6,8 @@ import unittest
 from io import BytesIO
 from unittest.mock import MagicMock, patch
 
-from studio_engine import generate_studio_html, validate_generated_html
+from prompt_engine import BRIDGE_RULE, generate_prompt
+from studio_engine import _build_prompts, compact_html_for_reskin, generate_studio_html, validate_generated_html
 
 
 SAMPLE_STYLE = {
@@ -109,6 +110,76 @@ class StudioQualityTests(unittest.TestCase):
             res = generate_studio_html(SAMPLE_STYLE, mode="describe", project_goal="神话官网", user_input="做个展示站")
         self.assertEqual(res["provider"], "deepseek")
         self.assertIn("山海长卷", res["html"])
+
+    def test_compact_html_for_reskin_strips_base64_and_styles(self):
+        big_img = "data:image/png;base64," + ("A" * 18000)
+        big_css = "body { color: red; }\n" * 1500
+        raw = (
+            f"<!DOCTYPE html><html><head><style>{big_css}</style></head>"
+            f"<body><!-- 冗长注释 --><img src='{big_img}'/>"
+            "<main><h1>保留完整核心标题与正文结构</h1><p>这是一段超过旧 6000 字符限制但必须完整保留的业务文案。</p></main>"
+            "</body></html>"
+        )
+        self.assertGreater(len(raw), 24000)
+        compacted = compact_html_for_reskin(raw, max_chars=24000)
+        self.assertLessEqual(len(compacted), 24000)
+        self.assertIn("保留完整核心标题与正文结构", compacted)
+        self.assertIn("必须完整保留的业务文案", compacted)
+        self.assertNotIn("A" * 200, compacted)
+        self.assertNotIn("color: red", compacted)
+
+    def test_compact_html_strips_svg_and_inline_style(self):
+        big_svg = "<svg viewBox='0 0 100 100'>" + ("<path d='M0 0L10 10'/>" * 1200) + "</svg>"
+        inline = ' style="color: blue; background: yellow; padding: 10px; margin: 20px; border: 1px solid #000;"'
+        raw = f"<!DOCTYPE html><html><body>{big_svg}<h1{inline}>保留语义标题</h1><p>核心正文内容完整保留。</p></body></html>"
+        compacted = compact_html_for_reskin(raw, max_chars=24000)
+        self.assertIn("保留语义标题", compacted)
+        self.assertIn("核心正文内容完整保留。", compacted)
+        self.assertNotIn("<path", compacted)
+        self.assertNotIn("background: yellow", compacted)
+
+    def test_bridge_rule_and_component_mapping_in_prompt_and_studio(self):
+        full_style = {
+            **SAMPLE_STYLE,
+            "category": "游戏与娱乐",
+            "vibes": ["暗黑", "电影感"],
+            "color_group": "obsidian",
+            "frameworks": ["html"],
+            "layout_archetype": "museum-dark",
+            "preview_mockup": {"brand": "山海"},
+            "references": [],
+        }
+        # 1. prompt_engine fallback mapping + bridge rule for style missing explicit mapping
+        res = generate_prompt(full_style, "个人工具站", mode="reskin", framework="html", existing_notes="<main><h1>Test</h1></main>")
+        self.assertIn("多内容延展规则", res["prompt"])
+        self.assertIn("通用工具组件映射", res["prompt"])
+        self.assertIn("严禁在 body 上锁死 overflow: hidden", res["prompt"])
+        self.assertIn("严禁把多页面硬塞进首屏", res["prompt"])
+
+        # 2. Inline 【硬禁令与防翻车红线】 must be stripped when exported (kept once in Things to avoid)
+        dup_style = {
+            **full_style,
+            "design_spec_prompt": "【画布】暖白底\n【硬禁令与防翻车红线】① 禁止圆角\n【通用工具组件映射】① 输入框直角",
+        }
+        res_dedup = generate_prompt(dup_style, "个人工具站", mode="reskin", framework="html", existing_notes="<main><h1>Test</h1></main>")
+        self.assertNotIn("【硬禁令与防翻车红线】", res_dedup["prompt"])
+        self.assertIn("【通用工具组件映射】① 输入框直角", res_dedup["prompt"])
+
+        # 3. studio_engine reskin mode must NOT carry conflicting 4000-5500 cap
+        sys_p, usr_p = _build_prompts(
+            style=dup_style,
+            mode="reskin",
+            project_goal="个人工具站",
+            user_input="<main><h1>Test</h1></main>",
+            preserve_copy=True,
+            previous_html="",
+            refine_instruction="",
+            footer="合规红线",
+        )
+        self.assertNotIn("4000–5500", sys_p)
+        self.assertNotIn("【硬禁令与防翻车红线】", usr_p)
+        self.assertIn("多内容延展规则", sys_p)
+        self.assertIn("【通用工具组件映射】① 输入框直角", usr_p)
 
 
 if __name__ == "__main__":

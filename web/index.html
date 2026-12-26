@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>采风 · VibeDeck — 真实网站 UI 风格画廊与 AI 提示词库</title>
-  <meta name="description" content="面向 AI 开发者的真实网站 UI 风格画廊：实拍首页预览、同风格原创样板、设计令牌与 90 分精炼提示词，零 Token 生成专属设计提示词与 HTML 骨架。">
+  <meta name="description" content="面向 AI 开发者的真实网站 UI 风格画廊：实拍首页预览、设计令牌与 90 分精炼提示词，零 Token 生成专属设计提示词与 HTML 骨架。">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='28' rx='4' fill='%230d0c22'/%3E%3Crect x='18' y='2' width='12' height='12' rx='4' fill='%23ea4c89'/%3E%3Crect x='19' y='18' width='10' height='11' rx='3' fill='%23ffffff' stroke='%230d0c22' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/styles.css">
@@ -116,7 +116,7 @@
         <p class="disclaimer" id="siteDisclaimer">正在加载合规声明…</p>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 采风 · VibeDeck · 实拍灵感与原创样板</span>
+        <span>© 2026 采风 · VibeDeck · 实拍灵感与精炼提示词</span>
         <span>仅收录设计语言 · 不复刻品牌素材</span>
       </div>
     </div>
@@ -147,11 +147,6 @@
             <div class="detail-shot-frame">
               <img class="detail-shot-img" id="detailShotImg" alt="">
             </div>
-          </section>
-
-          <section class="spec-block">
-            <h3 class="spec-title"><span id="detailPreviewLabel">同风格类似设计 UI 样板</span><span class="mono">ORIGINAL SIMILAR UI DEMO</span></h3>
-            <div class="detail-preview" id="detailPreview"></div>
           </section>
           <p class="detail-summary" id="detailSummary"></p>
 
@@ -236,9 +231,12 @@
               </fieldset>
 
               <div class="field">
-                <label class="field-label" for="genNotes">补充核心模块，或粘贴已有 HTML / 文案 <span class="opt">可选</span></label>
-                <textarea class="input textarea" id="genNotes" name="existing_notes" rows="4" maxlength="4000" placeholder="例如：需要首屏、下载入口、角色介绍三栏；换皮模式下可粘贴现有 HTML 结构与文案…"></textarea>
-                <div class="field-foot"><span>换皮模式会保留粘贴的既有内容</span><span class="mono" id="genNotesCount">0 / 4000</span></div>
+                <label class="field-label" for="genNotes">补充核心模块，或粘贴/上传已有 HTML <span class="opt">可选</span></label>
+                <textarea class="input textarea" id="genNotes" name="existing_notes" rows="4" maxlength="50000" placeholder="例如：需要首屏、下载入口、角色介绍三栏；换皮模式下可粘贴或拖入现有 .html 文件…"></textarea>
+                <div class="field-foot">
+                  <span><input type="file" id="genHtmlFile" accept=".html,.htm,.txt,.md,.css,.jsx,.tsx" hidden><button type="button" class="upload-inline-btn" id="uploadGenHtml">上传 HTML 文件</button><button type="button" class="upload-inline-btn" id="scrubGenHtml">一键洗稿（去 CSS/SVG）</button> 换皮模式会保留既有内容</span>
+                  <span class="mono" id="genNotesCount">0 / 50000</span>
+                </div>
               </div>
 
               <label class="switch-row" for="genUseAi">

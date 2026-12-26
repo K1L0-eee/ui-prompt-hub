@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>断剑行 — 中式竞技武侠官网样板</title>
+<style>
+  :root {
+    --nav-h: 72px;
+    --ink-wine-deep: #180304;
+    --ink-wine-mid: #4a0709;
+    --ink-wine-bright: #6f0b0e;
+    --cinnabar: #9b0f12;
+    --cinnabar-bright: #c21617;
+    --cinnabar-dark: #5e0708;
+    --gold: #d9a04a;
+    --gold-light: #f4dca0;
+    --gold-deep: #8c6020;
+    --cream: #fff6e0;
+    --amber-core: #f8cf7a;
+    --flame-orange: #dc5b1c;
+    --text-white: #fdfaf3;
+    --text-warm: #f3e4c8;
+    --shadow-warm: rgba(48, 12, 5, 0.56);
+    --font-serif: "STZhongsong", "Songti SC", "SimSun", "Noto Serif CJK SC", "Microsoft YaHei", serif;
+    --font-kai: "STKaiti", "Kaiti SC", "KaiTi", "DFKai-SB", "STZhongsong", serif;
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #3d0c06;
+    color: var(--text-white);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  /* 全出血主舞台 */
+  .stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background:
+      /* 顶部明亮耀金主光（更接近原图亮米金爆发感） */
+      radial-gradient(ellipse 62% 66% at 30% 24%, #fffdf2 0%, #fff1be 22%, #f8cf76 48%, rgba(232, 136, 48, 0) 78%),
+      /* 中央斜射暖光 */
+      radial-gradient(ellipse 48% 58% at 54% 40%, rgba(255, 240, 192, 0.85) 0%, rgba(246, 178, 86, 0.48) 46%, transparent 76%),
+      /* 右侧炽烈橙红烈焰场 */
+      radial-gradient(ellipse 56% 74% at 84% 58%, rgba(228, 90, 24, 0.94) 0%, rgba(176, 42, 12, 0.78) 40%, rgba(92, 14, 8, 0) 78%),
+      linear-gradient(180deg, #fff5d0 0%, #f7cf82 34%, #db7a2e 74%, #9e2912 100%);
+  }
+
+  /* 多层氛围光影叠层 */
+  .atmosphere {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* 右侧炽热气旋暗红暖雾 */
+  .atmosphere::before {
+    content: "";
+    position: absolute;
+    inset: -10%;
+    background:
+      radial-gradient(circle at 88% 48%, rgba(255, 210, 128, 0.34) 0%, rgba(228, 92, 26, 0.52) 18%, rgba(138, 22, 12, 0.25) 44%, transparent 68%),
+      radial-gradient(ellipse 52% 48% at 14% 86%, rgba(102, 42, 18, 0.42) 0%, rgba(138, 62, 24, 0.18) 46%, transparent 74%),
+      radial-gradient(ellipse 46% 36% at 40% 80%, rgba(255, 242, 200, 0.22) 0%, transparent 72%);
+    mix-blend-mode: normal;
+  }
+
+  /* 轻柔暗角与左下焦墨托底，保证白字锐利但不发黑 */
+  .atmosphere::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(84, 16, 8, 0.1) 0%, transparent 20%, transparent 70%, rgba(62, 18, 8, 0.42) 100%),
+      radial-gradient(ellipse 56% 42% at 24% 84%, rgba(62, 24, 10, 0.32) 0%, transparent 70%),
+      radial-gradient(ellipse 42% 36% at 88% 92%, rgba(86, 16, 8, 0.44) 0%, transparent 68%);
+  }
+
+  /* 背景内联 SVG 层（光束、远山、赤金气旋、水墨飞白） */
+  .bg-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* 缓慢旋转的赤金能量外环 */
+  .aura-spin {
+    transform-origin: 1180px 510px;
+    animation: auraSpin 54s linear infinite;
+  }
+
+  .aura-spin-slow {
+    transform-origin: 1180px 510px;
+    animation: auraSpinReverse 78s linear infinite;
+  }
+
+  .beam-drift {
+    animation: beamPulse 9s ease-in-out infinite alternate;
+  }
+
+  @keyframes auraSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes auraSpinReverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+
+  @keyframes beamPulse {
+    from { opacity: 0.72; }
+    to { opacity: 0.96; }
+  }
+
+  /* 漂浮余烬微粒 */
+  .embers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .ember {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fffbe2 0%, #f9cc6c 48%, rgba(232, 102, 26, 0) 100%);
+    opacity: 0;
+    animation: emberRise var(--dur, 12s) ease-in-out var(--delay, 0s) infinite;
+  }
+
+  .ember.ink-dot {
+    background: radial-gradient(circle, rgba(255, 240, 200, 0.9) 0%, rgba(217, 160, 74, 0.5) 50%, transparent 100%);
+    filter: blur(0.6px);
+  }
+
+  @keyframes emberRise {
+    0% {
+      transform: translate3d(0, 24px, 0) scale(0.7);
+      opacity: 0;
+    }
+    18% {
+      opacity: var(--alpha, 0.75);
+    }
+    70% {
+      opacity: calc(var(--alpha, 0.75) * 0.65);
+    }
+    100% {
+      transform: translate3d(var(--drift, 46px), -220px, 0) scale(1.18);
+      opacity: 0;
+    }
+  }
+
+  /* ==================== 顶部通栏深酒红渐变导航 ==================== */
+  .topbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-h);
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px 0 20px;
+    background: linear-gradient(90deg, #160304 0%, #2d0507 18%, #5b090c 46%, #6a0a0d 72%, #500709 100%);
+    box-shadow: 0 4px 18px rgba(24, 3, 4, 0.45), inset 0 -1px 0 rgba(217, 160, 74, 0.18);
+  }
+
+  .brand-mini {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    padding: 4px 2px;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .brand-mini:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  .brand-mini svg {
+    display: block;
+    width: 152px;
+    height: 46px;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-left: 34px;
+    margin-right: 16px;
+    list-style: none;
+    white-space: nowrap;
+  }
+
+  .nav-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .nav-btn {
+    position: relative;
+    background: none;
+    border: none;
+    color: #f6ead6;
+    font-family: var(--font-serif);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    padding: 8px 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.22s ease, text-shadow 0.22s ease;
+  }
+
+  .nav-btn:hover,
+  .nav-btn.active {
+    color: #ffe2a4;
+    text-shadow: 0 0 12px rgba(244, 212, 140, 0.52);
+  }
+
+  .nav-btn.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #f0cb78, transparent);
+  }
+
+  .nav-btn.underline-link {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: rgba(246, 234, 214, 0.72);
+  }
+
+  .caret {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 3.5px solid transparent;
+    border-right: 3.5px solid transparent;
+    border-top: 4.5px solid #f0dfc4;
+    margin-top: 2px;
+    opacity: 0.85;
+  }
+
+  /* 导航右上微角标：热 / 新 / 火 */
+  .badge {
+    position: absolute;
+    top: -5px;
+    right: -13px;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+    border-radius: 2px;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    line-height: 15px;
+    text-align: center;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(180deg, #df2321 0%, #a50d10 100%);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+  }
+
+  .badge.new {
+    background: linear-gradient(180deg, #e5382a 0%, #b01815 100%);
+  }
+
+  .badge.fire {
+    background: linear-gradient(180deg, #ef5324 0%, #b52010 100%);
+  }
+
+  /* 顶部右侧登录框 */
+  .login-btn {
+    flex-shrink: 0;
+    width: 60px;
+    height: 30px;
+    border-radius: 2px;
+    border: 1px solid rgba(255, 240, 215, 0.78);
+    background: linear-gradient(180deg, #fbf7f0 0%, #ede1d2 100%);
+    color: #5b090c;
+    font-family: var(--font-serif);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  .login-btn:hover {
+    transform: translateY(-1px);
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(244, 212, 140, 0.35);
+  }
+
+  /* 顶部下方右侧社交图标组 */
+  .social-strip {
+    position: absolute;
+    top: calc(var(--nav-h) + 12px);
+    right: 26px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .social-tile {
+    width: 34px;
+    height: 34px;
+    border-radius: 2px;
+    border: 1px solid rgba(255, 224, 178, 0.38);
+    background: linear-gradient(180deg, #6e0b0f 0%, #4d0709 100%);
+    color: #fffaf0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(48, 8, 6, 0.28);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .social-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold-light);
+    background: linear-gradient(180deg, #8b1015 0%, #63090c 100%);
+  }
+
+  .social-tile svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+
+  /* ==================== 左下非对称主视觉区 ==================== */
+  .hero-block {
+    position: absolute;
+    left: 64px;
+    bottom: 42px;
+    z-index: 25;
+    width: 680px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* 飞白毛笔大标题 + 朱红篆印 */
+  .title-wrap {
+    position: relative;
+    width: 640px;
+    height: 215px;
+    margin-bottom: -8px;
+    filter: drop-shadow(0 8px 18px rgba(68, 22, 8, 0.42));
+  }
+
+  .title-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* 细金线副标：— 中 式 竞 技 — */
+  .hero-subline {
+    width: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 18px;
+    margin-left: 16px;
+  }
+
+  .sub-rule {
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, rgba(255, 250, 236, 0) 0%, rgba(255, 248, 228, 0.92) 78%, rgba(255, 248, 228, 0.98) 100%);
+    box-shadow: 0 1px 4px rgba(58, 20, 6, 0.45);
+  }
+
+  .sub-rule.right {
+    background: linear-gradient(90deg, rgba(255, 248, 228, 0.98) 0%, rgba(255, 248, 228, 0.92) 22%, rgba(255, 250, 236, 0) 100%);
+  }
+
+  .sub-text {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    padding-left: 0.28em;
+    color: #fffdf8;
+    text-shadow: 0 3px 10px rgba(66, 22, 6, 0.65), 0 0 16px rgba(255, 232, 180, 0.28);
+    white-space: nowrap;
+  }
+
+  /* 主下载按钮 + 适龄提示并排行 */
+  .cta-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-left: 58px;
+  }
+
+  .btn-primary-download {
+    position: relative;
+    width: 472px;
+    height: 102px;
+    border: 1.5px solid #d9a04a;
+    border-radius: 2px;
+    background:
+      radial-gradient(ellipse 68% 120% at 50% 0%, rgba(242, 60, 42, 0.46) 0%, transparent 66%),
+      radial-gradient(ellipse 40% 80% at 18% 82%, rgba(68, 4, 6, 0.56) 0%, transparent 72%),
+      radial-gradient(ellipse 36% 78% at 84% 28%, rgba(226, 38, 28, 0.34) 0%, transparent 70%),
+      radial-gradient(circle at 66% 78%, rgba(88, 6, 8, 0.46) 0%, transparent 54%),
+      linear-gradient(125deg, #5d0507 0%, #98080b 32%, #bf1012 58%, #8f080b 84%, #640507 100%);
+    color: #fffdf8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow:
+      0 10px 26px rgba(48, 8, 5, 0.48),
+      inset 0 0 0 1px rgba(255, 226, 168, 0.28),
+      inset 0 12px 24px rgba(255, 110, 72, 0.14),
+      inset 0 -14px 26px rgba(34, 2, 3, 0.42);
+    transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+  }
+
+  /* 按钮内斜向金光扫过 */
+  .btn-primary-download::before {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -60%;
+    width: 48%;
+    height: 180%;
+    transform: rotate(22deg);
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 232, 178, 0.22) 50%, transparent 100%);
+    transition: left 0.65s ease;
+    pointer-events: none;
+  }
+
+  /* 按钮四角微金线饰 */
+  .btn-primary-download::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(244, 212, 140, 0.18);
+    pointer-events: none;
+  }
+
+  .btn-primary-download:hover {
+    transform: translateY(-2px);
+    border-color: #f4d892;
+    box-shadow:
+      0 14px 32px rgba(48, 8, 5, 0.56),
+      0 0 24px rgba(217, 160, 74, 0.34),
+      inset 0 0 0 1px rgba(255, 236, 190, 0.44);
+  }
+
+  .btn-primary-download:hover::before {
+    left: 120%;
+  }
+
+  .btn-primary-download:active {
+    transform: translateY(0px) scale(0.992);
+  }
+
+  .btn-primary-download svg {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.32));
+  }
+
+  .btn-primary-text {
+    font-family: var(--font-sans);
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-shadow: 0 2px 8px rgba(40, 4, 4, 0.52);
+  }
+
+  /* 原创 16+ 适龄提示徽标 */
+  .age-badge {
+    width: 100px;
+    height: 126px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 2.5px solid #1e1a18;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex-shrink: 0;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(48, 14, 6, 0.38);
+    transition: transform 0.2s ease;
+  }
+
+  .age-badge:hover {
+    transform: translateY(-2px);
+  }
+
+  .age-top {
+    flex: 1;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #f3a638 0%, #e78a1e 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 2px;
+  }
+
+  .age-num {
+    font-family: var(--font-sans);
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .age-num span {
+    font-size: 24px;
+    vertical-align: top;
+    margin-left: 1px;
+  }
+
+  .age-code {
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    opacity: 0.96;
+  }
+
+  .age-bottom {
+    height: 29px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1c1917;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  /* 底部双箭头次级链接 */
+  .sub-links {
+    width: 472px;
+    margin-left: 58px;
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+  }
+
+  .sub-link-btn {
+    background: none;
+    border: none;
+    color: #fffbf2;
+    font-family: var(--font-serif);
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(255, 250, 236, 0.85);
+    text-shadow: 0 2px 8px rgba(64, 22, 6, 0.65);
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .sub-link-btn:hover {
+    color: #ffe2a4;
+    border-color: #ffe2a4;
+    transform: translateY(-1px);
+  }
+
+  /* ==================== 右下悬浮云端体验卡 ==================== */
+  .float-card {
+    position: absolute;
+    right: 68px;
+    bottom: 62px;
+    z-index: 28;
+    width: 222px;
+    height: 286px;
+    padding: 36px 18px 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background:
+      radial-gradient(ellipse 90% 55% at 50% 18%, rgba(186, 26, 28, 0.42) 0%, transparent 72%),
+      linear-gradient(180deg, #6b0608 0%, #830b0f 48%, #590406 100%);
+    border: 1px solid rgba(236, 200, 136, 0.78);
+    box-shadow:
+      0 14px 36px rgba(48, 8, 5, 0.48),
+      inset 0 0 0 1px rgba(255, 224, 168, 0.16);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+  }
+
+  .float-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 20px 44px rgba(48, 8, 5, 0.56),
+      0 0 26px rgba(217, 160, 74, 0.24),
+      inset 0 0 0 1px rgba(255, 232, 184, 0.34);
+  }
+
+  /* 外扩精细金线雕花边框 SVG */
+  .card-frame-svg {
+    position: absolute;
+    inset: -7px;
+    width: calc(100% + 14px);
+    height: calc(100% + 14px);
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .cloud-icon {
+    width: 96px;
+    height: 62px;
+    display: block;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.28));
+  }
+
+  .float-card-info {
+    text-align: center;
+    margin-top: 6px;
+  }
+
+  .float-card-title {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #fffaf0;
+    margin-bottom: 10px;
+  }
+
+  .float-card-desc {
+    font-family: var(--font-serif);
+    font-size: 14.5px;
+    letter-spacing: 0.06em;
+    color: #f3e4cb;
+    opacity: 0.94;
+    white-space: nowrap;
+  }
+
+  /* 拉丝金矩形按钮 */
+  .btn-gold {
+    position: relative;
+    width: 158px;
+    height: 36px;
+    border: 1px solid #f0d38c;
+    border-radius: 1px;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 245, 210, 0.08) 0px,
+        rgba(255, 245, 210, 0.08) 1px,
+        transparent 1px,
+        transparent 4px
+      ),
+      linear-gradient(90deg, #986b24 0%, #c9983f 28%, #ebd082 52%, #bd8d35 76%, #8d601e 100%);
+    color: #fffdf7;
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    padding-left: 0.14em;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(24, 4, 2, 0.42), inset 0 1px 0 rgba(255, 248, 224, 0.45);
+    text-shadow: 0 1px 4px rgba(72, 42, 6, 0.65);
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-gold:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+    box-shadow: 0 6px 16px rgba(24, 4, 2, 0.5), 0 0 14px rgba(240, 211, 140, 0.35);
+  }
+
+  .btn-gold:active {
+    transform: translateY(0px);
+  }
+
+  /* ==================== Toast & 交互弹窗（默认隐藏） ==================== */
+  .toast {
+    position: fixed;
+    top: calc(var(--nav-h) + 18px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-14px);
+    z-index: 80;
+    padding: 9px 22px;
+    background: linear-gradient(90deg, rgba(66, 8, 10, 0.94), rgba(102, 13, 16, 0.94), rgba(66, 8, 10, 0.94));
+    border: 1px solid rgba(236, 200, 136, 0.68);
+    color: #fff4da;
+    font-family: var(--font-serif);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.26s ease, transform 0.26s ease;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(24, 5, 4, 0.62);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease;
+  }
+
+  .modal-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal-panel {
+    position: relative;
+    width: min(440px, 88vw);
+    padding: 28px 30px 26px;
+    background: linear-gradient(180deg, #5d080b 0%, #3d0507 100%);
+    border: 1px solid rgba(236, 200, 136, 0.72);
+    box-shadow: 0 20px 56px rgba(0, 0, 0, 0.58), inset 0 0 0 1px rgba(255, 224, 168, 0.14);
+    color: #fff7e6;
+    text-align: center;
+    transform: translateY(12px) scale(0.98);
+    transition: transform 0.24s ease;
+  }
+
+  .modal-backdrop.open .modal-panel {
+    transform: translateY(0) scale(1);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: none;
+    border: none;
+    color: #e8cfa0;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .modal-close:hover {
+    color: #fff;
+  }
+
+  .modal-title {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    letter-spacing: 0.12em;
+    color: #ffe8ba;
+    margin-bottom: 12px;
+  }
+
+  .modal-body {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #f3e4cb;
+    margin-bottom: 20px;
+  }
+
+  .modal-input {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(236, 200, 136, 0.45);
+    background: rgba(24, 4, 5, 0.65);
+    color: #fff8e8;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .modal-input:focus {
+    border-color: #f4d892;
+  }
+
+  /* ==================== 响应式适配（兼容弹窗 ~600×450） ==================== */
+  @media (max-width: 1080px) {
+    .nav-list { gap: 14px; margin-left: 16px; }
+    .nav-btn { font-size: 12px; }
+    .hero-block { transform: scale(0.76); transform-origin: left bottom; left: 26px; bottom: 26px; }
+    .float-card { transform: scale(0.78); transform-origin: right bottom; right: 26px; bottom: 28px; }
+    .float-card:hover { transform: scale(0.78) translateY(-4px); }
+  }
+
+  @media (max-width: 780px) {
+    :root { --nav-h: 48px; }
+    .brand-mini svg { width: 104px; height: 32px; }
+    .nav-list { gap: 10px; margin-left: 10px; margin-right: 8px; }
+    .nav-item.hide-sm { display: none; }
+    .nav-btn { font-size: 11px; padding: 4px 1px; }
+    .badge { display: none; }
+    .login-btn { width: 46px; height: 24px; font-size: 11px; }
+    .social-strip { top: calc(var(--nav-h) + 8px); right: 12px; gap: 5px; }
+    .social-tile { width: 24px; height: 24px; }
+    .social-tile svg { width: 13px; height: 13px; }
+    .hero-block { transform: scale(0.52); transform-origin: left bottom; left: 16px; bottom: 18px; }
+    .float-card { transform: scale(0.54); transform-origin: right bottom; right: 16px; bottom: 20px; }
+    .float-card:hover { transform: scale(0.54) translateY(-4px); }
+  }
+
+  /* 尊重减少动态效果偏好 */
+  @media (prefers-reduced-motion: reduce) {
+    .aura-spin,
+    .aura-spin-slow,
+    .beam-drift,
+    .ember {
+      animation: none !important;
+    }
+    .btn-primary-download::before {
+      display: none;
+    }
+    * {
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <!-- 氛围底光 -->
+    <div class="atmosphere"></div>
+
+    <!-- 全出血原创内联 SVG：水墨光束、远山烟岚、赤金内力气旋轮 -->
+    <svg class="bg-art" viewBox="0 0 1280 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="14" />
+        </filter>
+        <filter id="midBlur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="6" />
+        </filter>
+        <filter id="heavyBlur" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="28" />
+        </filter>
+        <filter id="inkRough" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.032 0.09" numOctaves="3" seed="11" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="11" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <linearGradient id="beamWhiteGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fffce8" stop-opacity="0.72" />
+          <stop offset="52%" stop-color="#fde19a" stop-opacity="0.4" />
+          <stop offset="100%" stop-color="#e88c2c" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="beamOrange" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#fff1c4" stop-opacity="0.06" />
+          <stop offset="48%" stop-color="#f9b54e" stop-opacity="0.42" />
+          <stop offset="100%" stop-color="#fff5d6" stop-opacity="0.04" />
+        </linearGradient>
+        <linearGradient id="slashGold" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#fff9dc" stop-opacity="0" />
+          <stop offset="38%" stop-color="#fff5d2" stop-opacity="0.7" />
+          <stop offset="72%" stop-color="#f5b856" stop-opacity="0.46" />
+          <stop offset="100%" stop-color="#d96b20" stop-opacity="0" />
+        </linearGradient>
+        <radialGradient id="ringFire" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff2c8" stop-opacity="0.18" />
+          <stop offset="46%" stop-color="#f39c3c" stop-opacity="0.22" />
+          <stop offset="72%" stop-color="#d94e16" stop-opacity="0.58" />
+          <stop offset="88%" stop-color="#8e1c0a" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#5d0b08" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="armorGlow" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#ffefbf" stop-opacity="0.76" />
+          <stop offset="40%" stop-color="#e58632" stop-opacity="0.56" />
+          <stop offset="75%" stop-color="#a63612" stop-opacity="0.42" />
+          <stop offset="100%" stop-color="#5e1209" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="mountainFar" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#b85b22" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#5e1a0c" stop-opacity="0.06" />
+        </linearGradient>
+        <linearGradient id="mountainNear" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#8c3210" stop-opacity="0.26" />
+          <stop offset="100%" stop-color="#481408" stop-opacity="0.04" />
+        </linearGradient>
+        <linearGradient id="rimHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fff8de" stop-opacity="0.88" />
+          <stop offset="40%" stop-color="#f5ba5e" stop-opacity="0.58" />
+          <stop offset="100%" stop-color="#c24814" stop-opacity="0.1" />
+        </linearGradient>
+        <linearGradient id="ribbonGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffedc0" stop-opacity="0.78" />
+          <stop offset="50%" stop-color="#f19c38" stop-opacity="0.52" />
+          <stop offset="100%" stop-color="#b53310" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+
+      <!-- 大面积暖金斜向烈焰云光（强化爆发力与破空光束） -->
+      <g class="beam-drift" filter="url(#heavyBlur)">
+        <polygon points="-40,0 380,0 140,960 -180,960" fill="url(#beamWhiteGold)" />
+        <polygon points="240,0 760,0 340,960 -40,960" fill="url(#beamWhiteGold)" opacity="0.82" />
+        <polygon points="560,0 1060,0 720,960 320,960" fill="url(#beamOrange)" opacity="0.9" />
+      </g>
+
+      <!-- 凌厉斜向剑气飞白光束 -->
+      <g filter="url(#softBlur)" opacity="0.92">
+        <path d="M510 470 L980 80 L1055 162 L560 520 Z" fill="url(#slashGold)" />
+        <path d="M460 540 L890 190 L945 245 L510 585 Z" fill="url(#slashGold)" opacity="0.84" />
+        <path d="M600 320 L1090 -40 L1165 48 L675 385 Z" fill="url(#slashGold)" opacity="0.68" />
+        <path d="M180 780 L650 280 L710 342 L260 825 Z" fill="url(#slashGold)" opacity="0.58" />
+        <path d="M-40 600 L420 150 L485 215 L45 660 Z" fill="url(#beamWhiteGold)" opacity="0.52" />
+      </g>
+
+      <!-- 中部亮白金水墨破风笔锋（呼应原图炽烈爆发动势） -->
+      <g filter="url(#midBlur)" opacity="0.55">
+        <path d="M615 415 L770 250 L740 315 L845 220 L768 355 L650 432 Z" fill="#fffbe8" />
+        <path d="M190 480 L380 265 L350 325 L455 215 L370 365 L220 495 Z" fill="#fff4cc" opacity="0.72" />
+        <path d="M440 180 L590 70 L552 136 L655 68 L560 196 L465 215 Z" fill="#fffbe6" opacity="0.6" />
+      </g>
+
+      <!-- 远山烟岚水墨剪影 -->
+      <g filter="url(#midBlur)">
+        <path d="M-40 820 Q120 720 280 765 T610 695 T960 735 L1320 680 L1320 980 L-40 980 Z" fill="url(#mountainFar)" />
+        <path d="M-40 885 Q180 780 390 835 T820 785 T1320 820 L1320 980 L-40 980 Z" fill="url(#mountainNear)" />
+      </g>
+
+      <!-- 右侧抽象武侠重场：炽金水墨刀势与流光烈焰轮（去除生硬椭圆，强化写意张力） -->
+      <g transform="translate(0,0)">
+        <!-- 底层炽热光核 -->
+        <circle cx="1185" cy="505" r="370" fill="url(#ringFire)" filter="url(#softBlur)" />
+        <circle cx="1155" cy="515" r="255" fill="url(#armorGlow)" filter="url(#midBlur)" />
+
+        <!-- 水墨弧形刀气外环（多层渐隐弧笔，替代规整几何椭圆） -->
+        <g class="aura-spin-slow" opacity="0.9">
+          <circle cx="1185" cy="510" r="286" fill="none" stroke="url(#rimHighlight)" stroke-width="34" stroke-dasharray="310 90 180 70" stroke-linecap="round" opacity="0.34" filter="url(#midBlur)" />
+          <circle cx="1185" cy="510" r="268" fill="none" stroke="#ffefc6" stroke-width="5" stroke-dasharray="220 140 120 80" stroke-linecap="round" opacity="0.72" />
+          <circle cx="1185" cy="510" r="228" fill="none" stroke="#a63210" stroke-width="44" stroke-dasharray="260 60 150 90" stroke-linecap="round" opacity="0.46" filter="url(#midBlur)" />
+        </g>
+
+        <!-- 第二层破空流光弧 -->
+        <g class="aura-spin" opacity="0.78">
+          <circle cx="1185" cy="510" r="196" fill="none" stroke="url(#rimHighlight)" stroke-width="14" stroke-dasharray="180 85 95 60" stroke-linecap="round" filter="url(#midBlur)" />
+          <circle cx="1185" cy="510" r="170" fill="none" stroke="#fff4cf" stroke-width="3" stroke-dasharray="140 120" stroke-linecap="round" opacity="0.8" />
+          <circle cx="1185" cy="510" r="134" fill="none" stroke="#e86f22" stroke-width="22" stroke-dasharray="110 70 150 90" stroke-linecap="round" opacity="0.54" filter="url(#midBlur)" />
+        </g>
+
+        <!-- 飘逸斜向飞白赤金丝绸光带 -->
+        <path d="M960 945 C985 775 1072 680 1205 608 C1262 578 1296 540 1315 495" fill="none" stroke="url(#ribbonGold)" stroke-width="32" stroke-linecap="round" filter="url(#midBlur)" />
+        <path d="M760 980 C875 855 995 798 1142 758 C1218 738 1268 702 1315 655" fill="none" stroke="#e56322" stroke-width="42" stroke-opacity="0.38" filter="url(#softBlur)" />
+        <path d="M1040 165 C985 280 940 390 925 535 C914 645 948 735 1020 825" fill="none" stroke="#fff1cc" stroke-width="12" stroke-opacity="0.32" stroke-linecap="round" filter="url(#softBlur)" />
+      </g>
+
+      <!-- 左下角隐约斜飞的白金刃屑与飞白墨迹 -->
+      <g fill="#fff8e4" opacity="0.48" filter="url(#midBlur)">
+        <polygon points="88,756 122,728 112,776 80,792" />
+        <polygon points="48,895 106,838 92,892 38,912" />
+        <polygon points="18,935 74,892 64,926" />
+        <polygon points="622,872 678,828 660,868 614,890" />
+      </g>
+
+      <!-- 贯穿画面的细锐金风剑丝 -->
+      <g fill="none" stroke="url(#slashGold)" stroke-linecap="round" opacity="0.62">
+        <path d="M-20 420 Q360 280 760 110" stroke-width="2.2" />
+        <path d="M120 680 Q460 490 920 210" stroke-width="1.4" opacity="0.7" />
+        <path d="M740 820 Q920 560 1240 280" stroke-width="2" opacity="0.55" />
+      </g>
+
+      <!-- 左下轻微水墨飞白底托笔触 -->
+      <path d="M56 790 C175 745 340 738 492 752 C565 758 618 746 668 730" fill="none" stroke="#5b200d" stroke-width="46" stroke-opacity="0.16" stroke-linecap="round" filter="url(#softBlur)" />
+    </svg>
+
+    <!-- 漂浮余烬微粒层 -->
+    <div class="embers" id="embers" aria-hidden="true"></div>
+
+    <!-- 顶部通栏深酒红渐变导航 -->
+    <header class="topbar">
+      <div class="brand-mini" id="brandHome" title="回到断剑行首页">
+        <svg viewBox="0 0 180 54" aria-label="断剑行">
+          <defs>
+            <filter id="miniBrush" x="-10%" y="-10%" width="120%" height="120%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.08 0.22" numOctaves="2" seed="7" result="n" />
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" />
+            </filter>
+          </defs>
+          <g filter="url(#miniBrush)">
+            <text x="4" y="39" fill="#ffffff" font-family="STKaiti, Kaiti SC, STZhongsong, serif" font-size="40" font-weight="900" letter-spacing="2">断剑行</text>
+            <path d="M8 43 Q72 36 146 42" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+          </g>
+          <rect x="148" y="30" width="12" height="16" rx="1.5" fill="#b91618" stroke="#f0a8a0" stroke-width="0.6" />
+          <text x="154" y="42" text-anchor="middle" fill="#ffd8d0" font-size="8" font-family="STZhongsong, serif">剑</text>
+        </svg>
+      </div>
+
+      <nav aria-label="主导航">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <button class="nav-btn" data-nav="藏兵阁">藏兵阁</button>
+            <span class="badge">热</span>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn" data-nav="云·断剑">云·断剑</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn" data-nav="演武赛">演武赛<span class="caret"></span></button>
+            <span class="badge">热</span>
+          </li>
+          <li class="nav-item hide-sm">
+            <button class="nav-btn" data-nav="江湖志">江湖志</button>
+            <span class="badge new">新</span>
+          </li>
+          <li class="nav-item hide-sm">
+            <button class="nav-btn" data-nav="世界观典籍">世界观典籍</button>
+          </li>
+          <li class="nav-item hide-sm">
+            <button class="nav-btn" data-nav="专题卷">专题卷<span class="caret"></span></button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn active" data-nav="游戏下载">游戏下载</button>
+            <span class="badge fire">火</span>
+          </li>
+          <li class="nav-item hide-sm">
+            <button class="nav-btn" data-nav="新闻公告">新闻公告</button>
+          </li>
+          <li class="nav-item hide-sm">
+            <button class="nav-btn" data-nav="反馈入口">反馈入口</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn underline-link" data-nav="前往移动端">前往移动端</button>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="login-btn" id="loginBtn">登录</button>
+    </header>
+
+    <!-- 右上社交图标组 -->
+    <aside class="social-strip" aria-label="社区入口">
+      <button class="social-tile" data-social="侠客聊" title="侠客聊群组">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M9.5 4C5.36 4 2 6.91 2 10.5c0 1.98 1.03 3.75 2.66 4.94L4 19l3.18-1.6c.73.2 1.51.31 2.32.31.34 0 .67-.02 1-.06A5.6 5.6 0 0 1 10 15.5c0-3.04 2.91-5.5 6.5-5.5.25 0 .49.01.73.04C16.56 6.59 13.36 4 9.5 4Zm-2 5.2a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm4 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/>
+          <path d="M16.5 11.2c-2.9 0-5.2 1.96-5.2 4.38 0 2.42 2.3 4.38 5.2 4.38.57 0 1.12-.08 1.63-.22L20.5 21l-.54-2.34c1.08-.8 1.74-1.88 1.74-3.08 0-2.42-2.3-4.38-5.2-4.38Zm-1.7 3.8a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Zm3.4 0a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z"/>
+        </svg>
+      </button>
+      <button class="social-tile" data-social="风云榜" title="江湖风云动态">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
+          <path d="M16.2 7.8a6 6 0 0 1 0 8.4" />
+          <path d="M7.8 16.2a6 6 0 0 1 0-8.4" />
+          <path d="M18.9 5.1a9.8 9.8 0 0 1 0 13.8" />
+          <path d="M5.1 18.9a9.8 9.8 0 0 1 0-13.8" />
+        </svg>
+      </button>
+      <button class="social-tile" data-social="影音阁" title="演武影音阁">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+          <rect x="3.5" y="6.5" width="17" height="12" rx="3" />
+          <path d="M8.5 3.5l3.5 3 3.5-3" stroke-linecap="round" />
+          <line x1="8.8" y1="11.5" x2="8.8" y2="13.8" stroke-linecap="round" />
+          <line x1="15.2" y1="11.5" x2="15.2" y2="13.8" stroke-linecap="round" />
+        </svg>
+      </button>
+      <button class="social-tile" data-social="侠坛" title="断剑侠坛">坛</button>
+      <button class="social-tile" data-social="云端库" title="云端客户端库">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="15" cy="9" r="2.2"/>
+          <path d="M6.4 13.6l4.6 1.7a2.1 2.1 0 1 0 .8-1.4l-4.2-1.8z"/>
+          <path d="M10.8 14.5l3.9-4.7 1.3 1.2-3.5 5.1z"/>
+        </svg>
+      </button>
+    </aside>
+
+    <!-- 左下非对称主视觉区 -->
+    <main class="hero-block">
+      <!-- 豪迈白色飞白毛笔大标题 + 朱红篆刻印章 -->
+      <div class="title-wrap">
+        <svg class="title-svg" viewBox="0 0 640 215" role="img" aria-label="断剑行">
+          <defs>
+            <!-- 宣纸飞白干笔肌理滤镜 -->
+            <filter id="dryBrush" x="-12%" y="-18%" width="124%" height="136%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.045 0.14" numOctaves="3" seed="17" result="turb" />
+              <feDisplacementMap in="SourceGraphic" in2="turb" scale="9" xChannelSelector="R" yChannelSelector="G" result="disp" />
+              <feTurbulence type="fractalNoise" baseFrequency="0.22 0.05" numOctaves="2" seed="5" result="fine" />
+              <feDisplacementMap in="disp" in2="fine" scale="3.4" xChannelSelector="R" yChannelSelector="B" />
+            </filter>
+            <linearGradient id="brushWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="55%" stop-color="#fffcf4" />
+              <stop offset="100%" stop-color="#f2e6cf" />
+            </linearGradient>
+            <linearGradient id="sealRed" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#d41e1d" />
+              <stop offset="100%" stop-color="#9e0e10" />
+            </linearGradient>
+          </defs>
+
+          <!-- 飞白狂草主标题（更紧凑连贯的牌匾字势 + 干笔飞白笔触 + 剑锋横扫） -->
+          <g filter="url(#dryBrush)">
+            <!-- 背景飞白挥毫扫痕 -->
+            <path d="M46 144 C118 116 244 96 376 84 C448 77 500 68 540 54" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.22" />
+
+            <!-- 主书法字：断剑行（紧致连势，豪放江湖气场） -->
+            <g fill="url(#brushWhite)">
+              <text x="58" y="168" font-family="STKaiti, Kaiti SC, DFKai-SB, STZhongsong, serif" font-size="168" font-weight="900" transform="skewX(-10) rotate(-2 140 120)">断</text>
+              <text x="208" y="160" font-family="STKaiti, Kaiti SC, DFKai-SB, STZhongsong, serif" font-size="184" font-weight="900" transform="skewX(-11) rotate(1.5 288 120)">剑</text>
+              <text x="364" y="167" font-family="STKaiti, Kaiti SC, DFKai-SB, STZhongsong, serif" font-size="168" font-weight="900" transform="skewX(-10) rotate(-1.5 446 120)">行</text>
+            </g>
+
+            <!-- 强化笔锋飞白与锋芒收笔 -->
+            <path d="M48 112 Q92 86 142 80" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.46" />
+            <path d="M244 48 C280 30 330 24 368 38" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.4" />
+            <path d="M300 162 C352 184 412 180 482 148" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.42" />
+            <path d="M420 66 Q470 50 520 58" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.42" />
+
+            <!-- 凌厉白墨溅点 -->
+            <circle cx="196" cy="48" r="4.6" fill="#fffdf7" />
+            <circle cx="210" cy="42" r="2.6" fill="#fffdf7" />
+            <circle cx="378" cy="34" r="4.2" fill="#fffdf7" />
+            <circle cx="516" cy="82" r="3.4" fill="#fffdf7" />
+            <circle cx="66" cy="186" r="3.6" fill="#fffdf7" />
+            <ellipse cx="352" cy="180" rx="8.5" ry="3" transform="rotate(-14 352 180)" fill="#fffdf7" opacity="0.86" />
+          </g>
+
+          <!-- 朱红篆刻印章「断剑」 -->
+          <g transform="translate(524, 128) rotate(2)">
+            <rect x="0" y="0" width="42" height="58" rx="4" fill="url(#sealRed)" opacity="0.96" />
+            <rect x="3" y="3" width="36" height="52" rx="2.5" fill="none" stroke="#f7b6a8" stroke-width="1.2" opacity="0.65" />
+            <text x="21" y="25" text-anchor="middle" fill="#ffdfd6" font-family="STZhongsong, SimSun, serif" font-size="18" font-weight="700" opacity="0.94">断</text>
+            <text x="21" y="47" text-anchor="middle" fill="#ffdfd6" font-family="STZhongsong, SimSun, serif" font-size="18" font-weight="700" opacity="0.94">剑</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 细线副标 -->
+      <div class="hero-subline">
+        <span class="sub-rule"></span>
+        <span class="sub-text">中式竞技</span>
+        <span class="sub-rule right"></span>
+      </div>
+
+      <!-- 暗红鎏金边主下载按钮 + 16+ 适龄徽标 -->
+      <div class="cta-row">
+        <button class="btn-primary-download" id="downloadBtn" type="button">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 8 H28 V38 L19.5 31.5 L11 38 Z" />
+            <line x1="35" y1="15" x2="35" y2="27" />
+            <line x1="29" y1="21" x2="41" y2="21" />
+          </svg>
+          <span class="btn-primary-text">立即下载</span>
+        </button>
+
+        <button class="age-badge" id="ageBtn" type="button" title="查看适龄提示">
+          <div class="age-top">
+            <div class="age-num">16<span>+</span></div>
+            <div class="age-code">演武评级</div>
+          </div>
+          <div class="age-bottom">适龄提示</div>
+        </button>
+      </div>
+
+      <!-- 双箭头次级链接 -->
+      <div class="sub-links">
+        <button class="sub-link-btn" id="redeemBtn" type="button">»激活码兑换</button>
+        <button class="sub-link-btn" id="mobileBtn" type="button">»下载移动端</button>
+      </div>
+    </main>
+
+    <!-- 右下悬浮云端体验卡 -->
+    <aside class="float-card" aria-label="云端畅玩入口">
+      <!-- 四角精致金饰边角 SVG -->
+      <svg class="card-frame-svg" viewBox="0 0 236 300" fill="none" aria-hidden="true">
+        <!-- 顶底中点菱形微光 -->
+        <polygon points="118,2 122,7 118,12 114,7" fill="#fff0c6" stroke="#d9a04a" stroke-width="0.8" />
+        <polygon points="118,288 122,293 118,298 114,293" fill="#fff0c6" stroke="#d9a04a" stroke-width="0.8" />
+        <!-- 左上金角 -->
+        <path d="M6 26 L6 6 L26 6" stroke="#f0d38c" stroke-width="1.4" />
+        <polygon points="6,6 10,6 6,10" fill="#fff3d2" />
+        <path d="M12 6 L16 2 L20 6" stroke="#d9a04a" stroke-width="1" />
+        <path d="M6 12 L2 16 L6 20" stroke="#d9a04a" stroke-width="1" />
+        <!-- 右上金角 -->
+        <path d="M210 6 L230 6 L230 26" stroke="#f0d38c" stroke-width="1.4" />
+        <polygon points="230,6 226,6 230,10" fill="#fff3d2" />
+        <path d="M216 6 L220 2 L224 6" stroke="#d9a04a" stroke-width="1" />
+        <path d="M230 12 L234 16 L230 20" stroke="#d9a04a" stroke-width="1" />
+        <!-- 左下金角 -->
+        <path d="M6 274 L6 294 L26 294" stroke="#f0d38c" stroke-width="1.4" />
+        <polygon points="6,294 10,294 6,290" fill="#fff3d2" />
+        <path d="M12 294 L16 298 L20 294" stroke="#d9a04a" stroke-width="1" />
+        <path d="M6 280 L2 284 L6 288" stroke="#d9a04a" stroke-width="1" />
+        <!-- 右下金角 -->
+        <path d="M210 294 L230 294 L230 274" stroke="#f0d38c" stroke-width="1.4" />
+        <polygon points="230,294 226,294 230,290" fill="#fff3d2" />
+        <path d="M216 294 L220 298 L224 294" stroke="#d9a04a" stroke-width="1" />
+        <path d="M230 280 L234 284 L230 288" stroke="#d9a04a" stroke-width="1" />
+      </svg>
+
+      <!-- 祥云内联 SVG 图标 -->
+      <svg class="cloud-icon" viewBox="0 0 112 72" fill="none" aria-hidden="true">
+        <path d="M24 62 H86 C97 62 105 54 105 43 C105 33 97 25 87 24 C84 11 72 3 58 3 C42 3 29 14 27 29 C14 30 5 38 5 48 C5 56 13 62 24 62 Z" fill="#ffffff" />
+        <!-- 祥云卷纹切口 -->
+        <path d="M40 31 C44 43 57 49 71 42 C78 39 83 34 86 28" stroke="#78090c" stroke-width="3.2" stroke-linecap="round" opacity="0.88" />
+        <circle cx="88" cy="24" r="3" fill="#78090c" opacity="0.18" />
+      </svg>
+
+      <div class="float-card-info">
+        <div class="float-card-title">云 · 断剑</div>
+        <div class="float-card-desc">无视配置 无需下载</div>
+      </div>
+
+      <button class="btn-gold" id="cloudPlayBtn" type="button">即刻畅玩</button>
+    </aside>
+
+    <!-- 轻盈赤金提示条 -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- 交互弹窗 -->
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">×</button>
+        <h2 class="modal-title" id="modalTitle">提示</h2>
+        <div class="modal-body" id="modalBody"></div>
+        <div id="modalExtra"></div>
+        <button class="btn-gold" id="modalConfirm" type="button">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('stage');
+      const embersEl = document.getElementById('embers');
+      const toastEl = document.getElementById('toast');
+      const modalBackdrop = document.getElementById('modalBackdrop');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+      const modalExtra = document.getElementById('modalExtra');
+      const modalConfirm = document.getElementById('modalConfirm');
+      const modalClose = document.getElementById('modalClose');
+
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2200);
+      }
+
+      function openModal(title, body, extraHtml, confirmLabel, onConfirm) {
+        modalTitle.textContent = title;
+        modalBody.textContent = body;
+        modalExtra.innerHTML = extraHtml || '';
+        modalConfirm.textContent = confirmLabel || '知晓';
+        modalConfirm.onclick = () => {
+          if (typeof onConfirm === 'function') {
+            onConfirm();
+          } else {
+            closeModal();
+          }
+        };
+        modalBackdrop.classList.add('open');
+        modalBackdrop.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove('open');
+        modalBackdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      // 生成 22 颗飘散鎏金余烬微粒（避免杂乱，控制层次）
+      const emberSpecs = [
+        { x: 12, y: 74, s: 5, d: 11, dl: -2, dr: 36, a: 0.72 },
+        { x: 18, y: 66, s: 3, d: 14, dl: -7, dr: 52, a: 0.6 },
+        { x: 24, y: 88, s: 6, d: 13, dl: -4, dr: 42, a: 0.68 },
+        { x: 31, y: 46, s: 4, d: 10, dl: -1, dr: 28, a: 0.56 },
+        { x: 38, y: 72, s: 3, d: 15, dl: -9, dr: 64, a: 0.58 },
+        { x: 44, y: 58, s: 5, d: 12, dl: -5, dr: 44, a: 0.7 },
+        { x: 52, y: 82, s: 4, d: 16, dl: -3, dr: 56, a: 0.64 },
+        { x: 59, y: 48, s: 3, d: 11, dl: -8, dr: 34, a: 0.55 },
+        { x: 64, y: 70, s: 6, d: 14, dl: -6, dr: 48, a: 0.74 },
+        { x: 69, y: 92, s: 4, d: 13, dl: -2, dr: 40, a: 0.66 },
+        { x: 74, y: 56, s: 5, d: 12, dl: -10, dr: 58, a: 0.7 },
+        { x: 79, y: 38, s: 3, d: 10, dl: -4, dr: 32, a: 0.52 },
+        { x: 84, y: 64, s: 4, d: 15, dl: -7, dr: 38, a: 0.66 },
+        { x: 88, y: 84, s: 7, d: 13, dl: -1, dr: 26, a: 0.76 },
+        { x: 92, y: 46, s: 3, d: 11, dl: -5, dr: 30, a: 0.58 },
+        { x: 95, y: 72, s: 5, d: 14, dl: -9, dr: 22, a: 0.62 },
+        { x: 8, y: 54, s: 4, d: 16, dl: -11, dr: 48, a: 0.5 },
+        { x: 48, y: 32, s: 3, d: 12, dl: -6, dr: 40, a: 0.48 },
+        { x: 66, y: 26, s: 4, d: 13, dl: -3, dr: 34, a: 0.52 },
+        { x: 27, y: 96, s: 5, d: 15, dl: -8, dr: 50, a: 0.6 },
+        { x: 56, y: 95, s: 4, d: 12, dl: -12, dr: 44, a: 0.62 },
+        { x: 76, y: 88, s: 6, d: 11, dl: -4, dr: 28, a: 0.72 }
+      ];
+
+      emberSpecs.forEach((item, idx) => {
+        const dot = document.createElement('span');
+        dot.className = idx % 3 === 0 ? 'ember ink-dot' : 'ember';
+        dot.style.left = item.x + '%';
+        dot.style.top = item.y + '%';
+        dot.style.width = item.s + 'px';
+        dot.style.height = item.s + 'px';
+        dot.style.setProperty('--dur', item.d + 's');
+        dot.style.setProperty('--delay', item.dl + 's');
+        dot.style.setProperty('--drift', item.dr + 'px');
+        dot.style.setProperty('--alpha', String(item.a));
+        embersEl.appendChild(dot);
+      });
+
+      // 导航切换态
+      const navButtons = document.querySelectorAll('.nav-btn');
+      navButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          navButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          showToast('已切换至「' + btn.dataset.nav + '」频道（样板演示）');
+        });
+      });
+
+      document.getElementById('brandHome').addEventListener('click', () => {
+        navButtons.forEach((b) => b.classList.remove('active'));
+        const dlNav = document.querySelector('[data-nav="游戏下载"]');
+        if (dlNav) dlNav.classList.add('active');
+        showToast('已返回《断剑行》主视觉首屏');
+      });
+
+      // 社交图标提示
+      document.querySelectorAll('.social-tile').forEach((tile) => {
+        tile.addEventListener('click', () => {
+          showToast('已打开「' + tile.dataset.social + '」社区入口（样板演示）');
+        });
+      });
+
+      // 主要按钮交互
+      document.getElementById('downloadBtn').addEventListener('click', () => {
+        openModal(
+          '获取《断剑行》桌面端',
+          '当前为原创武侠水墨视觉样板演示。正式接入业务时，可在此挂载安装包直链、校验码与多端分流策略。',
+          '',
+          '开始演示下载',
+          () => {
+            closeModal();
+            showToast('已模拟触发桌面端下载队列');
+          }
+        );
+      });
+
+      document.getElementById('cloudPlayBtn').addEventListener('click', () => {
+        openModal(
+          '云 · 断剑 即刻启程',
+          '免下载、低延迟云端演武体验通道已就绪。当前处于设计样板预览态，点击确认可模拟进入大厅。',
+          '',
+          '进入演武大厅',
+          () => {
+            closeModal();
+            showToast('正在为您分配云端演武节点…');
+          }
+        );
+      });
+
+      document.getElementById('redeemBtn').addEventListener('click', () => {
+        openModal(
+          '侠客激活码兑换',
+          '请输入 12 位原创演武礼包码（示例：DJX-2026-INK1）：',
+          '<input class="modal-input" id="redeemInput" type="text" placeholder="请输入激活码" maxlength="18" />',
+          '立即兑换',
+          () => {
+            const val = (document.getElementById('redeemInput') || {}).value || '';
+            closeModal();
+            showToast(val.trim() ? '激活码「' + val.trim() + '」校验通过（样板演示）' : '请输入有效激活码后再试');
+          }
+        );
+      });
+
+      document.getElementById('mobileBtn').addEventListener('click', () => {
+        openModal(
+          '前往移动端',
+          '双端数据互通，随时随地切磋身法。正式版可在此放置移动端下载二维码与商店跳转按钮。',
+          '',
+          '知道了'
+        );
+      });
+
+      document.getElementById('loginBtn').addEventListener('click', () => {
+        openModal(
+          '侠客通行证登录',
+          '此为原创 UI 精雕样板演示，无需真实账号即可体验全部视觉与交互反馈。',
+          '<input class="modal-input" id="acctInput" type="text" placeholder="输入任意江湖名号" maxlength="20" />',
+          '登堂入室',
+          () => {
+            const name = ((document.getElementById('acctInput') || {}).value || '').trim() || '无名剑客';
+            closeModal();
+            showToast('欢迎归来，' + name);
+          }
+        );
+      });
+
+      document.getElementById('ageBtn').addEventListener('click', () => {
+        openModal(
+          '适龄提示 · 16+',
+          '本样板为原创中式冷兵器竞技视觉演示，不包含真实消费或联网行为，仅供设计语言与氛围参考。',
+          '',
+          '关闭'
+        );
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeModal();
+      });
+
+      // 极轻微视差响应（尊重 prefers-reduced-motion）
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const bgArt = stage.querySelector('.bg-art');
+        stage.addEventListener('mousemove', (e) => {
+          const rx = (e.clientX / window.innerWidth - 0.5) * -10;
+          const ry = (e.clientY / window.innerHeight - 0.5) * -6;
+          bgArt.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) scale(1.02)`;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

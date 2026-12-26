@@ -10,6 +10,7 @@ import urllib.request
 from typing import Any
 
 from compliance.validator import load_guardrails
+from prompt_engine import BRIDGE_RULE, fallback_component_mapping, strip_inline_prohibitions
 
 PROVIDERS: dict[str, dict[str, Any]] = {
     "deepseek": {
@@ -98,6 +99,30 @@ def validate_generated_html(html: str, stop_reason: str | None = None) -> list[s
     return errors
 
 
+def compact_html_for_reskin(raw: str, max_chars: int = 24000) -> str:
+    """Compact large HTML inputs without losing semantic structure or copy."""
+    text = (raw or "").strip()
+    if len(text) <= max_chars:
+        return text
+    # 1. Strip base64 image blobs first (biggest source of wasted length)
+    text = re.sub(r"data:image/[^\"'\s)]+", "data:image/omitted", text, flags=re.IGNORECASE)
+    # 2. Strip HTML comments
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
+    if len(text) <= max_chars:
+        return text.strip()
+    # 3. Strip <style>, bloated <svg>, and verbose inline style="..." since reskin rebuilds styling
+    text = re.sub(r"<style\b[^>]*>.*?</style>", "", text, flags=re.DOTALL | re.IGNORECASE)
+    text = re.sub(r"<svg\b[^>]*>.*?</svg>", "<!-- svg -->", text, flags=re.DOTALL | re.IGNORECASE)
+    text = re.sub(r'\s+style="[^"]{40,}"', "", text, flags=re.IGNORECASE)
+    text = re.sub(r"\s+style='[^']{40,}'", "", text, flags=re.IGNORECASE)
+    # 4. Collapse excessive whitespace runs
+    text = re.sub(r"[ \t]{2,}", " ", text)
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()
+    if len(text) <= max_chars:
+        return text
+    return text[:max_chars].strip()
+
+
 def _check_banned_terms(texts: list[str], policy: dict[str, Any]) -> None:
     banned = [t for t in policy.get("banned_brand_terms", []) if isinstance(t, str) and t.strip()]
     joined = "\n".join(t for t in texts if isinstance(t, str))
@@ -119,20 +144,28 @@ def _build_prompts(
     palette = style.get("palette") or {}
     typo = style.get("typography") or {}
     rules = "\n".join(f"- {r}" for r in (style.get("anti_ai_rules") or []))
-    spec = str(style.get("design_spec_prompt") or "")
+    spec = strip_inline_prohibitions(str(style.get("design_spec_prompt") or ""))
+    if "【通用工具组件映射】" not in spec:
+        spec = spec.rstrip() + "\n" + fallback_component_mapping(style)
 
+    length_rule = (
+        "7. 篇幅控制：完整保留用户语义文案与板块，精简冗余 CSS/SVG，确保完整闭合 </body></html> 且不触发 max_tokens 截断。\n"
+        if mode == "reskin"
+        else "7. 篇幅控制：内联 SVG 保持极简（每个不超过 25 行），总代码精炼在 4500–6500 字符内，确保完整闭合 </body></html> 且绝不触发 max_tokens 截断。\n"
+    )
     system_prompt = (
         "你是顶级前端视觉工程师与界面设计师。\n"
         "请只输出一份完整、自包含、无需构建的单文件 HTML5 代码（所有 CSS、JS、SVG 图标与线条插画均内联）。\n"
         "硬性要求：\n"
         "1. 不要输出任何解释文字、前言或后记，只输出完整 HTML（以 <!DOCTYPE html> 开头，以 </html> 结尾）。\n"
         "2. 禁止引用任何外链图片、外链 CSS 或外链字体 CDN；图形与图标全部用简洁优雅的内联 SVG 或纯 CSS 实现。\n"
-        "3. 严格执行下列视觉令牌、排版层级与反 AI 味禁令，拒绝廉价紫蓝渐变与模板化卡片堆砌。\n"
+        "3. 严格执行下列视觉令牌、排版层级、通用工具组件映射与反 AI 味禁令，拒绝廉价紫蓝渐变与模板化卡片堆砌。\n"
         "4. 必须包含真实可用的轻量前端交互（如按钮反馈、Tab/筛选切换、平滑滚动或弹窗演示）。\n"
         "5. 做好桌面端、平板和手机端（390px）的响应式适配。\n"
         "6. 使用自然、有品味的原创中文文案。\n"
-        "7. 篇幅控制：内联 SVG 保持极简（每个不超过 25 行），总代码精炼在 4000–5500 字符内，确保完整闭合 </body></html> 且绝不触发 max_tokens 截断。\n"
+        f"{length_rule}"
         "8. 沙箱安全：预览环境运行在 sandbox=\"allow-scripts\"（无 allow-same-origin）中，严禁直接调用 localStorage 或 sessionStorage。\n"
+        f"9. {BRIDGE_RULE}\n"
         f"{footer}"
     )
 
@@ -172,7 +205,7 @@ def _build_prompts(
             f"项目目标：{project_goal or '按用户提供内容重构'}\n"
             f"要求：{preserve_note}\n\n"
             "【用户提供的 HTML / CSS 框架或页面文本】\n"
-            f"{user_input[:6000]}"
+            f"{compact_html_for_reskin(user_input, max_chars=24000)}"
         )
     else:
         user_prompt = (

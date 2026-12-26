@@ -125,6 +125,32 @@ class HTTPTests(unittest.TestCase):
                      "/screenshots/%2e%2e/index.html", "/screenshots/bad.svg"):
             self.assertEqual(self.request("GET", path)[0], 404)
 
+    def test_demos_route_and_traversal(self):
+        demos = self.web / "demos"
+        demos.mkdir(exist_ok=True)
+        (demos / "demo-sample.html").write_text(
+            "<!doctype html><html><body>demo</body></html>",
+            encoding="utf-8",
+        )
+        conn = http.client.HTTPConnection("127.0.0.1", self.server.server_port, timeout=3)
+        conn.request("GET", "/demos/demo-sample.html")
+        resp = conn.getresponse()
+        body = resp.read().decode("utf-8")
+        content_type = resp.getheader("Content-Type") or ""
+        nosniff = resp.getheader("X-Content-Type-Options")
+        csp = resp.getheader("Content-Security-Policy") or ""
+        conn.close()
+        self.assertEqual(resp.status, 200)
+        self.assertIn("text/html", content_type)
+        self.assertEqual(nosniff, "nosniff")
+        self.assertIn("default-src 'none'", csp)
+        self.assertIn("style-src 'unsafe-inline'", csp)
+        self.assertIn("script-src 'unsafe-inline'", csp)
+        self.assertIn("demo", body)
+        for path in ("/demos/../styles.json", "/demos/%2e%2e/index.html",
+                     "/demos/bad.js", "/demos/missing.html"):
+            self.assertEqual(self.request("GET", path)[0], 404)
+
     def test_styles_and_filters(self):
         status, data, mime = self.request("GET", "/api/styles?q=demo&category=example&color=ink&framework=react")
         self.assertEqual(status, 200)

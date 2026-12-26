@@ -489,6 +489,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .detail-preview { overflow: hidden; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); flex: none; }
 .detail-preview .mini { border-radius: 0; aspect-ratio: 4 / 3; }
+.detail-demo-frame { display: block; width: 100%; aspect-ratio: 4 / 3; border: 0; background: transparent; }
 .detail-summary { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.9; }
 
 .spec-block { display: flex; flex-direction: column; gap: 11px; min-width: 0; }
@@ -2156,3 +2157,32 @@ body:has(dialog[open]) { overflow: hidden; }
 .sw-foot { background: #a39e70; color: #232321; padding: 0.9cqw 2cqw; font-size: 1.2cqw; font-weight: 700; display: flex; justify-content: space-between; border-top: 1px solid #232321; }
 @keyframes swSlowSpin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .cb-ring .cb-fg, .sw-reg { animation: none; } }
+
+/* Inline HTML upload button & dragover feedback */
+.upload-inline-btn {
+  border: 1px solid #f0b8cf;
+  background: #fff;
+  color: #c62f6c;
+  border-radius: 999px;
+  padding: 2px 9px;
+  margin-right: 6px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.upload-inline-btn:hover { background: #fff0f6; }
+.textarea.is-dragover {
+  border-color: #ea4c89;
+  background: #fff5f9;
+  box-shadow: 0 0 0 3px #fceaf1;
+}
+
+/* Keep toast visible inside native <dialog> Top Layer */
+.dialog-toast-region {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  pointer-events: none;
+}
