@@ -19,6 +19,15 @@ BRIDGE_RULE = (
     "严禁把多页面硬塞进首屏或删减原有功能与文案。"
 )
 
+MICRO_CRAFT_RULES = (
+    "【微操去 AI 味 6 条硬检查项】① 跨区基线与间距：侧栏标题与主区顶栏/面包屑保持同一水平基线，一级图标与文字左边界严格对齐，清除多余折叠与重复分组；"
+    "② 图标降噪与配色克制：禁彩色圆角方块图标与装饰 Emoji（📁/🔥/🏠/🛒）混搭，一级导航统一单色 1px 线框图标，二级缩进子项不加图标，高饱和色仅留给语义状态；"
+    "③ 导航扁平化与去计数噪音：用静态大写宽字距分组标签替代多余手风琴，移除每行数字角标噪音（仅保留父级汇总与待办数），侧栏与面包屑命名严格一致；"
+    "④ 删假图表换真实信息密度：禁无坐标轴/无日期/无数值的装饰假柱图或点阵，改用具体 KPI 拆解列并为涨跌补齐对比基准（如 +8.2% vs last month）；"
+    "⑤ 组件减法：删冗余二级大标题，用极简水平文字 Tab + 单条锐利底线替代边框胶囊切换钮；"
+    "⑥ 真实业务颗粒度：卡片与列表携带真实业务锚点（如流水号 TXN-041、明确正负号 -$128.00、到期日/周期及清晰状态胶囊）。"
+)
+
 
 def strip_inline_prohibitions(spec_text):
     """Remove inline 【硬禁令与防翻车红线】 block so negative rules only live in Things to avoid."""
@@ -112,7 +121,7 @@ def generate_prompt(style, project_goal, mode="new", framework="html", existing_
     if "【通用工具组件映射】" not in spec_text:
         spec_text = spec_text.rstrip() + "\n" + fallback_component_mapping(style)
     body = (f"Project goal: {project_goal.strip()}\nMode: {mode}; {mode_instruction}\n"
-            f"Technology: {framework}; {stack}\n{BRIDGE_RULE}\nDesign specification: {spec_text}\n"
+            f"Technology: {framework}; {stack}\n{BRIDGE_RULE}\n{MICRO_CRAFT_RULES}\nDesign specification: {spec_text}\n"
             f"Palette tokens: {json.dumps(style['palette'], ensure_ascii=False)}\n"
             f"Typography: {json.dumps(style['typography'], ensure_ascii=False)}\n"
             f"Things to avoid: {json.dumps(style['anti_ai_rules'], ensure_ascii=False)}\n"

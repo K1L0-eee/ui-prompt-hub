@@ -155,6 +155,7 @@ class StudioQualityTests(unittest.TestCase):
         self.assertIn("通用工具组件映射", res["prompt"])
         self.assertIn("严禁在 body 上锁死 overflow: hidden", res["prompt"])
         self.assertIn("严禁把多页面硬塞进首屏", res["prompt"])
+        self.assertIn("微操去 AI 味 6 条硬检查项", res["prompt"])
 
         # 2. Inline 【硬禁令与防翻车红线】 must be stripped when exported (kept once in Things to avoid)
         dup_style = {
@@ -179,6 +180,7 @@ class StudioQualityTests(unittest.TestCase):
         self.assertNotIn("4000–5500", sys_p)
         self.assertNotIn("【硬禁令与防翻车红线】", usr_p)
         self.assertIn("多内容延展规则", sys_p)
+        self.assertIn("微操去 AI 味 6 条硬检查项", sys_p)
         self.assertIn("【通用工具组件映射】① 输入框直角", usr_p)
 
 

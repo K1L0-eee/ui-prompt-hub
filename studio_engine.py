@@ -10,7 +10,7 @@ import urllib.request
 from typing import Any
 
 from compliance.validator import load_guardrails
-from prompt_engine import BRIDGE_RULE, fallback_component_mapping, strip_inline_prohibitions
+from prompt_engine import BRIDGE_RULE, MICRO_CRAFT_RULES, fallback_component_mapping, strip_inline_prohibitions
 
 PROVIDERS: dict[str, dict[str, Any]] = {
     "deepseek": {
@@ -166,6 +166,7 @@ def _build_prompts(
         f"{length_rule}"
         "8. 沙箱安全：预览环境运行在 sandbox=\"allow-scripts\"（无 allow-same-origin）中，严禁直接调用 localStorage 或 sessionStorage。\n"
         f"9. {BRIDGE_RULE}\n"
+        f"10. {MICRO_CRAFT_RULES}\n"
         f"{footer}"
     )
 
