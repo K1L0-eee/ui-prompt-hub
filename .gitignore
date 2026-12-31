@@ -6,5 +6,9 @@ __pycache__/
 .pytest_cache/
 data/feedback.jsonl
 data/engagement.json
+data/billing.db
+data/billing.db-journal
+data/billing.db-wal
+data/billing.db-shm
 /demos/
 RESUME_PROJECT_BRIEF.md

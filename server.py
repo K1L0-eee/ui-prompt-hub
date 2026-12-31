@@ -7,10 +7,12 @@ import re
 import threading
 import time
 from collections import defaultdict, deque
+from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
+from billing_store import BillingStore
 from compliance.validator import load_guardrails
 from prompt_engine import generate_prompt
 from ingest_site import ingest_url
@@ -29,7 +31,7 @@ SCREENSHOT_MIME = {
 }
 
 
-def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, engagement_file=None):
+def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, engagement_file=None, billing_db=None):
     data_path = Path(data_file) if data_file is not None else ROOT / "data" / "styles.json"
     backlog_path = data_path.parent / "backlog_urls.json"
     web_root = (Path(web_dir) if web_dir is not None else ROOT / "web").resolve()
@@ -37,9 +39,14 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, 
     feedback_lock = threading.Lock()
     engagement_path = Path(engagement_file) if engagement_file is not None else ROOT / "data" / "engagement.json"
     engagement_lock = threading.Lock()
+    billing_path = Path(billing_db) if billing_db is not None else data_path.parent / "billing.db"
+    billing = BillingStore(billing_path)
     studio_rate_lock = threading.Lock()
     studio_hits = defaultdict(deque)
+    guest_daily_hits = defaultdict(deque)
     STUDIO_LIMIT_PER_HOUR = 20
+    GUEST_LIMIT_PER_DAY = 2
+    SESSION_COOKIE = "vd_session"
 
     def read_engagement():
         try:
@@ -69,16 +76,42 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, 
                 Path(temp_name).unlink(missing_ok=True)
 
     class Handler(BaseHTTPRequestHandler):
-        def json_response(self, status, value):
+        def json_response(self, status, value, set_cookie=None):
             data = json.dumps(value, ensure_ascii=False).encode("utf-8")
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(data)))
+            if set_cookie:
+                self.send_header("Set-Cookie", set_cookie)
             self.end_headers()
             self.wfile.write(data)
 
-        def error_json(self, status, message):
-            self.json_response(status, {"error": message})
+        def get_session_token(self):
+            raw = self.headers.get("Cookie", "")
+            if not raw:
+                return None
+            jar = SimpleCookie()
+            try:
+                jar.load(raw)
+            except Exception:
+                return None
+            morsel = jar.get(SESSION_COOKIE)
+            return morsel.value if morsel else None
+
+        def current_user(self):
+            return billing.get_user_by_session(self.get_session_token())
+
+        def make_session_cookie(self, token):
+            return f"{SESSION_COOKIE}={token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000"
+
+        def clear_session_cookie(self):
+            return f"{SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0"
+
+        def error_json(self, status, message, extra=None):
+            payload = {"error": message}
+            if isinstance(extra, dict):
+                payload.update(extra)
+            self.json_response(status, payload)
 
         def read_styles(self):
             with data_path.open(encoding="utf-8") as stream:
@@ -112,6 +145,7 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, 
             path = unquote(parts.path)
             static = {"/": ("index.html", "text/html"),
                       "/studio": ("studio.html", "text/html"),
+                      "/pricing": ("pricing.html", "text/html"),
                       "/styles.css": ("styles.css", "text/css"),
                       "/app.js": ("app.js", "text/javascript")}
             if path in static:
@@ -203,6 +237,34 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, 
                 policy = load_guardrails()
                 return self.json_response(200, {k: policy[k] for k in
                     ("policy_name", "mandatory_prompt_footer", "site_disclaimer")})
+            if path == "/api/auth/me":
+                user = self.current_user()
+                client_ip = self.client_address[0] if self.client_address else "unknown"
+                now = time.monotonic()
+                with studio_rate_lock:
+                    gb = guest_daily_hits[client_ip]
+                    while gb and now - gb[0] > 86400:
+                        gb.popleft()
+                    guest_remaining = max(0, GUEST_LIMIT_PER_DAY - len(gb))
+                return self.json_response(200, {
+                    "user": user,
+                    "guest_limit": GUEST_LIMIT_PER_DAY,
+                    "guest_remaining": guest_remaining,
+                })
+            if path == "/api/billing/plans":
+                return self.json_response(200, {"plans": billing.list_plans()})
+            if path == "/api/billing/ledger":
+                user = self.current_user()
+                if user is None:
+                    return self.error_json(401, "请先登录")
+                return self.json_response(200, {"ledger": billing.get_user_ledger(user["id"])})
+            if path == "/api/admin/overview":
+                user = self.current_user()
+                if user is None:
+                    return self.error_json(401, "请先登录")
+                if not user.get("is_admin"):
+                    return self.error_json(403, "仅管理员可访问")
+                return self.json_response(200, billing.admin_overview())
             if path == "/api/styles" or path.startswith("/api/styles/"):
                 try:
                     styles = self.read_styles()
@@ -302,23 +364,117 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, 
                 except (OSError, ValueError):
                     return self.error_json(500, "Engagement database unavailable")
                 return self.json_response(200, {"id": style_id, field: count})
-            if path not in ("/api/generate-prompt", "/api/feedback", "/api/ingest", "/api/studio/generate-html"):
+            if path == "/api/auth/logout":
+                billing.logout(self.get_session_token())
+                return self.json_response(200, {"ok": True}, set_cookie=self.clear_session_cookie())
+            if path not in (
+                "/api/generate-prompt",
+                "/api/feedback",
+                "/api/ingest",
+                "/api/studio/generate-html",
+                "/api/auth/register",
+                "/api/auth/login",
+                "/api/billing/redeem",
+                "/api/admin/codes",
+                "/api/admin/grant",
+            ):
                 return self.error_json(404, "Not found")
             try:
                 body = self.read_body()
             except ValueError as exc:
                 self.close_connection = True
                 return self.error_json(400, str(exc))
+            if path == "/api/auth/register":
+                try:
+                    user, token = billing.register(
+                        str(body.get("username") or ""),
+                        str(body.get("password") or ""),
+                        str(body.get("display_name") or body.get("name") or ""),
+                        str(body.get("job_role") or body.get("role") or "独立开发者"),
+                    )
+                except ValueError as exc:
+                    return self.error_json(400, str(exc))
+                return self.json_response(201, {"user": user}, set_cookie=self.make_session_cookie(token))
+            if path == "/api/auth/login":
+                try:
+                    user, token = billing.login(
+                        str(body.get("username") or ""),
+                        str(body.get("password") or ""),
+                    )
+                except ValueError as exc:
+                    return self.error_json(401, str(exc))
+                return self.json_response(200, {"user": user}, set_cookie=self.make_session_cookie(token))
+            if path == "/api/billing/redeem":
+                user = self.current_user()
+                if user is None:
+                    return self.error_json(401, "请先登录后再兑换")
+                try:
+                    updated, receipt = billing.redeem_code(user["id"], str(body.get("code") or ""))
+                except ValueError as exc:
+                    return self.error_json(400, str(exc))
+                return self.json_response(200, {"user": updated, "receipt": receipt})
+            if path == "/api/admin/codes":
+                user = self.current_user()
+                if user is None:
+                    return self.error_json(401, "请先登录")
+                if not user.get("is_admin"):
+                    return self.error_json(403, "仅管理员可生成卡密")
+                try:
+                    codes = billing.create_redeem_codes(
+                        created_by=user["username"],
+                        plan_id=str(body.get("plan_id") or "creator").strip(),
+                        count=body.get("count", 1),
+                        credits=body.get("credits"),
+                        pro_days=body.get("pro_days"),
+                    )
+                except ValueError as exc:
+                    return self.error_json(400, str(exc))
+                return self.json_response(201, {"codes": codes})
+            if path == "/api/admin/grant":
+                user = self.current_user()
+                if user is None:
+                    return self.error_json(401, "请先登录")
+                if not user.get("is_admin"):
+                    return self.error_json(403, "仅管理员可操作")
+                try:
+                    updated = billing.admin_grant_credits(
+                        str(body.get("username") or ""),
+                        credits=body.get("credits", 0),
+                        pro_days=body.get("pro_days", 0),
+                        admin_name=user["username"],
+                    )
+                except ValueError as exc:
+                    return self.error_json(400, str(exc))
+                return self.json_response(200, {"user": updated})
             if path == "/api/studio/generate-html":
+                user = self.current_user()
+                is_admin = bool(user and user.get("is_admin"))
                 client_ip = self.client_address[0] if self.client_address else "unknown"
                 now = time.monotonic()
-                with studio_rate_lock:
-                    bucket = studio_hits[client_ip]
-                    while bucket and now - bucket[0] > 3600:
-                        bucket.popleft()
-                    if len(bucket) >= STUDIO_LIMIT_PER_HOUR:
-                        return self.error_json(429, "Rate limit exceeded (max 20 studio generations per hour)")
-                    bucket.append(now)
+                if not is_admin:
+                    with studio_rate_lock:
+                        bucket = studio_hits[client_ip]
+                        while bucket and now - bucket[0] > 3600:
+                            bucket.popleft()
+                        if len(bucket) >= STUDIO_LIMIT_PER_HOUR:
+                            return self.error_json(429, "Rate limit exceeded (max 20 studio generations per hour)")
+                        if user is None:
+                            gb = guest_daily_hits[client_ip]
+                            while gb and now - gb[0] > 86400:
+                                gb.popleft()
+                            if len(gb) >= GUEST_LIMIT_PER_DAY:
+                                return self.error_json(
+                                    402,
+                                    "游客今日 2 次免费体验已用完，请登录领取 3 点或前往充值",
+                                    {"code": "GUEST_LIMIT_REACHED"},
+                                )
+                        bucket.append(now)
+                if user is not None and not is_admin and not billing.has_studio_credit(user["id"]):
+                    return self.error_json(
+                        402,
+                        "当前账户点数不足，请前往充值中心兑换卡密",
+                        {"code": "INSUFFICIENT_CREDITS"},
+                    )
                 style_id = body.get("style_id")
                 if not isinstance(style_id, str) or not style_id:
                     return self.error_json(400, "style_id is required")
@@ -335,10 +491,11 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, 
                 refine_instruction = str(body.get("refine_instruction") or "").strip()
                 if not (previous_html and refine_instruction) and not project_goal and not user_input:
                     return self.error_json(400, "请先填写项目定位或口述/粘贴页面内容")
+                mode = str(body.get("mode") or "describe").strip()
                 try:
                     result = generate_studio_html(
                         style=style,
-                        mode=str(body.get("mode") or "describe").strip(),
+                        mode=mode,
                         project_goal=project_goal,
                         user_input=user_input,
                         preserve_copy=bool(body.get("preserve_copy", True)),
@@ -350,6 +507,18 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, 
                     return self.error_json(400, str(exc))
                 except RuntimeError as exc:
                     return self.error_json(502, str(exc))
+                if user is not None:
+                    try:
+                        updated_user = billing.consume_studio_credit(user["id"], style_id=style_id, mode=mode)
+                        result["quota"] = updated_user
+                    except PermissionError as exc:
+                        return self.error_json(402, str(exc), {"code": "INSUFFICIENT_CREDITS"})
+                else:
+                    with studio_rate_lock:
+                        gb = guest_daily_hits[client_ip]
+                        gb.append(time.monotonic())
+                        guest_remaining = max(0, GUEST_LIMIT_PER_DAY - len(gb))
+                    result["guest_remaining"] = guest_remaining
                 return self.json_response(200, result)
             if path == "/api/ingest":
                 try:

@@ -1559,13 +1559,36 @@
 
 
   function syncProfile() {
-    const user = state.user && typeof state.user.name === 'string' && state.user.name.trim() ? state.user : null;
-    $('#loginButton').hidden = Boolean(user); $('#registerButton').hidden = Boolean(user); $('#profileWrap').hidden = !user;
+    const user = state.user && typeof state.user.username === 'string' && state.user.username.trim() ? state.user : null;
+    $('#loginButton').hidden = Boolean(user);
+    $('#registerButton').hidden = Boolean(user);
+    $('#profileWrap').hidden = !user;
+    const pricingLink = $('#pricingNavLink');
+    if (pricingLink) {
+      pricingLink.textContent = user
+        ? (user.is_admin ? 'ADMIN · ∞' : `额度 ${user.credits} 点`)
+        : '充值 / 额度';
+    }
     if (!user) return;
-    $('#profileName').textContent = user.name; $('#profileRole').textContent = str(user.role);
-    $('#profileToggle').textContent = Array.from(user.name.trim())[0].toUpperCase();
+    const display = str(user.display_name || user.name || user.username);
+    $('#profileName').textContent = display;
+    $('#profileRole').textContent = user.is_admin
+      ? '管理员 · 无限额度 ∞'
+      : (user.pro_active ? `Pro 会员 · 剩余 ${user.credits} 点` : `剩余 ${user.credits} 点`);
+    $('#profileToggle').textContent = Array.from(display)[0].toUpperCase();
+    const creditsLink = $('#profileCreditsLink');
+    if (creditsLink) {
+      creditsLink.textContent = user.is_admin ? '管理员控制台 / 发码' : `充值 / 兑换（${user.credits} 点）`;
+    }
     $('#profileFavorites').textContent = `我的收藏 (${state.favorites.size})`;
     $('#profileLikes').textContent = `我的点赞 (${state.likes.size})`;
+  }
+  async function loadServerUser() {
+    try {
+      const data = await api('/api/auth/me');
+      state.user = data && data.user ? data.user : null;
+      syncProfile();
+    } catch (_) { /* Keep current UI state if offline. */ }
   }
   function setView(view) {
     state.view = view; state.favoritesOnly = view === 'favorites'; state.shotOnly = view === 'shots';
@@ -1590,13 +1613,59 @@
       if (action === 'color') { state.drawerOpen = true; syncFilterUI(); $('#filterColor').scrollIntoView({block:'nearest'}); }
       if (action === 'backlog') openBacklog(); if (action === 'ingest') openIngest();
     }));
-    const auth = () => { $('#authName').value = state.user ? str(state.user.name) : ''; showDialog($('#authDialog')); setTimeout(() => $('#authName').focus(), 40); };
-    $('#loginButton').addEventListener('click', auth); $('#registerButton').addEventListener('click', auth);
-    $('#authForm').addEventListener('submit', (e) => { e.preventDefault(); const name = $('#authName').value.trim(); if (!name) { $('#authName').focus(); return; } state.user = {name, role: $('#authRole').value}; try { localStorage.setItem(USER_KEY, JSON.stringify(state.user)); } catch (_) { toast('名片无法保存到本地'); } syncProfile(); closeDialog($('#authDialog')); });
+    let authTab = 'login';
+    const switchAuthTab = (tab) => {
+      authTab = tab === 'register' ? 'register' : 'login';
+      $$('[data-auth-tab]').forEach((b) => b.classList.toggle('active', b.dataset.authTab === authTab));
+      $('#authNameWrap').hidden = authTab !== 'register';
+      $('#authRoleWrap').hidden = authTab !== 'register';
+      $('#authSubmitBtn').textContent = authTab === 'register' ? '注册并领取 3 点' : '立即登录';
+      $('#authLead').textContent = authTab === 'register'
+        ? '注册新账号即送 3 点 AI 工作台额度。'
+        : '登录以同步你的 AI 工作台点数与会员身份。';
+    };
+    const openAuth = (tab) => { switchAuthTab(tab); showDialog($('#authDialog')); setTimeout(() => $('#authUsername').focus(), 40); };
+    $$('[data-auth-tab]').forEach((b) => b.addEventListener('click', () => switchAuthTab(b.dataset.authTab)));
+    $('#loginButton').addEventListener('click', () => openAuth('login'));
+    $('#registerButton').addEventListener('click', () => openAuth('register'));
+    $('#authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = $('#authUsername').value.trim();
+      const password = $('#authPassword').value;
+      const display_name = $('#authName').value.trim();
+      const job_role = $('#authRole').value;
+      if (!username || !password) { $('#authUsername').focus(); return; }
+      const submitBtn = $('#authSubmitBtn');
+      submitBtn.disabled = true;
+      try {
+        const endpoint = authTab === 'register' ? '/api/auth/register' : '/api/auth/login';
+        const res = await api(endpoint, {
+          method: 'POST',
+          body: JSON.stringify({ username, password, display_name, job_role }),
+        });
+        state.user = res.user || null;
+        $('#authPassword').value = '';
+        syncProfile();
+        closeDialog($('#authDialog'));
+        toast(state.user && state.user.is_admin ? `欢迎管理员 ${state.user.username}（无限额度 ∞）` : '登录成功');
+      } catch (err) {
+        toast((err && err.message) || '登录失败，请检查账号和密码');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
     $('#profileFavorites').addEventListener('click', () => setView('favorites'));
     $('#profileLikes').addEventListener('click', () => { closeMenus(); state.favoritesOnly = false; state.shotOnly = false; state.view = 'likes'; $('#viewLabel').textContent = '我的点赞'; renderGrid(); });
     $('#profileBacklog').addEventListener('click', () => { closeMenus(); openBacklog(); });
-    $('#logoutButton').addEventListener('click', () => { state.user = null; try { localStorage.removeItem(USER_KEY); } catch (_) {} closeMenus(); syncProfile(); });
+    $('#logoutButton').addEventListener('click', async () => {
+      try { await api('/api/auth/logout', { method: 'POST' }); } catch (_) {}
+      state.user = null;
+      try { localStorage.removeItem(USER_KEY); } catch (_) {}
+      closeMenus();
+      syncProfile();
+      toast('已退出登录');
+    });
+    loadServerUser();
   }
   async function toggleLike(style, button) {
     const id = str(style.id), liked = state.likes.has(id), delta = liked ? -1 : 1;

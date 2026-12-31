@@ -6,9 +6,9 @@ RUN useradd --create-home --shell /bin/sh appuser
 COPY compliance/ ./compliance/
 COPY data/styles.json data/backlog_urls.json ./data/
 COPY web/ ./web/
-COPY server.py prompt_engine.py ingest_site.py starter_html.py studio_engine.py ./
+COPY server.py prompt_engine.py ingest_site.py starter_html.py studio_engine.py billing_store.py ./
 
-RUN chown -R appuser:appuser /app
+RUN mkdir -p /app/data && chown -R appuser:appuser /app
 USER appuser
 
 EXPOSE 8766
