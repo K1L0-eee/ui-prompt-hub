@@ -258,6 +258,11 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, 
                 if user is None:
                     return self.error_json(401, "请先登录")
                 return self.json_response(200, {"ledger": billing.get_user_ledger(user["id"])})
+            if path == "/api/billing/orders":
+                user = self.current_user()
+                if user is None:
+                    return self.error_json(401, "请先登录")
+                return self.json_response(200, {"orders": billing.get_user_orders(user["id"])})
             if path == "/api/admin/overview":
                 user = self.current_user()
                 if user is None:
@@ -367,6 +372,26 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, 
             if path == "/api/auth/logout":
                 billing.logout(self.get_session_token())
                 return self.json_response(200, {"ok": True}, set_cookie=self.clear_session_cookie())
+            order_action = re.fullmatch(r"/api/admin/orders/([^/]+)/(approve|reject)", path)
+            if order_action:
+                order_id, action = order_action.groups()
+                user = self.current_user()
+                if user is None:
+                    return self.error_json(401, "请先登录")
+                if not user.get("is_admin"):
+                    return self.error_json(403, "仅管理员可审核订单")
+                try:
+                    if action == "approve":
+                        order, target_user, already = billing.approve_order(order_id, admin_name=user["username"])
+                        return self.json_response(200, {
+                            "order": order,
+                            "user": target_user,
+                            "already_approved": already,
+                        })
+                    order = billing.reject_order(order_id, admin_name=user["username"])
+                    return self.json_response(200, {"order": order})
+                except ValueError as exc:
+                    return self.error_json(400, str(exc))
             if path not in (
                 "/api/generate-prompt",
                 "/api/feedback",
@@ -375,6 +400,7 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, 
                 "/api/auth/register",
                 "/api/auth/login",
                 "/api/billing/redeem",
+                "/api/billing/payment-notice",
                 "/api/admin/codes",
                 "/api/admin/grant",
             ):
@@ -404,6 +430,20 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, 
                 except ValueError as exc:
                     return self.error_json(401, str(exc))
                 return self.json_response(200, {"user": user}, set_cookie=self.make_session_cookie(token))
+            if path == "/api/billing/payment-notice":
+                user = self.current_user()
+                if user is None:
+                    return self.error_json(401, "请先登录或注册账号后再提交支付通知")
+                try:
+                    order, duplicate = billing.create_payment_notice(
+                        user_id=user["id"],
+                        plan_id=str(body.get("plan_id") or "").strip(),
+                        idempotency_key=body.get("idempotency_key") or self.headers.get("Idempotency-Key"),
+                        remark=str(body.get("remark") or user["username"]),
+                    )
+                except ValueError as exc:
+                    return self.error_json(400, str(exc))
+                return self.json_response(200 if duplicate else 201, {"order": order, "duplicate": duplicate})
             if path == "/api/billing/redeem":
                 user = self.current_user()
                 if user is None:
@@ -442,6 +482,7 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, 
                         credits=body.get("credits", 0),
                         pro_days=body.get("pro_days", 0),
                         admin_name=user["username"],
+                        idempotency_key=body.get("idempotency_key") or self.headers.get("Idempotency-Key"),
                     )
                 except ValueError as exc:
                     return self.error_json(400, str(exc))
@@ -492,6 +533,13 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, 
                 if not (previous_html and refine_instruction) and not project_goal and not user_input:
                     return self.error_json(400, "请先填写项目定位或口述/粘贴页面内容")
                 mode = str(body.get("mode") or "describe").strip()
+                reserved_credit = False
+                quota_user = user
+                if user is not None:
+                    try:
+                        quota_user, reserved_credit = billing.reserve_studio_credit(user["id"], style_id=style_id, mode=mode)
+                    except PermissionError as exc:
+                        return self.error_json(402, str(exc), {"code": "INSUFFICIENT_CREDITS"})
                 try:
                     result = generate_studio_html(
                         style=style,
@@ -504,15 +552,15 @@ def create_server(host, port, data_file=None, web_dir=None, feedback_file=None, 
                         refine_instruction=refine_instruction,
                     )
                 except ValueError as exc:
+                    if reserved_credit:
+                        billing.refund_studio_credit(user["id"], style_id=style_id, reason=str(exc)[:80])
                     return self.error_json(400, str(exc))
                 except RuntimeError as exc:
+                    if reserved_credit:
+                        billing.refund_studio_credit(user["id"], style_id=style_id, reason=str(exc)[:80])
                     return self.error_json(502, str(exc))
                 if user is not None:
-                    try:
-                        updated_user = billing.consume_studio_credit(user["id"], style_id=style_id, mode=mode)
-                        result["quota"] = updated_user
-                    except PermissionError as exc:
-                        return self.error_json(402, str(exc), {"code": "INSUFFICIENT_CREDITS"})
+                    result["quota"] = quota_user
                 else:
                     with studio_rate_lock:
                         gb = guest_daily_hits[client_ip]

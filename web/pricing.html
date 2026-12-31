@@ -97,6 +97,15 @@
     .empty { color: var(--muted); font-size: 12px; padding: 18px 0; text-align: center; }
     dialog.auth-modal { border: 0; border-radius: 20px; padding: 0; width: min(420px, 92vw); box-shadow: 0 24px 64px rgba(13,12,34,.22); }
     dialog.auth-modal::backdrop { background: rgba(13,12,34,.45); backdrop-filter: blur(4px); }
+    dialog.pay-modal { width: min(440px, 94vw); }
+    .pay-summary { display: flex; align-items: baseline; justify-content: space-between; background: var(--soft); border: 1px solid #f6cade; border-radius: 12px; padding: 12px 15px; margin: 14px 0 16px; }
+    .pay-summary strong { font-size: 15px; }
+    .pay-summary .amt { font-size: 24px; font-weight: 800; color: var(--pink-dark); }
+    .pay-qr-wrap { text-align: center; padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+    .pay-qr { width: 228px; max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto; box-shadow: 0 6px 20px rgba(22,119,255,.12); }
+    .pay-steps { margin: 14px 0 16px; padding-left: 18px; font-size: 12.5px; color: #4a4858; line-height: 1.7; }
+    .pay-user-pill { display: inline-flex; align-items: center; gap: 6px; background: #f3f2f6; border-radius: 6px; padding: 1px 7px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--ink); }
+    .pay-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .modal-inner { padding: 26px; }
     .tabs { display: flex; background: #f3f2f6; padding: 4px; border-radius: 10px; gap: 4px; margin: 14px 0 18px; }
     .tab { flex: 1; border: 0; background: transparent; padding: 8px; border-radius: 7px; font-size: 13px; font-weight: 700; color: var(--muted); }
@@ -169,9 +178,10 @@
         </form>
         <div class="note-box" id="payGuide">
           <strong>如何获取兑换码？</strong><br>
-          1. 在上方选择对应套餐并点击「选择此套餐」查看下单说明；<br>
-          2. 联系管理员或通过收款渠道下单后，获得 <span class="mono">VD-XXXX-XXXX-XXXX</span> 兑换码；<br>
-          3. 填入上方输入框立即到账，点数永久有效。
+          1. 点击上方任意套餐即可弹出 <strong>支付宝收款码</strong>；<br>
+          2. 转账时请备注你的登录用户名，管理员核验后立即发放点数或 <span class="mono">VD-XXXX-XXXX-XXXX</span> 兑换码；<br>
+          3. 拿到兑换码后填入上方输入框即可秒到账，点数永久有效。
+          <div style="margin-top:10px;"><button type="button" class="btn btn-sm btn-dark" id="openPayQrQuickBtn">查看支付宝收款码</button></div>
         </div>
       </div>
 
@@ -181,6 +191,14 @@
         <div class="table-wrap" id="ledgerWrap">
           <div class="empty">登录后查看账户流水记录</div>
         </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:24px;" id="myOrdersCard">
+      <h2>我的充值订单</h2>
+      <p class="sub">展示支付宝扫码通知与卡密兑换记录；提交后同一笔通知自动幂等防重复建单。</p>
+      <div class="table-wrap" id="ordersWrap">
+        <div class="empty">登录后查看你的充值订单状态</div>
       </div>
     </section>
 
@@ -244,6 +262,11 @@
         </form>
       </div>
 
+      <div style="margin-bottom:20px;">
+        <h3 style="margin:0 0 8px;font-size:14px;">待核验充值订单（幂等审核 · 重复点击不会双倍入账）</h3>
+        <div class="table-wrap" id="adminOrdersWrap"></div>
+      </div>
+
       <div class="two-col" style="margin-bottom:0;">
         <div>
           <h3 style="margin:0 0 8px;font-size:14px;">用户列表</h3>
@@ -285,11 +308,40 @@
     </div>
   </dialog>
 
+  <dialog class="auth-modal pay-modal" id="payModal">
+    <div class="modal-inner">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="margin:0;">支付宝扫码充值</h2>
+        <button type="button" class="btn btn-sm" id="closePayBtn">✕</button>
+      </div>
+      <div class="pay-summary">
+        <div>
+          <strong id="payPlanName">创作包</strong>
+          <div style="font-size:11px;color:var(--muted);" id="payPlanMeta">120 点 AI 设计额度</div>
+        </div>
+        <span class="amt" id="payPlanPrice">¥29.9</span>
+      </div>
+      <div class="pay-qr-wrap">
+        <img class="pay-qr" src="/screenshots/alipay-pay-qr.jpg" alt="支付宝收款码">
+        <div style="margin-top:8px;font-size:11px;color:var(--muted);">静态个人支付宝收钱码 · 长期有效</div>
+      </div>
+      <ol class="pay-steps">
+        <li>打开支付宝扫描上方二维码，支付对应金额；</li>
+        <li id="payRemarkStep">请在转账备注中填写你的登录用户名；</li>
+        <li>付款后点击下方「我已支付」，管理员核验后立即发放点数或卡密。</li>
+      </ol>
+      <div class="pay-actions">
+        <button type="button" class="btn btn-primary" id="confirmPaidBtn">我已支付，通知管理员</button>
+        <button type="button" class="btn" id="gotoRedeemBtn">已有卡密？去兑换</button>
+      </div>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" hidden></div>
 
   <script>
     const $ = (id) => document.getElementById(id);
-    const state = { user: null, plans: [], authTab: 'login', lastCodes: [] };
+    const state = { user: null, plans: [], authTab: 'login', lastCodes: [], selectedPlan: null, pendingPlan: null, payIdemKey: '' };
     let toastTimer;
 
     function toast(msg, kind = '') {
@@ -313,9 +365,24 @@
         admin_init: '管理员初始化',
         admin_grant: '管理员发放',
         redeem_code: '卡密兑换',
+        alipay_approved: '支付宝核验入账',
         studio_generate: 'AI 工作台生成',
+        studio_refund: '生成失败退点',
         studio_admin_free: '管理员免扣生成',
       })[r] || r;
+    }
+
+    function orderStatusBadge(s) {
+      return ({
+        pending: '<span class="tag tag-pro">待核验</span>',
+        approved: '<span class="tag tag-ok">已到账</span>',
+        paid: '<span class="tag tag-ok">已到账</span>',
+        rejected: '<span class="tag tag-used">已驳回</span>',
+      })[s] || esc(s);
+    }
+
+    function makeIdemKey(prefix) {
+      return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 10).toUpperCase()}`;
     }
 
     async function api(url, opts = {}) {
@@ -355,11 +422,35 @@
         btn.addEventListener('click', () => {
           const plan = state.plans.find((x) => x.id === btn.dataset.plan);
           if (!plan) return;
-          $('payGuide').innerHTML = `<strong>已选择：${esc(plan.name)}（¥${esc(plan.price_cny)} / ${esc(plan.credits)} 点${plan.pro_days ? ' + ' + esc(plan.pro_days) + '天Pro' : ''}）</strong><br>请通过管理员收款码 / 外部下单渠道支付后获取 <span class="mono">VD-XXXX-XXXX-XXXX</span> 兑换码，在上方输入框兑换立即到账。` + (state.user && state.user.is_admin ? '<br><span style="color:#059669;font-weight:700;">提示：你当前是管理员，可直接在下方控制台生成卡密。</span>' : '');
-          $('redeemInput').focus();
-          toast('已选中「' + plan.name + '」，请输入兑换码完成充值');
+          openPayModal(plan);
         });
       });
+    }
+
+    function openPayModal(plan) {
+      const target = plan || state.selectedPlan || state.plans.find((x) => x.id === 'creator') || state.plans[0];
+      if (!target) { toast('套餐数据加载中，请稍候'); return; }
+      if (!state.user) {
+        state.pendingPlan = target;
+        openAuth('login');
+        toast('请先登录或注册账号，再进行充值');
+        return;
+      }
+      state.selectedPlan = target;
+      state.payIdemKey = makeIdemKey('PAY');
+      $('payPlanName').textContent = target.name;
+      $('payPlanMeta').textContent = `${target.credits} 点 AI 设计额度` + (target.pro_days ? ` + ${target.pro_days} 天 Pro` : '');
+      $('payPlanPrice').textContent = `¥${target.price_cny}`;
+      const remark = $('payRemarkStep');
+      remark.innerHTML = `请在转账备注中填写你的用户名：<span class="pay-user-pill">${esc(state.user.username)}</span> <button type="button" class="btn btn-sm" id="copyPayUserBtn" style="padding:2px 8px;font-size:11px;margin-left:4px;">复制</button>`;
+      const copyBtn = $('copyPayUserBtn');
+      if (copyBtn) copyBtn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(state.user.username); toast('已复制用户名：' + state.user.username, 'ok'); } catch (_) { toast('请手动复制：' + state.user.username); }
+      });
+      $('payGuide').innerHTML = `<strong>已选择：${esc(target.name)}（¥${esc(target.price_cny)} / ${esc(target.credits)} 点${target.pro_days ? ' + ' + esc(target.pro_days) + '天Pro' : ''}）</strong><br>扫码支付后请联系管理员或等待核验发放，也可以直接填入兑换码秒到账。<div style="margin-top:10px;"><button type="button" class="btn btn-sm btn-dark" id="openPayQrQuickBtn">重新打开支付宝收款码</button></div>`;
+      const reopen = $('openPayQrQuickBtn');
+      if (reopen) reopen.addEventListener('click', () => openPayModal(state.selectedPlan));
+      $('payModal').showModal();
     }
 
     function renderAccount() {
@@ -416,6 +507,32 @@
       }
     }
 
+    async function loadOrders() {
+      const wrap = $('ordersWrap');
+      if (!state.user) {
+        wrap.innerHTML = '<div class="empty">登录后查看你的充值订单状态</div>';
+        return;
+      }
+      try {
+        const data = await api('/api/billing/orders');
+        const rows = data.orders || [];
+        if (!rows.length) {
+          wrap.innerHTML = '<div class="empty">暂无充值订单</div>';
+          return;
+        }
+        wrap.innerHTML = `<table><thead><tr><th>订单号</th><th>套餐/点数</th><th>金额</th><th>状态</th></tr></thead><tbody>${
+          rows.map((o) => `<tr>
+            <td class="mono">${esc(o.order_id)}</td>
+            <td>${esc(o.credits)} 点${o.pro_days ? '+' + esc(o.pro_days) + '天Pro' : ''}</td>
+            <td class="mono">¥${esc(o.amount_cny)}</td>
+            <td>${orderStatusBadge(o.status)}</td>
+          </tr>`).join('')
+        }</tbody></table>`;
+      } catch (err) {
+        wrap.innerHTML = `<div class="empty">${esc(err.message)}</div>`;
+      }
+    }
+
     async function loadAdmin() {
       if (!(state.user && state.user.is_admin)) return;
       try {
@@ -423,7 +540,48 @@
         $('statUsers').textContent = data.stats.total_users;
         $('statCodes').textContent = data.stats.total_codes;
         $('statUnused').textContent = data.stats.unused_codes;
-        $('statOrders').textContent = data.stats.total_orders;
+        $('statOrders').textContent = `${data.stats.total_orders}` + (data.stats.pending_orders ? `（待审 ${data.stats.pending_orders}）` : '');
+
+        const orders = data.orders || [];
+        $('adminOrdersWrap').innerHTML = orders.length
+          ? `<table><thead><tr><th>订单号</th><th>用户</th><th>金额/点数</th><th>状态</th><th>操作</th></tr></thead><tbody>${
+              orders.map((o) => `<tr>
+                <td class="mono">${esc(o.order_id)}</td>
+                <td class="mono">${esc(o.username || o.remark)}</td>
+                <td>¥${esc(o.amount_cny)} / ${esc(o.credits)}点${o.pro_days ? '+' + esc(o.pro_days) + 'd' : ''}</td>
+                <td>${orderStatusBadge(o.status)}</td>
+                <td>${o.status === 'pending'
+                  ? `<button type="button" class="btn btn-primary btn-sm" data-approve="${esc(o.order_id)}">确认并发放</button> <button type="button" class="btn btn-sm" data-reject="${esc(o.order_id)}">驳回</button>`
+                  : '<span class="mono" style="color:#888;">已完成</span>'}</td>
+              </tr>`).join('')
+            }</tbody></table>`
+          : '<div class="empty">暂无充值订单</div>';
+        $('adminOrdersWrap').querySelectorAll('[data-approve]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            btn.disabled = true;
+            try {
+              const res = await api(`/api/admin/orders/${encodeURIComponent(btn.dataset.approve)}/approve`, { method: 'POST', body: '{}' });
+              toast(res.already_approved ? '该订单已审核过，未重复入账' : `已发放至 ${res.user.username}（当前 ${res.user.credits} 点）`, 'ok');
+              await refreshAll();
+            } catch (err) {
+              toast(err.message, 'err');
+              btn.disabled = false;
+            }
+          });
+        });
+        $('adminOrdersWrap').querySelectorAll('[data-reject]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            btn.disabled = true;
+            try {
+              await api(`/api/admin/orders/${encodeURIComponent(btn.dataset.reject)}/reject`, { method: 'POST', body: '{}' });
+              toast('已驳回该订单');
+              await refreshAll();
+            } catch (err) {
+              toast(err.message, 'err');
+              btn.disabled = false;
+            }
+          });
+        });
 
         const users = data.users || [];
         $('adminUsersWrap').innerHTML = `<table><thead><tr><th>用户名</th><th>身份</th><th>点数</th></tr></thead><tbody>${
@@ -454,6 +612,7 @@
       state.user = me.user || null;
       renderAccount();
       await loadLedger();
+      await loadOrders();
       await loadAdmin();
     }
 
@@ -470,6 +629,45 @@
     $('navAuthBtn').addEventListener('click', () => openAuth('login'));
     $('bannerLoginBtn').addEventListener('click', () => openAuth('register'));
     $('closeAuthBtn').addEventListener('click', () => $('authModal').close());
+    $('closePayBtn').addEventListener('click', () => $('payModal').close());
+    $('gotoRedeemBtn').addEventListener('click', () => { $('payModal').close(); $('redeemInput').focus(); });
+    const quickQr = $('openPayQrQuickBtn');
+    if (quickQr) quickQr.addEventListener('click', () => openPayModal(state.selectedPlan));
+    $('confirmPaidBtn').addEventListener('click', async () => {
+      const plan = state.selectedPlan;
+      if (!plan) return;
+      if (!state.user) {
+        $('payModal').close();
+        openAuth('login');
+        toast('请先登录后再提交支付通知');
+        return;
+      }
+      const btn = $('confirmPaidBtn');
+      btn.disabled = true;
+      try {
+        const data = await api('/api/billing/payment-notice', {
+          method: 'POST',
+          body: JSON.stringify({
+            plan_id: plan.id,
+            idempotency_key: state.payIdemKey || makeIdemKey('PAY'),
+            remark: state.user.username,
+          }),
+        });
+        $('payModal').close();
+        toast(
+          data.duplicate
+            ? `订单 ${data.order.order_id} 已在核验队列中，请勿重复提交`
+            : `已提交待核验订单 ${data.order.order_id}！管理员确认后立即到账`,
+          'ok'
+        );
+        await loadOrders();
+        await loadAdmin();
+      } catch (err) {
+        toast('提交失败：' + err.message, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
     $('navLogoutBtn').addEventListener('click', async () => {
       await api('/api/auth/logout', { method: 'POST' });
@@ -491,6 +689,11 @@
         $('authPassword').value = '';
         toast(data.user.is_admin ? `欢迎管理员 ${data.user.username}（已开启无限额度）` : `欢迎，${data.user.display_name}`, 'ok');
         await refreshAll();
+        if (state.pendingPlan) {
+          const pending = state.pendingPlan;
+          state.pendingPlan = null;
+          openPayModal(pending);
+        }
       } catch (err) {
         toast(err.message, 'err');
       } finally {
@@ -545,7 +748,10 @@
       const credits = parseInt($('grantCredits').value, 10) || 0;
       const pro_days = parseInt($('grantDays').value, 10) || 0;
       try {
-        const data = await api('/api/admin/grant', { method: 'POST', body: JSON.stringify({ username, credits, pro_days }) });
+        const data = await api('/api/admin/grant', {
+          method: 'POST',
+          body: JSON.stringify({ username, credits, pro_days, idempotency_key: makeIdemKey('GRANT') }),
+        });
         toast(`已为 ${data.user.username} 发放额度（当前 ${data.user.credits} 点）`, 'ok');
         $('grantUser').value = '';
         await loadAdmin();

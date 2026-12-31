@@ -1,4 +1,4 @@
-"""Zero-dependency SQLite auth, credit ledger, redeem codes, and admin store."""
+"""Zero-dependency SQLite auth, credit ledger, idempotent orders, redeem codes, and admin store."""
 from __future__ import annotations
 
 import contextlib
@@ -17,6 +17,7 @@ from typing import Any
 USERNAME_RE = re.compile(r"^[a-zA-Z0-9_.-]{2,32}$")
 SESSION_TTL_SECONDS = 30 * 24 * 3600
 SIGNUP_FREE_CREDITS = 3
+PENDING_DEDUP_SECONDS = 300
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 DEFAULT_ADMIN_USERS = "chxz"
 
@@ -88,6 +89,13 @@ def _admin_users_set() -> set[str]:
     raw = os.environ.get("ADMIN_USERS", DEFAULT_ADMIN_USERS)
     items = {_normalize_username(x) for x in str(raw).split(",") if x.strip()}
     return items or {"chxz"}
+
+
+def _clean_idem_key(key: str | None) -> str | None:
+    if key is None:
+        return None
+    cleaned = str(key).strip()[:120]
+    return cleaned or None
 
 
 class BillingStore:
@@ -165,9 +173,38 @@ class BillingStore:
                     provider TEXT NOT NULL DEFAULT 'redeem_code',
                     status TEXT NOT NULL DEFAULT 'paid',
                     code TEXT,
+                    idempotency_key TEXT,
+                    remark TEXT NOT NULL DEFAULT '',
+                    approved_by TEXT,
+                    approved_at INTEGER,
                     created_at INTEGER NOT NULL,
                     FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
                 );
+                CREATE TABLE IF NOT EXISTS idempotency_keys (
+                    scope TEXT NOT NULL,
+                    key TEXT NOT NULL,
+                    response_json TEXT NOT NULL,
+                    created_at INTEGER NOT NULL,
+                    PRIMARY KEY (scope, key)
+                );
+                """
+            )
+            # Lossless migration for existing local billing.db files created before idempotency columns existed
+            cols = {row["name"] for row in conn.execute("PRAGMA table_info(orders)").fetchall()}
+            migrations = [
+                ("idempotency_key", "ALTER TABLE orders ADD COLUMN idempotency_key TEXT"),
+                ("remark", "ALTER TABLE orders ADD COLUMN remark TEXT NOT NULL DEFAULT ''"),
+                ("approved_by", "ALTER TABLE orders ADD COLUMN approved_by TEXT"),
+                ("approved_at", "ALTER TABLE orders ADD COLUMN approved_at INTEGER"),
+            ]
+            for col_name, ddl in migrations:
+                if col_name not in cols:
+                    conn.execute(ddl)
+            conn.execute(
+                """
+                CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_user_idem
+                ON orders(user_id, idempotency_key)
+                WHERE idempotency_key IS NOT NULL
                 """
             )
 
@@ -213,6 +250,27 @@ class BillingStore:
             "pro_active": is_admin or pro_until > now,
             "created_at": int(row["created_at"]),
         }
+
+    @staticmethod
+    def _serialize_order(row: sqlite3.Row) -> dict[str, Any]:
+        data = {
+            "order_id": str(row["order_id"]),
+            "user_id": int(row["user_id"]),
+            "plan_id": str(row["plan_id"]),
+            "amount_cny": float(row["amount_cny"]),
+            "credits": int(row["credits"]),
+            "pro_days": int(row["pro_days"]),
+            "provider": str(row["provider"]),
+            "status": str(row["status"]),
+            "code": row["code"],
+            "remark": str(row["remark"] or ""),
+            "approved_by": row["approved_by"],
+            "approved_at": int(row["approved_at"]) if row["approved_at"] else None,
+            "created_at": int(row["created_at"]),
+        }
+        if "username" in row.keys():
+            data["username"] = str(row["username"])
+        return data
 
     def list_plans(self) -> list[dict[str, Any]]:
         return [dict(v) for v in PLANS.values()]
@@ -314,7 +372,11 @@ class BillingStore:
                 return False
             return row["role"] == "admin" or int(row["credits"]) >= 1
 
-    def consume_studio_credit(self, user_id: int, style_id: str = "", mode: str = "describe") -> dict[str, Any]:
+    def reserve_studio_credit(self, user_id: int, style_id: str = "", mode: str = "describe") -> tuple[dict[str, Any], bool]:
+        """Atomically reserve 1 credit BEFORE calling upstream AI to avoid concurrent overdraft.
+
+        Returns (serialized_user, reserved_bool). For admins reserved_bool is False.
+        """
         now = int(time.time())
         with self._lock, self._connect() as conn:
             row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
@@ -325,19 +387,192 @@ class BillingStore:
                     "INSERT INTO quota_ledger (user_id, delta, reason, meta_json, created_at) VALUES (?, 0, 'studio_admin_free', ?, ?)",
                     (user_id, json.dumps({"style_id": style_id, "mode": mode}, ensure_ascii=False), now),
                 )
-                return self._serialize_user(row)
+                return self._serialize_user(row), False
             cur = conn.execute(
                 "UPDATE users SET credits = credits - 1 WHERE id = ? AND credits >= 1",
                 (user_id,),
             )
             if cur.rowcount != 1:
-                raise PermissionError("额度不足，请前往充值或兑换卡密")
+                raise PermissionError("当前账户点数不足，请前往充值中心兑换卡密或扫码充值")
             conn.execute(
                 "INSERT INTO quota_ledger (user_id, delta, reason, meta_json, created_at) VALUES (?, -1, 'studio_generate', ?, ?)",
                 (user_id, json.dumps({"style_id": style_id, "mode": mode}, ensure_ascii=False), now),
             )
             updated = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+        return self._serialize_user(updated), True
+
+    def refund_studio_credit(self, user_id: int, style_id: str = "", reason: str = "upstream_error") -> dict[str, Any]:
+        """Refund 1 reserved credit when upstream AI generation fails or fails quality gate."""
+        now = int(time.time())
+        with self._lock, self._connect() as conn:
+            row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+            if row is None:
+                raise ValueError("用户不存在")
+            if row["role"] == "admin":
+                return self._serialize_user(row)
+            conn.execute("UPDATE users SET credits = credits + 1 WHERE id = ?", (user_id,))
+            conn.execute(
+                "INSERT INTO quota_ledger (user_id, delta, reason, meta_json, created_at) VALUES (?, 1, 'studio_refund', ?, ?)",
+                (user_id, json.dumps({"style_id": style_id, "detail": reason}, ensure_ascii=False), now),
+            )
+            updated = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
         return self._serialize_user(updated)
+
+    def consume_studio_credit(self, user_id: int, style_id: str = "", mode: str = "describe") -> dict[str, Any]:
+        user, _ = self.reserve_studio_credit(user_id, style_id=style_id, mode=mode)
+        return user
+
+    def create_payment_notice(
+        self,
+        user_id: int,
+        plan_id: str,
+        idempotency_key: str | None = None,
+        remark: str = "",
+    ) -> tuple[dict[str, Any], bool]:
+        """Create a pending Alipay QR payment notice order idempotently.
+
+        Returns (order_dict, duplicate_bool).
+        """
+        plan = PLANS.get(str(plan_id or "").strip())
+        if plan is None:
+            raise ValueError("无效的套餐类型")
+        idem = _clean_idem_key(idempotency_key)
+        clean_remark = str(remark or "").strip()[:80]
+        now = int(time.time())
+
+        with self._lock, self._connect() as conn:
+            user = conn.execute("SELECT id, username FROM users WHERE id = ?", (user_id,)).fetchone()
+            if user is None:
+                raise ValueError("用户不存在")
+            # 1. Strict idempotency key lookup
+            if idem:
+                existing = conn.execute(
+                    "SELECT * FROM orders WHERE user_id = ? AND idempotency_key = ?",
+                    (user_id, idem),
+                ).fetchone()
+                if existing is not None:
+                    return self._serialize_order(existing), True
+            # 2. Recent pending order deduplication (prevents accidental double clicks)
+            recent = conn.execute(
+                """
+                SELECT * FROM orders
+                WHERE user_id = ? AND plan_id = ? AND provider = 'alipay_qr'
+                  AND status = 'pending' AND created_at >= ?
+                ORDER BY created_at DESC LIMIT 1
+                """,
+                (user_id, plan["id"], now - PENDING_DEDUP_SECONDS),
+            ).fetchone()
+            if recent is not None:
+                return self._serialize_order(recent), True
+
+            order_id = f"PAY-{now}-{secrets.token_hex(3).upper()}"
+            conn.execute(
+                """
+                INSERT INTO orders (
+                    order_id, user_id, plan_id, amount_cny, credits, pro_days,
+                    provider, status, code, idempotency_key, remark, created_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, 'alipay_qr', 'pending', NULL, ?, ?, ?)
+                """,
+                (
+                    order_id,
+                    user_id,
+                    plan["id"],
+                    float(plan["price_cny"]),
+                    int(plan["credits"]),
+                    int(plan["pro_days"]),
+                    idem,
+                    clean_remark or str(user["username"]),
+                    now,
+                ),
+            )
+            created = conn.execute("SELECT * FROM orders WHERE order_id = ?", (order_id,)).fetchone()
+        return self._serialize_order(created), False
+
+    def approve_order(self, order_id: str, admin_name: str = "admin") -> tuple[dict[str, Any], dict[str, Any], bool]:
+        """Atomically approve a pending order exactly once.
+
+        Returns (order_dict, updated_user_dict, already_approved_bool).
+        """
+        oid = str(order_id or "").strip()
+        if not oid:
+            raise ValueError("订单号不能为空")
+        now = int(time.time())
+        with self._lock, self._connect() as conn:
+            order = conn.execute("SELECT * FROM orders WHERE order_id = ?", (oid,)).fetchone()
+            if order is None:
+                raise ValueError("订单不存在")
+            user = conn.execute("SELECT * FROM users WHERE id = ?", (order["user_id"],)).fetchone()
+            if user is None:
+                raise ValueError("订单关联用户不存在")
+            if order["status"] in ("approved", "paid"):
+                return self._serialize_order(order), self._serialize_user(user), True
+            if order["status"] != "pending":
+                raise ValueError(f"当前订单状态（{order['status']}）不可审核")
+
+            cur = conn.execute(
+                """
+                UPDATE orders
+                SET status = 'approved', approved_by = ?, approved_at = ?
+                WHERE order_id = ? AND status = 'pending'
+                """,
+                (admin_name, now, oid),
+            )
+            if cur.rowcount != 1:
+                order = conn.execute("SELECT * FROM orders WHERE order_id = ?", (oid,)).fetchone()
+                return self._serialize_order(order), self._serialize_user(user), True
+
+            add_credits = int(order["credits"])
+            add_pro_days = int(order["pro_days"])
+            new_pro_until = int(user["pro_until"] or 0)
+            if add_pro_days > 0:
+                new_pro_until = max(now, new_pro_until) + add_pro_days * 86400
+
+            conn.execute(
+                "UPDATE users SET credits = credits + ?, pro_until = ? WHERE id = ?",
+                (add_credits, new_pro_until, user["id"]),
+            )
+            conn.execute(
+                "INSERT INTO quota_ledger (user_id, delta, reason, meta_json, created_at) VALUES (?, ?, 'alipay_approved', ?, ?)",
+                (
+                    int(user["id"]),
+                    add_credits,
+                    json.dumps({"order_id": oid, "approved_by": admin_name, "pro_days": add_pro_days}, ensure_ascii=False),
+                    now,
+                ),
+            )
+            updated_order = conn.execute("SELECT * FROM orders WHERE order_id = ?", (oid,)).fetchone()
+            updated_user = conn.execute("SELECT * FROM users WHERE id = ?", (user["id"],)).fetchone()
+        return self._serialize_order(updated_order), self._serialize_user(updated_user), False
+
+    def reject_order(self, order_id: str, admin_name: str = "admin") -> dict[str, Any]:
+        oid = str(order_id or "").strip()
+        if not oid:
+            raise ValueError("订单号不能为空")
+        now = int(time.time())
+        with self._lock, self._connect() as conn:
+            order = conn.execute("SELECT * FROM orders WHERE order_id = ?", (oid,)).fetchone()
+            if order is None:
+                raise ValueError("订单不存在")
+            if order["status"] == "rejected":
+                return self._serialize_order(order)
+            if order["status"] != "pending":
+                raise ValueError("只能驳回待核验订单")
+            conn.execute(
+                "UPDATE orders SET status = 'rejected', approved_by = ?, approved_at = ? WHERE order_id = ? AND status = 'pending'",
+                (admin_name, now, oid),
+            )
+            updated = conn.execute("SELECT * FROM orders WHERE order_id = ?", (oid,)).fetchone()
+        return self._serialize_order(updated)
+
+    def get_user_orders(self, user_id: int, limit: int = 30) -> list[dict[str, Any]]:
+        safe_limit = max(1, min(int(limit), 100))
+        with self._lock, self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC, order_id DESC LIMIT ?",
+                (user_id, safe_limit),
+            ).fetchall()
+        return [self._serialize_order(r) for r in rows]
 
     def get_user_ledger(self, user_id: int, limit: int = 30) -> list[dict[str, Any]]:
         safe_limit = max(1, min(int(limit), 100))
@@ -450,10 +685,10 @@ class BillingStore:
             order_id = f"ORD-{now}-{secrets.token_hex(3).upper()}"
             conn.execute(
                 """
-                INSERT INTO orders (order_id, user_id, plan_id, amount_cny, credits, pro_days, provider, status, code, created_at)
-                VALUES (?, ?, ?, ?, ?, ?, 'redeem_code', 'paid', ?, ?)
+                INSERT INTO orders (order_id, user_id, plan_id, amount_cny, credits, pro_days, provider, status, code, approved_by, approved_at, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, 'redeem_code', 'paid', ?, 'system', ?, ?)
                 """,
-                (order_id, user_id, plan_id, amount_cny, add_credits, add_pro_days, code, now),
+                (order_id, user_id, plan_id, amount_cny, add_credits, add_pro_days, code, now, now),
             )
             conn.execute(
                 "INSERT INTO quota_ledger (user_id, delta, reason, meta_json, created_at) VALUES (?, ?, 'redeem_code', ?, ?)",
@@ -472,7 +707,14 @@ class BillingStore:
             "pro_days_added": add_pro_days,
         }
 
-    def admin_grant_credits(self, target_username: str, credits: int = 0, pro_days: int = 0, admin_name: str = "admin") -> dict[str, Any]:
+    def admin_grant_credits(
+        self,
+        target_username: str,
+        credits: int = 0,
+        pro_days: int = 0,
+        admin_name: str = "admin",
+        idempotency_key: str | None = None,
+    ) -> dict[str, Any]:
         uname = _normalize_username(target_username)
         if not uname:
             raise ValueError("请输入目标用户名")
@@ -482,8 +724,16 @@ class BillingStore:
             raise ValueError("会员天数需在 0–3650 之间")
         if credits == 0 and pro_days == 0:
             raise ValueError("请填写要增加的点数或会员天数")
+        idem = _clean_idem_key(idempotency_key)
         now = int(time.time())
         with self._lock, self._connect() as conn:
+            if idem:
+                cached = conn.execute(
+                    "SELECT response_json FROM idempotency_keys WHERE scope = 'admin_grant' AND key = ?",
+                    (idem,),
+                ).fetchone()
+                if cached is not None:
+                    return json.loads(cached["response_json"])
             row = conn.execute("SELECT * FROM users WHERE username = ?", (uname,)).fetchone()
             if row is None:
                 raise ValueError(f"用户 {uname} 不存在")
@@ -499,12 +749,18 @@ class BillingStore:
                 (
                     int(row["id"]),
                     credits,
-                    json.dumps({"by": admin_name, "pro_days": pro_days}, ensure_ascii=False),
+                    json.dumps({"by": admin_name, "pro_days": pro_days, "idempotency_key": idem}, ensure_ascii=False),
                     now,
                 ),
             )
             updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
-        return self._serialize_user(updated)
+            serialized = self._serialize_user(updated)
+            if idem:
+                conn.execute(
+                    "INSERT INTO idempotency_keys (scope, key, response_json, created_at) VALUES ('admin_grant', ?, ?, ?)",
+                    (idem, json.dumps(serialized, ensure_ascii=False), now),
+                )
+        return serialized
 
     def admin_overview(self) -> dict[str, Any]:
         with self._lock, self._connect() as conn:
@@ -520,13 +776,23 @@ class BillingStore:
                 LIMIT 100
                 """
             ).fetchall()
+            order_rows = conn.execute(
+                """
+                SELECT o.*, u.username AS username
+                FROM orders o
+                LEFT JOIN users u ON u.id = o.user_id
+                ORDER BY CASE WHEN o.status = 'pending' THEN 0 ELSE 1 END, o.created_at DESC
+                LIMIT 100
+                """
+            ).fetchall()
             totals = conn.execute(
                 """
                 SELECT
                     (SELECT COUNT(*) FROM users) AS total_users,
                     (SELECT COUNT(*) FROM redeem_codes) AS total_codes,
                     (SELECT COUNT(*) FROM redeem_codes WHERE used_by IS NULL) AS unused_codes,
-                    (SELECT COUNT(*) FROM orders WHERE status = 'paid') AS total_orders
+                    (SELECT COUNT(*) FROM orders WHERE status IN ('paid', 'approved')) AS total_orders,
+                    (SELECT COUNT(*) FROM orders WHERE status = 'pending') AS pending_orders
                 """
             ).fetchone()
         return {
@@ -535,6 +801,7 @@ class BillingStore:
                 "total_codes": int(totals["total_codes"]),
                 "unused_codes": int(totals["unused_codes"]),
                 "total_orders": int(totals["total_orders"]),
+                "pending_orders": int(totals["pending_orders"]),
             },
             "users": [self._serialize_user(r) for r in user_rows],
             "codes": [
@@ -550,4 +817,5 @@ class BillingStore:
                 }
                 for r in code_rows
             ],
+            "orders": [self._serialize_order(r) for r in order_rows],
         }
